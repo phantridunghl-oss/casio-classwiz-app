@@ -1,0 +1,19 @@
+{
+  "name": "Casio ClassWiz Suite (880BTG / 880 Plus / 580VN X)",
+  "short_name": "Casio ClassWiz",
+  "description": "Giả lập máy tính khoa học Casio fx-880BTG (Thường & Plus) và fx-580VN X chuẩn máy thật, chạy offline 100%.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090e1a",
+  "theme_color": "#2b313d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
