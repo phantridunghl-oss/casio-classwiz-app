@@ -455,6 +455,16 @@
     .set-ico { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 9.5px; flex-shrink: 0; }
     .set-radio { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 10.5px; flex-shrink: 0; }
     .ov-btn.list-row .row-left { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .var-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; padding-top: 2px; }
+    .var-cell {
+      appearance: none; border: none; background: transparent; color: var(--lcd-3);
+      font-family: inherit; font-size: 9.6px; font-weight: 800; text-align: left;
+      padding: 2px 4px; border-radius: 2px; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .var-cell.focus { background: var(--lcd-3); color: var(--lcd-0); text-shadow: none; }
+    .var-edit-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 98px; padding: 6px 4px 2px; }
+    .var-edit-line { font-size: 14px; font-weight: 800; color: var(--lcd-3); word-break: break-all; }
     .lcd-screen::after {
       content: "";
       position: absolute;
@@ -986,7 +996,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.14</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.15</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1189,7 +1199,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.14</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.15</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1204,7 +1214,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.14';
+  const APP_VERSION = 'v1.2.15';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -2111,7 +2121,7 @@
       if (tk.t === '(') { eat(); const v = parseAddSub(); if (!peek() || peek().t !== ')') throw new Error('Syntax ERROR'); eat(); return v; }
       if (tk.t === 'id') {
         const name = eat().v, low = name.toLowerCase();
-        if (FUNCS.has(low) && peek() && peek().t === '(') {
+        if ((FUNCS.has(low) || name === 'f' || name === 'g') && peek() && peek().t === '(') {
           eat();
           if (low === 'int' || low === 'ddx' || low === 'sum' || low === 'prod') {
             const ra = parseRawArgs();
@@ -2153,6 +2163,11 @@
           if (low === 'ranint') { const a = Math.ceil(toR(args[0])), b = Math.floor(toR(args[1])); return Math.floor(Math.random() * (b - a + 1)) + a; }
           if (low === 'intp') return Math.trunc(toR(args[0]));
           if (low === 'intg') return Math.floor(toR(args[0]));
+          if (name === 'f' || name === 'g') {
+            const defExpr = name === 'f' ? state.funcF : state.funcG;
+            if (!defExpr || !defExpr.trim()) throw new Error('Syntax ERROR');
+            return evalExpression(defExpr, { ...extraVars, x: args[0] }, isComplex, angleUnit, varsMap);
+          }
           if (low === 'atwt') {
             const z = Math.round(toR(args[0]));
             const el = ELEMENTS_118[z - 1];
@@ -2625,6 +2640,12 @@
     ioMode: 'math_math',
     engSym: false,
     power: 'on',
+    funcF: 'x^2+1',
+    funcG: '2*x-1',
+    funcEditTarget: 'f',
+    funcEditBuf: '',
+    varSel: 'A',
+    varEditBuf: '',
     shift: false,
     alpha: false,
     stoPending: false,
@@ -3157,6 +3178,63 @@
           }
           return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left">${meta ? `<span class="set-ico">${meta}</span>` : ''}<span>${l}</span></span><span>▸</span></button>`;
         }).join('')}</div>`;
+    }
+    if (state.overlay === 'func_menu') {
+      const vi = prefs.lang === 'vi';
+      const items = [
+        ['func_ins:f(', 'f(x)', 'ƒ'],
+        ['func_ins:g(', 'g(x)', 'ƒ'],
+        ['func_def:f', vi ? 'Xác định f(x)' : 'Define f(x)', '⊞'],
+        ['func_def:g', vi ? 'Xác định g(x)' : 'Define g(x)', '⊞']
+      ];
+      return `
+        <div class="ov-title"><span>${vi ? 'Hàm số f(x), g(x)' : 'Function'}</span><span>▲▼+OK</span></div>
+        <div class="ov-list">${items.map(([act, l, ico], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left"><span class="set-ico">${ico}</span><span>${l}</span></span><span>▸</span></button>`).join('')}</div>`;
+    }
+    if (state.overlay === 'func_edit') {
+      const vi = prefs.lang === 'vi';
+      const fnName = state.funcEditTarget === 'g' ? 'g(x)' : 'f(x)';
+      return `
+        <div class="var-edit-box">
+          <div class="var-edit-line">${fnName}=${escapeHtml(state.funcEditBuf)}<span class="eq-edit-caret"></span></div>
+          <div class="eq-preview-bar"><span>${vi ? 'Nhập biểu thức theo x' : 'Enter expr in x'}</span><span>EXE/OK: ${vi ? 'Lưu' : 'Save'}</span></div>
+        </div>`;
+    }
+    if (state.overlay === 'var_grid') {
+      const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+      const fmtVar = (k) => {
+        const v = state.vars[k];
+        return v instanceof Complex ? v.toRect(state.fmt) : formatNum(v, state.fmt);
+      };
+      return `
+        <div class="var-grid-2">
+          ${varOrder.map((k, i) => `<button type="button" class="var-cell ${i === state.ovIdx ? 'focus' : ''}" data-ov="var_pick:${i}">${k}=${escapeHtml(fmtVar(k))}</button>`).join('')}
+        </div>`;
+    }
+    if (state.overlay === 'var_act') {
+      const vi = prefs.lang === 'vi';
+      const canStore = state.justEval && state.lastRaw !== null && state.lastRaw !== undefined;
+      const items = canStore
+        ? [
+            ['var_store', vi ? 'Lưu trữ' : 'Store', '⊞'],
+            ['var_recall', vi ? 'Nhớ lại' : 'Recall', '⊞'],
+            ['var_edit_open', vi ? 'Chỉnh sửa' : 'Edit', '⊞']
+          ]
+        : [
+            ['var_recall', vi ? 'Nhớ lại' : 'Recall', '⊞'],
+            ['var_edit_open', vi ? 'Chỉnh sửa' : 'Edit', '⊞']
+          ];
+      return `
+        <div class="ov-title"><span>${vi ? 'Biến' : 'Variable'} ${state.varSel}</span><span>▲▼+OK</span></div>
+        <div class="ov-list">${items.map(([act, l, ico], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left"><span class="set-ico">${ico}</span><span>${l}</span></span><span>▸</span></button>`).join('')}</div>`;
+    }
+    if (state.overlay === 'var_edit') {
+      const vi = prefs.lang === 'vi';
+      return `
+        <div class="var-edit-box">
+          <div class="var-edit-line">${state.varSel}=${escapeHtml(state.varEditBuf)}<span class="eq-edit-caret"></span></div>
+          <div class="eq-preview-bar"><span>AC: ${vi ? 'Xóa' : 'Clear'}</span><span>EXE/OK: ${vi ? 'Lưu' : 'Save'}</span></div>
+        </div>`;
     }
     if (state.overlay === 'catalog') {
       if (is880) {
@@ -3942,6 +4020,54 @@
     else if (act.startsWith('engsym:')) { state.engSym = act.slice(7) === 'on'; saveSession(); render(); }
     else if (act === 'sys_lang') { setLanguage(prefs.lang === 'vi' ? 'en' : 'vi'); render(); }
     else if (act === 'sys_ver') { showToast(`Casio ClassWiz ${APP_VERSION}`); }
+    else if (act.startsWith('func_ins:')) {
+      const fnStr = act.slice(9);
+      state.overlay = 'none';
+      if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+      insertStr(fnStr);
+      render();
+    }
+    else if (act.startsWith('func_def:')) {
+      state.funcEditTarget = act.slice(9);
+      state.funcEditBuf = state.funcEditTarget === 'g' ? state.funcG : state.funcF;
+      state.overlay = 'func_edit';
+      render();
+    }
+    else if (act.startsWith('var_pick:')) {
+      const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+      const idx = parseInt(act.slice(9), 10) || 0;
+      state.ovIdx = idx;
+      state.varSel = varOrder[idx] || 'A';
+      state.overlay = 'var_act';
+      state.ovIdx = 0;
+      render();
+    }
+    else if (act === 'var_store') {
+      const k = state.varSel || 'A';
+      state.vars[k] = state.lastRaw;
+      showToast(T('toastSavedVar')(k));
+      saveSession();
+      const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+      state.ovIdx = Math.max(0, varOrder.indexOf(k));
+      state.overlay = 'var_grid';
+      render();
+    }
+    else if (act === 'var_recall') {
+      const k = state.varSel || 'A';
+      const v = state.vars[k];
+      const valStr = v instanceof Complex ? `(${v.toRect(state.fmt)})` : formatNum(v, state.fmt).replace(/−/g, '-');
+      state.overlay = 'none';
+      if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+      insertStr(valStr);
+      render();
+    }
+    else if (act === 'var_edit_open') {
+      const k = state.varSel || 'A';
+      const v = state.vars[k];
+      state.varEditBuf = v instanceof Complex ? v.toRect(state.fmt) : formatNum(v, state.fmt).replace(/−/g, '-');
+      state.overlay = 'var_edit';
+      render();
+    }
     else if (act.startsWith('rst:')) {
       const mode = act.slice(4);
       if (mode === 'settings' || mode === 'all') {
@@ -4201,6 +4327,12 @@
       if (['settings_calc', 'settings_sys', 'settings_reset', 'settings_start'].includes(state.overlay)) {
         state.overlay = 'settings'; state.ovIdx = 0; clearMods(); render(); return;
       }
+      if (state.overlay === 'func_edit') { state.overlay = 'func_menu'; state.ovIdx = 0; clearMods(); render(); return; }
+      if (state.overlay === 'var_act' || state.overlay === 'var_edit') {
+        const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+        state.ovIdx = Math.max(0, varOrder.indexOf(state.varSel || 'A'));
+        state.overlay = 'var_grid'; clearMods(); render(); return;
+      }
       if (state.overlay === 'eq_res') state.overlay = 'eq_in';
       else if (state.overlay === 'eq_in') { state.overlay = 'eq_sub'; state.ovIdx = 0; }
       else if (state.overlay === 'eq_sub' || state.overlay === 'solver') { state.overlay = 'eq_sel'; state.ovIdx = 0; }
@@ -4264,6 +4396,8 @@
         if (state.overlay === 'mathbox') { state.mbOut = ''; render(); return; }
         if (state.overlay === 'geo_tri') { state.geoTriVals = ['0', '0', '0']; state.geoTriRes = []; render(); return; }
         if (state.overlay === 'geo_circle') { state.geoCirR = '0'; state.geoCirAng = '0'; state.geoCirRes = []; render(); return; }
+        if (state.overlay === 'var_edit') { state.varEditBuf = ''; render(); return; }
+        if (state.overlay === 'func_edit') { state.funcEditBuf = ''; render(); return; }
         if (['eq_sel','eq_sub','ineq_sel','ineq_op'].includes(state.overlay)) { state.ovIdx = 0; render(); return; }
         // Popup menus (HOME/MENU, SETTINGS, CATALOG, TOOLS, CONSTS, CONV, PTABLE): close popup and stay in current app!
         const appOvMap = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
@@ -4338,6 +4472,70 @@
           }
           if (best) state.ptZ = best.z;
         } else if (key === 'EXE') { runOverlayAction('pt_ins:' + cur.z); return; }
+        render(); return;
+      }
+      if (state.overlay === 'func_menu') {
+        const acts = ['func_ins:f(', 'func_ins:g(', 'func_def:f', 'func_def:g'];
+        if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % acts.length;
+        else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + acts.length - 1) % acts.length;
+        else if (key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
+        else if (/^[1-4]$/.test(key)) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
+        render(); return;
+      }
+      if (state.overlay === 'func_edit') {
+        const tokMap = { ADD:'+', SUB:'-', MUL:'*', DIV:'/', DOT:'.', NEG:'-', LPAREN:'(', RPAREN:')', VAR:'x', SQ:'^2', POW:'^', SQRT:'sqrt(', SIN:'sin(', COS:'cos(', TAN:'tan(', LN:'ln(', LOGB:'log(' };
+        if (key === 'DEL') state.funcEditBuf = state.funcEditBuf.slice(0, -1);
+        else if (key === 'EXE') {
+          if (state.funcEditTarget === 'g') state.funcG = state.funcEditBuf || 'x';
+          else state.funcF = state.funcEditBuf || 'x';
+          state.overlay = 'none'; showToast(`${state.funcEditTarget}(x) = ${state.funcEditTarget === 'g' ? state.funcG : state.funcF}`);
+          saveSession();
+        }
+        else if (/^[0-9]$/.test(key)) state.funcEditBuf += key;
+        else if (tokMap[key]) state.funcEditBuf += tokMap[key];
+        render(); return;
+      }
+      if (state.overlay === 'var_grid') {
+        const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+        const n = varOrder.length;
+        if (key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % n;
+        else if (key === 'LEFT') state.ovIdx = (state.ovIdx + n - 1) % n;
+        else if (key === 'DOWN') state.ovIdx = (state.ovIdx + 2 < n) ? state.ovIdx + 2 : (state.ovIdx % 2);
+        else if (key === 'UP') state.ovIdx = (state.ovIdx - 2 >= 0) ? state.ovIdx - 2 : (n - 1 - ((n - 1 - state.ovIdx) % 2));
+        else if (key === 'EXE') { runOverlayAction('var_pick:' + state.ovIdx); return; }
+        else if (/^[0-9]$/.test(key) || key === 'NEG' || key === 'SUB' || key === 'DOT') {
+          state.varSel = varOrder[state.ovIdx] || 'A';
+          state.varEditBuf = (key === 'NEG' || key === 'SUB') ? '-' : (key === 'DOT' ? '0.' : key);
+          state.overlay = 'var_edit';
+          render(); return;
+        }
+        render(); return;
+      }
+      if (state.overlay === 'var_act') {
+        const canStore = state.justEval && state.lastRaw !== null && state.lastRaw !== undefined;
+        const acts = canStore ? ['var_store', 'var_recall', 'var_edit_open'] : ['var_recall', 'var_edit_open'];
+        if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % acts.length;
+        else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + acts.length - 1) % acts.length;
+        else if (key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
+        else if (/^[1-3]$/.test(key) && parseInt(key, 10) <= acts.length) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
+        render(); return;
+      }
+      if (state.overlay === 'var_edit') {
+        const tokMap = { ADD:'+', SUB:'-', MUL:'*', DIV:'/', DOT:'.', NEG:'-', LPAREN:'(', RPAREN:')', POW:'^', SQ:'^2', SQRT:'sqrt(', PI:'π' };
+        if (key === 'DEL') state.varEditBuf = state.varEditBuf.slice(0, -1);
+        else if (key === 'EXE') {
+          const k = state.varSel || 'A';
+          try {
+            const val = state.varEditBuf.trim() ? evalExpression(state.varEditBuf, {}, state.app === 'cmplx', state.angle, state.vars) : 0;
+            state.vars[k] = val;
+            saveSession();
+          } catch (_) { state.vars[k] = 0; }
+          const varOrder = ['A', 'B', 'C', 'D', 'E', 'F', 'x', 'y', 'z'];
+          state.ovIdx = Math.max(0, varOrder.indexOf(k));
+          state.overlay = 'var_grid';
+        }
+        else if (/^[0-9]$/.test(key)) state.varEditBuf += key;
+        else if (tokMap[key]) state.varEditBuf += tokMap[key];
         render(); return;
       }
       if (state.overlay === 'catalog') {
@@ -4536,8 +4734,12 @@
       }
       state.overlay = state.shift ? 'conv' : 'tools'; state.ovIdx = 0; clearMods(); render(); return;
     }
-    if (key === 'FUNC') { state.overlay = 'catalog'; state.ovIdx = 0; clearMods(); render(); return; }
-    if (key === 'STO') { if (state.shift) state.rclPending = true; else state.stoPending = true; clearMods(); render(); return; }
+    if (key === 'FUNC') { state.overlay = 'func_menu'; state.ovIdx = 0; clearMods(); render(); return; }
+    if (key === 'STO') {
+      if (is880Family()) { state.overlay = 'var_grid'; state.ovIdx = 0; clearMods(); render(); return; }
+      if (state.shift) state.rclPending = true; else state.stoPending = true;
+      clearMods(); render(); return;
+    }
 
     const varKeyMap = {
       '4':'A', '5':'B', '6':'C', '1':'D', '2':'E', '3':'F', '0':'x', DOT:'y', EXP:'z',
