@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casio-classwiz-v1.2.6';
+const CACHE_NAME = 'casio-classwiz-v1.2.12';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', (event) => {
 
 // Network-First for HTML (auto-updates immediately when online), Cache fallback when offline
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
+  if (event.request.method !== 'GET') return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {

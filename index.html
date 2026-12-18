@@ -7,9 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#090e1a" id="meta-theme-color" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="manifest.json" />
   <title>Casio ClassWiz — fx-880BTG, 880 Plus &amp; fx-580VN X</title>
   <style>
     /* =========================================================================
@@ -433,9 +431,9 @@
     .lcd-screen {
       background: var(--lcd-0);
       color: var(--lcd-3);
-      border-radius: 7px;
-      height: 136px;
-      padding: 6px 9px 7px;
+      border-radius: 8px;
+      height: 148px;
+      padding: 7px 11px 8px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -444,6 +442,19 @@
       box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
       text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
     }
+    .lcd-screen.is-off .lcd-status,
+    .lcd-screen.is-off .lcd-main,
+    .lcd-screen.is-off .lcd-overlay { visibility: hidden; opacity: 0; }
+    .lcd-power-splash {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; background: var(--lcd-0); color: var(--lcd-3); text-align: center;
+    }
+    .lcd-power-brand { font-size: 24px; font-weight: 900; letter-spacing: 0.16em; line-height: 1; }
+    .lcd-power-sub { font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; opacity: 0.92; }
+    .set-ico { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 9.5px; flex-shrink: 0; }
+    .set-radio { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 10.5px; flex-shrink: 0; }
+    .ov-btn.list-row .row-left { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .lcd-screen::after {
       content: "";
       position: absolute;
@@ -457,9 +468,10 @@
     }
     .lcd-status {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 8.8px; font-weight: 800;
+      min-height: 16px;
+      font-size: 9px; font-weight: 800;
       border-bottom: 1px solid var(--lcd-2);
-      padding-bottom: 2.5px; margin-bottom: 4px; gap: 4px;
+      padding-bottom: 3px; margin-bottom: 5px; gap: 6px;
       position: relative; z-index: 2;
     }
     .lcd-badges { display: flex; align-items: center; gap: 3px; }
@@ -483,11 +495,13 @@
     .lcd-scroll-arrows { font-size: 8px; letter-spacing: -1px; color: var(--lcd-2); opacity: 0.85; font-weight: 900; }
     .lcd-app-name { font-size: 8.8px; color: var(--lcd-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; position: relative; z-index: 2; }
+    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
-      font-size: 15px; font-weight: 700; line-height: 1.35;
-      min-height: 38px; max-height: 58px; overflow: auto; word-break: break-all;
-      display: flex; align-items: center; flex-wrap: wrap; gap: 1px;
+      flex: 1 1 auto;
+      font-size: 16px; font-weight: 700; line-height: 1.3;
+      min-height: 44px; max-height: 68px; overflow: auto; word-break: break-all;
+      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: 1.5px;
+      padding-top: 2px;
       text-align: left;
     }
     .lcd-cursor {
@@ -497,14 +511,16 @@
       animation: blink 1s step-end infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; min-height: 30px; }
-    .lcd-hint { font-size: 8.3px; color: var(--lcd-2); font-weight: 700; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lcd-result { font-size: 20px; font-weight: 800; text-align: right; line-height: 1.15; margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 36px; padding-top: 2px; }
+    .lcd-hint { font-size: 8.5px; color: var(--lcd-2); font-weight: 700; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; }
+    .lcd-result { font-size: 19.5px; font-weight: 800; text-align: right; line-height: 1.12; margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 1px; transition: opacity 0.12s ease; }
+    .lcd-result.is-preview { opacity: 0.72; }
 
     /* MathPrint 2D DOM/SVG Engine + Smart Placeholder Boxes (▭) */
-    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; font-size: 0.76em; line-height: 1.05; }
-    .mp-num { border-bottom: 1px solid var(--lcd-3); padding: 0 3px 1px; min-width: 12px; text-align: center; }
-    .mp-den { padding: 1px 3px 0; min-width: 12px; text-align: center; }
+    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2.5px; font-size: 0.78em; line-height: 1.06; }
+    .lcd-result .mp-frac { font-size: 0.72em; line-height: 1.04; }
+    .mp-num { border-bottom: 1.25px solid var(--lcd-3); padding: 0 4px 1.5px; min-width: 14px; text-align: center; }
+    .mp-den { padding: 1.5px 4px 0; min-width: 14px; text-align: center; }
     .mp-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 1.5px; }
     .mp-rad-idx { font-size: 0.56em; align-self: flex-start; margin-right: -3px; margin-top: -2px; line-height: 1; }
     .mp-rad-svg { width: 9px; height: 1.18em; flex-shrink: 0; display: block; stroke: var(--lcd-3); fill: none; stroke-width: 1.6; }
@@ -544,8 +560,8 @@
 
     /* LCD Overlay — Model-Specific Menus & Scrollbars */
     .lcd-overlay {
-      flex: 1; overflow-y: auto; font-size: 9.1px; line-height: 1.26; min-height: 0;
-      position: relative; z-index: 2; padding-right: 2px;
+      flex: 1; overflow-y: auto; font-size: 9.4px; line-height: 1.3; min-height: 0;
+      position: relative; z-index: 2; padding: 0 3px 2px 1px;
       scrollbar-width: thin; scrollbar-color: var(--lcd-2) rgba(75, 83, 75, 0.14);
     }
     .lcd-overlay::-webkit-scrollbar { width: 4px; }
@@ -553,27 +569,27 @@
     .lcd-overlay::-webkit-scrollbar-thumb { background: var(--lcd-2); border-radius: 2px; }
     .ov-title {
       position: sticky; top: 0; z-index: 3; background: var(--lcd-0);
-      font-weight: 800; font-size: 9.1px; border-bottom: 1px solid var(--lcd-2);
-      padding: 0 0 2px; margin-bottom: 3.5px; display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      font-weight: 800; font-size: 9.5px; border-bottom: 1px solid var(--lcd-2);
+      padding: 0 0 3px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
     .lcd-svg {
-      width: 14px; height: 14px; display: inline-block; vertical-align: middle;
+      width: 15px; height: 15px; display: inline-block; vertical-align: middle;
       stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
       flex-shrink: 0;
     }
     .app-chip-title .lcd-svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; }
-    .ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
-    .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
-    .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
-    .ov-list { display: flex; flex-direction: column; gap: 2px; }
+    .ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .ov-list { display: flex; flex-direction: column; gap: 2.5px; }
     .ov-btn {
       appearance: none; border: 1px solid rgba(75, 83, 75, 0.35); background: rgba(24, 28, 24, 0.05);
-      color: var(--lcd-3); border-radius: 3px; padding: 2.5px 4px; font-size: 8.7px; font-weight: 700;
+      color: var(--lcd-3); border-radius: 3px; padding: 3px 5px; font-size: 9px; font-weight: 700;
       text-align: left; cursor: pointer; font-family: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .ov-btn.list-row {
       display: flex; align-items: center; justify-content: space-between;
-      border-radius: 2px; padding: 2.5px 5px; border: 1px solid transparent;
+      border-radius: 2.5px; padding: 3.5px 6px; font-size: 9.2px; border: 1px solid transparent;
       border-bottom: 1px solid rgba(75, 83, 75, 0.22); background: transparent;
     }
     .ov-btn.list-row.focus, .ov-btn.list-row.active {
@@ -581,10 +597,10 @@
     }
     .ov-btn.icon-tile {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 3px 2px; gap: 1px; border-radius: 4px;
+      text-align: center; padding: 4px 3px; gap: 2px; min-height: 34px; border-radius: 4px;
     }
-    .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: 15px; line-height: 1; }
-    .ov-btn.icon-tile .lbl { font-size: 7.7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: 16px; line-height: 1; }
+    .ov-btn.icon-tile .lbl { font-size: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     /* 880BTG HOME: full color inversion on focused tile */
     .home-880-grid .ov-btn.icon-tile { border: 1px solid rgba(75, 83, 75, 0.3); background: transparent; }
     .home-880-grid .ov-btn.icon-tile.focus {
@@ -608,7 +624,7 @@
     .ov-table th { background: rgba(24, 28, 24, 0.12); text-align: center; }
 
     /* Authentic 3-Tier ClassWiz Matrix Input (Equation & Inequality) */
-    .eq-tier-wrap { display: flex; flex-direction: column; height: 100%; min-height: 92px; justify-content: space-between; gap: 2px; }
+    .eq-tier-wrap { display: flex; flex-direction: column; height: 100%; min-height: 106px; justify-content: space-between; gap: 3px; }
     .eq-formula-bar {
       font-size: 8.4px; font-weight: 800; color: var(--lcd-3);
       border-bottom: 1px solid var(--lcd-2); padding-bottom: 1.5px;
@@ -630,11 +646,65 @@
       background: #181c18; color: var(--lcd-0); text-shadow: none;
     }
     .eq-preview-bar {
-      border-top: 1px solid var(--lcd-2); padding-top: 2px;
+      border-top: 1px solid var(--lcd-2); padding: 3px 2px 0;
       display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 9.2px; font-weight: 800; background: var(--lcd-0);
+      font-size: 9.6px; font-weight: 800; background: var(--lcd-0);
     }
-    .eq-preview-val { font-size: 10.5px; font-weight: 900; margin-left: auto; }
+    .eq-preview-val { font-size: 11.5px; font-weight: 900; margin-left: auto; text-align: right; }
+    .eq-sim-wrap {
+      flex: 1; display: flex; align-items: stretch; gap: 4px; min-height: 0; overflow: hidden; padding: 3px 2px;
+    }
+    .eq-brace-svg {
+      width: 10px; flex-shrink: 0; color: var(--lcd-3); align-self: stretch;
+    }
+    .eq-sim-rows {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      overflow-x: auto; overflow-y: auto; scrollbar-width: thin; padding: 2px 1px;
+    }
+    .eq-sim-row {
+      display: flex; align-items: baseline; white-space: nowrap; gap: 2px;
+      font-size: 10.6px; font-weight: 800; line-height: 1.28; color: var(--lcd-3);
+    }
+    .eq-poly-wrap {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      padding: 3px 3px; overflow: auto;
+    }
+    .eq-poly-line {
+      display: flex; align-items: baseline; white-space: nowrap; gap: 2px;
+      font-size: 10.8px; font-weight: 800; line-height: 1.28; color: var(--lcd-3);
+    }
+    .eq-poly-line.indent { padding-left: 12px; }
+    .eq-coef {
+      display: inline-block; min-width: 18px; max-width: 44px; padding: 0.5px 3px;
+      text-align: right; border-radius: 1.5px; cursor: pointer; font-weight: 900;
+      color: var(--lcd-3); background: transparent; overflow: hidden; text-overflow: ellipsis;
+      vertical-align: baseline;
+    }
+    .eq-coef.focus {
+      background: #181c18; color: var(--lcd-0); text-shadow: none;
+    }
+    .eq-var { font-style: italic; font-weight: 800; margin-right: 1px; }
+    .eq-op { font-weight: 800; padding: 0 1.5px; }
+    .eq-edit-left { font-size: 11.5px; font-weight: 900; color: var(--lcd-3); letter-spacing: 0.02em; }
+    .eq-edit-caret { display: inline-block; width: 1.5px; height: 11.5px; background: var(--lcd-3); vertical-align: -1.5px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+    .eq-res-page {
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 106px; padding: 3px 4px 2px;
+    }
+    .eq-res-top { font-size: 9.6px; font-weight: 800; color: var(--lcd-3); line-height: 1.3; }
+    .eq-res-lbl { font-size: 11px; font-weight: 900; color: var(--lcd-3); margin-top: 2px; }
+    .eq-res-val {
+      margin-top: auto; text-align: right; font-size: 15.5px; font-weight: 900; padding-bottom: 2px;
+      color: var(--lcd-3); line-height: 1.2; padding: 2px 1px;
+    }
+    .eq-res-center {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 900; color: var(--lcd-3);
+    }
+    .eq-res-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 8px; font-weight: 800; color: var(--lcd-2); border-top: 1px solid rgba(24,28,24,0.18); padding-top: 1.5px;
+    }
 
     /* Shared D-pad & Key Grid Helpers */
     .dpad { margin: 0 auto; position: relative; }
@@ -739,8 +809,8 @@
       .calc-brand-row { margin-bottom: 4px; }
       .theme-880 .lcd-bezel { margin-bottom: 5px; padding: 6px 7px 18px; }
       .theme-580 .lcd-bezel { margin-bottom: 5px; padding: 6px; }
-      .lcd-screen { height: clamp(112px, 20dvh, 148px); }
-      .lcd-result { font-size: clamp(18px, 4.6vw, 22px); }
+      .lcd-screen { height: clamp(124px, 21dvh, 156px); padding: 6px 9px 7px; }
+      .lcd-result { font-size: clamp(17.5px, 4.4vw, 21px); }
 
       .nav-880 { margin-bottom: 3px; }
       .nav-580 { margin-bottom: 4px; }
@@ -1187,10 +1257,10 @@
       lcd: {
         simulEq: 'Hệ phương trình',
         polyEq: 'Phương trình',
-        solverEq: 'Giải PT (Solver)',
+        solverEq: 'Bộ giải pt',
         unknownsPrompt: 'Số ẩn: 2 ~ 4',
         degreePrompt: 'Bậc: 2 ~ 4',
-        unknownItem: (n) => `${n} ẩn`,
+        unknownItem: (n) => `${n} Ẩn số`,
         degreeItem: (d) => `Bậc ${d}`,
         ineqDegPrompt: 'Bất phương trình — Bậc: 2 ~ 4',
         ineqOpPrompt: 'Chọn dạng bất phương trình',
@@ -1719,6 +1789,7 @@
     if (fr) {
       const sgn = fr.n < 0 ? '−' : '', an = Math.abs(fr.n);
       out.push({ label: 'a/b', text: `${sgn}${an}/${fr.d}`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${an}</span><span class="mp-den">${fr.d}</span></span>` });
+      out.push({ label: 'Dec', text: dec, html: null });
       if (an > fr.d) {
         const w = Math.floor(an / fr.d), r = an % fr.d;
         out.push({ label: 'a b/c', text: `${sgn}${w} ${r}/${fr.d}`, html: `${sgn}${w}<span class="mp-frac"><span class="mp-num">${r}</span><span class="mp-den">${fr.d}</span></span>` });
@@ -1759,7 +1830,7 @@
         }
       }
     }
-    out.push({ label: 'Dec', text: dec, html: null });
+    if (!fr) out.push({ label: 'Dec', text: dec, html: null });
     if (state.model !== 'fx880' && Number.isFinite(val) && Math.abs(val - Math.round(val)) < 1e-9 && Math.abs(Math.round(val)) >= 2 && Math.abs(Math.round(val)) <= 1e12) {
       const pf = primeFactorize(Math.round(val));
       if (pf && pf !== dec) out.push({ label: 'FACT', text: pf, html: null });
@@ -2089,6 +2160,30 @@
   /* =========================================================================
      MODULE 4: SOLVERS (EQ, INEQ, MATRIX, VECTOR, STATS, DIST, SPREADSHEET)
      ========================================================================= */
+  function fmtEqVal(val, maxDen = 10000) {
+    const dec = formatNum(val);
+    if (!Number.isFinite(val)) return { text: dec, html: null, decText: dec };
+    const fr = toFraction(val, maxDen);
+    if (fr) {
+      const sgn = fr.n < 0 ? '−' : '', an = Math.abs(fr.n);
+      return {
+        text: `${sgn}${an}/${fr.d}`,
+        html: `${sgn}<span class="mp-frac"><span class="mp-num">${an}</span><span class="mp-den">${fr.d}</span></span>`,
+        decText: dec
+      };
+    }
+    return { text: dec, html: null, decText: dec };
+  }
+
+  function simplifySqrtInt(n) {
+    n = Math.round(Math.abs(n));
+    let out = 1, rem = n;
+    for (let f = 2; f * f <= rem; f++) {
+      while (rem % (f * f) === 0) { out *= f; rem /= (f * f); }
+    }
+    return [out, rem];
+  }
+
   function solveSimN(coeffs, n) {
     const M = Array.from({ length: n }, (_, i) => coeffs.slice(i * (n + 1), (i + 1) * (n + 1)));
     let row = 0;
@@ -2101,25 +2196,70 @@
       for (let r = 0; r < n; r++) if (r !== row) { const f = M[r][col]; for (let c = col; c <= n; c++) M[r][c] -= f * M[row][c]; }
       row++;
     }
-    for (let r = row; r < n; r++) if (Math.abs(M[r][n]) > 1e-9) return [prefs.lang === 'en' ? 'No Solution' : 'Vô nghiệm'];
-    if (row < n) return [prefs.lang === 'en' ? 'Infinite Solutions' : 'Vô số nghiệm'];
-    return ['x', 'y', 'z', 't'].slice(0, n).map((nm, i) => `${nm} = ${formatNum(M[i][n])}`);
+    for (let r = row; r < n; r++) if (Math.abs(M[r][n]) > 1e-9) return [{ msg: prefs.lang === 'en' ? 'No Solution' : 'Vô nghiệm' }];
+    if (row < n) return [{ msg: prefs.lang === 'en' ? 'Infinite Solutions' : 'Vô số nghiệm' }];
+    return ['x', 'y', 'z', 't'].slice(0, n).map((nm, i) => {
+      const fv = fmtEqVal(M[i][n], 10000);
+      return { top: '', label: `${nm}=`, text: fv.text, html: fv.html, decText: fv.decText };
+    });
   }
 
   function solvePolyN(coeffs) {
     let c = [...coeffs]; while (c.length > 1 && Math.abs(c[0]) < 1e-12) c.shift();
     const deg = c.length - 1;
-    if (deg <= 0) return [Math.abs(c[0]) < 1e-12 ? (prefs.lang === 'en' ? 'Infinite Solutions' : 'Vô số nghiệm') : (prefs.lang === 'en' ? 'No Solution' : 'Vô nghiệm')];
-    if (deg === 1) return [`x = ${formatNum(-c[1] / c[0])}`];
+    if (deg <= 0) return [{ msg: Math.abs(c[0]) < 1e-12 ? (prefs.lang === 'en' ? 'Infinite Solutions' : 'Vô số nghiệm') : (prefs.lang === 'en' ? 'No Solution' : 'Vô nghiệm') }];
+    if (deg === 1) {
+      const fv = fmtEqVal(-c[1] / c[0], 10000);
+      return [{ top: '', label: 'x=', text: fv.text, html: fv.html, decText: fv.decText }];
+    }
+    const radSvg = '<svg class="mp-rad-svg" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M1 12 L4 18 L9 2"/></svg>';
     if (deg === 2) {
-      const [a, b, k] = c, d = b * b - 4 * a * k, lines = [];
-      if (d > 1e-12) { const s = Math.sqrt(d); lines.push(`x₁ = ${formatNum((-b + s) / (2 * a))}`, `x₂ = ${formatNum((-b - s) / (2 * a))}`); }
-      else if (Math.abs(d) <= 1e-12) lines.push(`x₁ = x₂ = ${formatNum(-b / (2 * a))}`);
-      else { const re = -b / (2 * a), im = Math.sqrt(-d) / (2 * Math.abs(a)); lines.push(`x₁ = ${new Complex(re, im).toRect()}`, `x₂ = ${new Complex(re, -im).toRect()}`); }
+      const [a, b, k] = c, d = b * b - 4 * a * k, pages = [];
+      const allInt = [a, b, k].every(v => Math.abs(v - Math.round(v)) < 1e-9);
+      const topPoly = 'ax²+bx+c=0';
+      if (d > 1e-12) {
+        const s = Math.sqrt(d);
+        const r1 = (-b + s) / (2 * a), r2 = (-b - s) / (2 * a);
+        const f1 = fmtEqVal(r1, 10000), f2 = fmtEqVal(r2, 10000);
+        pages.push({ top: topPoly, label: 'x₁=', text: f1.text, html: f1.html, decText: f1.decText });
+        pages.push({ top: topPoly, label: 'x₂=', text: f2.text, html: f2.html, decText: f2.decText });
+      } else if (Math.abs(d) <= 1e-12) {
+        const f1 = fmtEqVal(-b / (2 * a), 10000);
+        pages.push({ top: topPoly, label: 'x=', text: f1.text, html: f1.html, decText: f1.decText });
+      } else {
+        const re = -b / (2 * a), im = Math.sqrt(-d) / (2 * Math.abs(a));
+        const d1 = new Complex(re, im).toRect(), d2 = new Complex(re, -im).toRect();
+        if (allInt) {
+          let ia = Math.round(a), ib = Math.round(b), id = Math.round(-d);
+          let den = 2 * ia, numRe = -ib;
+          if (den < 0) { den = -den; numRe = -numRe; }
+          const [outK, radR] = simplifySqrtInt(id);
+          const g = gcdInt(gcdInt(Math.abs(numRe), outK), den);
+          const sRe = numRe / g, sK = outK / g, sDen = den / g;
+          const radPartH = radR === 1 ? `${sK === 1 ? '' : sK}i` : `${sK === 1 ? '' : sK}<span class="mp-sqrt">${radSvg}<span class="mp-rad-body">${radR}</span></span>i`;
+          const radPartT = radR === 1 ? `${sK === 1 ? '' : sK}i` : `${sK === 1 ? '' : sK}√${radR}i`;
+          const reTxt = sRe === 0 ? '' : (sRe < 0 ? `−${Math.abs(sRe)}` : `${sRe}`);
+          const mkC = (sgn) => {
+            const topH = sRe === 0 ? `${sgn === '−' ? '−' : ''}${radPartH}` : `${reTxt}${sgn}${radPartH}`;
+            const topT = sRe === 0 ? `${sgn === '−' ? '−' : ''}${radPartT}` : `${reTxt}${sgn}${radPartT}`;
+            return sDen === 1
+              ? { text: topT, html: topH }
+              : { text: `(${topT})/${sDen}`, html: `<span class="mp-frac"><span class="mp-num">${topH}</span><span class="mp-den">${sDen}</span></span>` };
+          };
+          const c1 = mkC('+'), c2 = mkC('−');
+          pages.push({ top: topPoly, label: 'x₁=', text: c1.text, html: c1.html, decText: d1 });
+          pages.push({ top: topPoly, label: 'x₂=', text: c2.text, html: c2.html, decText: d2 });
+        } else {
+          pages.push({ top: topPoly, label: 'x₁=', text: d1, html: null, decText: d1 });
+          pages.push({ top: topPoly, label: 'x₂=', text: d2, html: null, decText: d2 });
+        }
+      }
       const xv = -b / (2 * a), yv = a * xv * xv + b * xv + k;
-      const extLbl = prefs.lang === 'en' ? (a > 0 ? 'Minimum' : 'Maximum') : (a > 0 ? 'Cực tiểu' : 'Cực đại');
-      lines.push(`${extLbl}: x=${formatNum(xv)}, y=${formatNum(yv)}`);
-      return lines;
+      const extTitle = prefs.lang === 'en' ? (a > 0 ? 'Minimum y=ax²+bx+c' : 'Maximum y=ax²+bx+c') : (a > 0 ? 'GTNN y=ax²+bx+c' : 'GTLN y=ax²+bx+c');
+      const fx = fmtEqVal(xv, 10000), fy = fmtEqVal(yv, 10000);
+      pages.push({ top: extTitle, label: 'x=', text: fx.text, html: fx.html, decText: fx.decText });
+      pages.push({ top: extTitle, label: 'y=', text: fy.text, html: fy.html, decText: fy.decText });
+      return pages;
     }
     const lead = c[0], p = c.map(v => v / lead);
     const evalP = (z) => { let a = new Complex(p[0], 0); for (let i = 1; i < p.length; i++) a = a.mul(z).add(new Complex(p[i], 0)); return a; };
@@ -2132,7 +2272,15 @@
       }
       if (ms < 1e-11) break;
     }
-    const outLines = rs.map((r, i) => `x${['₁','₂','₃','₄'][i]} = ${Math.abs(r.im) < 1e-6 ? formatNum(r.re) : r.toRect()}`);
+    const topP = deg === 3 ? 'ax³+bx²+cx+d=0' : 'ax⁴+bx³+cx²+dx+e=0';
+    const pages = rs.map((r, i) => {
+      if (Math.abs(r.im) < 1e-6) {
+        const fv = fmtEqVal(r.re, 10000);
+        return { top: topP, label: `x${['₁','₂','₃','₄'][i]}=`, text: fv.text, html: fv.html, decText: fv.decText };
+      }
+      const rt = r.toRect();
+      return { top: topP, label: `x${['₁','₂','₃','₄'][i]}=`, text: rt, html: null, decText: rt };
+    });
     if (deg === 3 && state.model === 'fx880plus') {
       const [a3, b3, c3, d3] = c;
       const eval3 = (x) => ((a3 * x + b3) * x + c3) * x + d3;
@@ -2142,13 +2290,17 @@
         const x1 = (-b3 - s) / (3 * a3), x2 = (-b3 + s) / (3 * a3);
         const d2x1 = 6 * a3 * x1 + 2 * b3;
         const xMax = d2x1 < 0 ? x1 : x2, xMin = d2x1 < 0 ? x2 : x1;
-        outLines.push(`${prefs.lang === 'en' ? 'Maximum' : 'Cực đại'}: (${formatNum(xMax)}; ${formatNum(eval3(xMax))})`);
-        outLines.push(`${prefs.lang === 'en' ? 'Minimum' : 'Cực tiểu'}: (${formatNum(xMin)}; ${formatNum(eval3(xMin))})`);
-      } else {
-        outLines.push(prefs.lang === 'en' ? 'No local extrema' : 'Không có cực trị');
+        const maxT = prefs.lang === 'en' ? 'Local Max' : 'Cực đại';
+        const minT = prefs.lang === 'en' ? 'Local Min' : 'Cực tiểu';
+        const fxM = fmtEqVal(xMax, 1000), fyM = fmtEqVal(eval3(xMax), 1000);
+        const fxm = fmtEqVal(xMin, 1000), fym = fmtEqVal(eval3(xMin), 1000);
+        pages.push({ top: maxT, label: 'x=', text: fxM.text, html: fxM.html, decText: fxM.decText });
+        pages.push({ top: maxT, label: 'y=', text: fyM.text, html: fyM.html, decText: fyM.decText });
+        pages.push({ top: minT, label: 'x=', text: fxm.text, html: fxm.html, decText: fxm.decText });
+        pages.push({ top: minT, label: 'y=', text: fym.text, html: fym.html, decText: fym.decText });
       }
     }
-    return outLines;
+    return pages;
   }
 
   function solveGeneralEq(eqStr, angleUnit, varsMap) {
@@ -2437,6 +2589,9 @@
     overlay: 'none',
     angle: 'DEG',
     fmt: 'NORM',
+    ioMode: 'math_math',
+    engSym: false,
+    power: 'on',
     shift: false,
     alpha: false,
     stoPending: false,
@@ -2449,6 +2604,7 @@
     lastHtml: null,
     cycles: [],
     cycleIdx: 0,
+    previewExpr: null,
     engExp: null,
     justEval: false,
     hint: '',
@@ -2462,7 +2618,7 @@
     ptZ: 26,
     plusAtomicTable: true,
 
-    eqCat: 'sim', eqType: 'poly2', eqFields: [], eqStep: 0, eqResults: [], solverExpr: 'x^2-5*x+6=0',
+    eqCat: 'sim', eqType: 'poly2', eqFields: [], eqStep: 0, eqResults: [], eqResDec: false, solverExpr: 'x^2-5*x+6=0',
     ineqDeg: 2, ineqOp: '>', ineqCoeffs: ['1', '-5', '6', '0', '0'], ineqCur: 0, ineqOut: '',
     ratioMode: 'x_num', ratioVals: ['3', '4', '20'], ratioOut: '',
     tblF: 'x^2-2*x-3', tblG: '2*x+1', tblStart: '-2', tblEnd: '4', tblStep: '1', tblCur: 0, tblRows: [], tblPage: 0,
@@ -2704,7 +2860,27 @@
     const indMath = document.getElementById('ind-MATH');
     if (indA) { indA.style.display = is880Now ? 'none' : ''; indA.classList.toggle('on', !is880Now && state.alpha); }
     if (indSto) { indSto.style.display = is880Now ? 'none' : ''; indSto.classList.toggle('on', !is880Now && (state.stoPending || state.rclPending)); }
-    if (indMath) { indMath.style.display = is880Now ? 'none' : ''; }
+    if (indMath) {
+      indMath.style.display = is880Now ? 'none' : '';
+      indMath.textContent = state.ioMode.startsWith('line') ? 'Line' : 'Math';
+    }
+    const lcdScreen = document.querySelector('.lcd-screen');
+    if (lcdScreen) {
+      lcdScreen.classList.toggle('is-off', state.power === 'off');
+      let sp = document.getElementById('lcd-power-splash');
+      if (state.power === 'off_splash') {
+        if (!sp) {
+          sp = document.createElement('div');
+          sp.id = 'lcd-power-splash';
+          sp.className = 'lcd-power-splash';
+          lcdScreen.appendChild(sp);
+        }
+        sp.innerHTML = `<div class="lcd-power-brand">CASIO</div><div class="lcd-power-sub">${is880Now ? 'Boost Your Curiosity' : 'CLASSWIZ'}</div>`;
+        sp.classList.remove('hidden');
+      } else if (sp) {
+        sp.classList.add('hidden');
+      }
+    }
     const mVal = state.vars.M;
     const hasM = typeof mVal === 'number' ? Math.abs(mVal) > 1e-12 : Boolean(mVal);
     document.getElementById('ind-M')?.classList.toggle('on', hasM);
@@ -2721,9 +2897,52 @@
     if (state.overlay === 'none') {
       lcdMain.classList.remove('hidden'); lcdOv.classList.add('hidden');
       document.getElementById('lcd-expr').innerHTML = renderMathPrint(state.expr, state.cursor);
-      document.getElementById('lcd-hint').textContent = state.stoPending ? 'STO → A–F, x, y, z, M' : state.rclPending ? 'RCL → A–F, x, y, z, M' : state.hypMode ? 'hyp → sin/cos/tan' : state.hint;
       const resEl = document.getElementById('lcd-result');
-      if (state.lastHtml) resEl.innerHTML = state.lastHtml; else resEl.textContent = state.lastDisp;
+      let liveHint = '';
+      if (!state.justEval && state.expr.trim() && !state.expr.includes('=') && !state.expr.includes('()')) {
+        let pv = null;
+        try {
+          pv = evalExpression(state.expr, {}, state.app === 'cmplx', state.angle, state.vars);
+        } catch (_) {
+          // Try auto-closing open parentheses for smooth live preview (e.g. sin(30)
+          const opens = (state.expr.match(/\(/g) || []).length;
+          const closes = (state.expr.match(/\)/g) || []).length;
+          if (opens > closes) {
+            try { pv = evalExpression(state.expr + ')'.repeat(opens - closes), {}, state.app === 'cmplx', state.angle, state.vars); } catch (__) {}
+          }
+        }
+        const okPv = pv !== null && (pv instanceof Complex || (typeof pv === 'number' && Number.isFinite(pv)) || (pv && typeof pv === 'object' && pv._pair));
+        if (okPv) {
+          const pvCycles = buildFormatCycles(pv, state.angle, state.fmt);
+          const decIdx = pvCycles.findIndex(c => c.label === 'Dec');
+          const wantDec = state.ioMode === 'math_dec' || state.ioMode === 'line_dec';
+          const defIdx = wantDec ? (decIdx !== -1 ? decIdx : pvCycles.length - 1) : 0;
+          if (state.previewExpr !== state.expr) {
+            state.cycles = pvCycles;
+            state.cycleIdx = defIdx;
+            state.previewExpr = state.expr;
+          } else {
+            state.cycles = pvCycles;
+            if (state.cycleIdx >= pvCycles.length) state.cycleIdx = defIdx;
+          }
+          const cur = pvCycles[state.cycleIdx] || pvCycles[0];
+          state.lastRaw = pv;
+          state.lastDisp = cur.text;
+          state.lastHtml = cur.html;
+          resEl.classList.add('is-preview');
+          if (cur.html) resEl.innerHTML = cur.html; else resEl.textContent = cur.text;
+          liveHint = prefs.lang === 'vi' ? `${is880Now ? 'EXE' : '='}: Lưu` : `${is880Now ? 'EXE' : '='}: Save`;
+        } else {
+          state.previewExpr = null;
+          resEl.classList.add('is-preview');
+          resEl.textContent = '';
+        }
+      } else {
+        state.previewExpr = null;
+        resEl.classList.remove('is-preview');
+        if (state.lastHtml) resEl.innerHTML = state.lastHtml; else resEl.textContent = state.lastDisp;
+      }
+      document.getElementById('lcd-hint').textContent = state.stoPending ? 'STO → A–F, x, y, z, M' : state.rclPending ? 'RCL → A–F, x, y, z, M' : state.hypMode ? 'hyp → sin/cos/tan' : (liveHint || state.hint);
     } else {
       const sameOv = lcdOv.dataset.lastOverlay === state.overlay;
       const prevScroll = sameOv ? lcdOv.scrollTop : 0;
@@ -2744,7 +2963,10 @@
             lcdOv.scrollTop = Math.max(0, elBottom - lcdOv.clientHeight + 3);
           }
         } else if (typeof focused.scrollIntoView === 'function') {
-          focused.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+          focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+        }
+        if (focused.classList && focused.classList.contains('eq-coef') && typeof focused.scrollIntoView === 'function') {
+          focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
         }
       }
     }
@@ -2773,17 +2995,133 @@
         </div>`;
     }
     const L = T('lcd');
-    if (state.overlay === 'settings') {
-      const items = [
-        ['ang:DEG', `1: ${L.deg}`, state.angle === 'DEG'], ['ang:RAD', `2: ${L.rad}`, state.angle === 'RAD'],
-        ['ang:GRA', `3: ${L.gra}`, state.angle === 'GRA'], ['fmt:NORM', '4: Norm', state.fmt === 'NORM'],
-        ['fmt:FIX2', '5: Fix 2', state.fmt === 'FIX2'], ['fmt:SCI', '6: Sci', state.fmt === 'SCI'],
-        ['snd:toggle', `7: ${L.sound} ${soundOn ? 'ON' : 'OFF'}`, soundOn]
-      ];
-
+    const getSettingsMenu = (ov) => {
+      const vi = prefs.lang === 'vi';
+      if (ov === 'settings') {
+        if (is880) {
+          return {
+            title: vi ? 'Cài đặt' : 'Settings',
+            type: 'nav',
+            items: [
+              ['set_nav:settings_calc', vi ? 'Cài đặt phép tính' : 'Calc Settings', '⊞'],
+              ['set_nav:settings_sys', vi ? 'Cài đặt Hệ thống' : 'System Settings', '⚙'],
+              ['set_nav:settings_reset', vi ? 'Cài đặt lại' : 'Reset', '↺'],
+              ['set_nav:settings_start', vi ? 'Bắt đầu' : 'Quick Start', '▶']
+            ]
+          };
+        }
+        return {
+          title: vi ? 'Cài đặt (SETUP)' : 'SETUP',
+          type: 'nav',
+          items: [
+            ['set_nav:settings_io', vi ? '1: Nhập/Xuất' : '1: Input/Output', ''],
+            ['set_nav:settings_ang', vi ? '2: Đơn vị góc' : '2: Angle Unit', ''],
+            ['set_nav:settings_fmt', vi ? '3: Định dạng số' : '3: Number Format', ''],
+            ['set_nav:settings_eng', vi ? '4: Ký hiệu kỹ thuật' : '4: Engineer Symbol', ''],
+            ['set_nav:settings_sys', vi ? '5: Cài đặt Hệ thống' : '5: System Settings', ''],
+            ['set_nav:settings_reset', vi ? '6: Cài đặt lại' : '6: Reset', '']
+          ]
+        };
+      }
+      if (ov === 'settings_calc') {
+        return {
+          title: vi ? 'Cài đặt phép tính' : 'Calc Settings',
+          type: 'nav',
+          items: [
+            ['set_nav:settings_io', vi ? 'Nhập/Xuất' : 'Input/Output', '⊞'],
+            ['set_nav:settings_ang', vi ? 'Đơn vị góc' : 'Angle Unit', '∠'],
+            ['set_nav:settings_fmt', vi ? 'Định dạng số' : 'Number Format', '#'],
+            ['set_nav:settings_eng', vi ? 'Ký hiệu kỹ thuật' : 'Engineer Symbol', 'E']
+          ]
+        };
+      }
+      if (ov === 'settings_io') {
+        return {
+          title: vi ? 'Nhập/Xuất' : 'Input/Output',
+          type: 'radio',
+          items: [
+            ['io:math_math', vi ? 'STn vào/ra' : 'MathI/MathO', state.ioMode === 'math_math'],
+            ['io:math_dec', vi ? 'STn vào/Stp ra' : 'MathI/DecimalO', state.ioMode === 'math_dec'],
+            ['io:line_line', vi ? 'Dòng vào/ra' : 'LineI/LineO', state.ioMode === 'line_line'],
+            ['io:line_dec', vi ? 'Dòng vào/Stp ra' : 'LineI/DecimalO', state.ioMode === 'line_dec']
+          ]
+        };
+      }
+      if (ov === 'settings_ang') {
+        return {
+          title: vi ? 'Đơn vị góc' : 'Angle Unit',
+          type: 'radio',
+          items: [
+            ['ang:DEG', vi ? 'Độ' : 'Degree', state.angle === 'DEG'],
+            ['ang:RAD', 'Radian', state.angle === 'RAD'],
+            ['ang:GRA', 'Grad', state.angle === 'GRA']
+          ]
+        };
+      }
+      if (ov === 'settings_fmt') {
+        return {
+          title: vi ? 'Định dạng số' : 'Number Format',
+          type: 'radio',
+          items: [
+            ['fmt:NORM', 'Norm', state.fmt === 'NORM'],
+            ['fmt:FIX2', 'Fix 2', state.fmt === 'FIX2'],
+            ['fmt:SCI', 'Sci', state.fmt === 'SCI']
+          ]
+        };
+      }
+      if (ov === 'settings_eng') {
+        return {
+          title: vi ? 'Ký hiệu kỹ thuật' : 'Engineer Symbol',
+          type: 'radio',
+          items: [
+            ['engsym:on', vi ? 'Bật' : 'On', state.engSym === true],
+            ['engsym:off', vi ? 'Tắt' : 'Off', state.engSym === false]
+          ]
+        };
+      }
+      if (ov === 'settings_sys') {
+        return {
+          title: vi ? 'Cài đặt Hệ thống' : 'System Settings',
+          type: 'nav',
+          items: [
+            ['sys_lang', (vi ? 'Ngôn ngữ: Tiếng Việt' : 'Language: English'), '🌐'],
+            ['snd:toggle', `${L.sound}: ${soundOn ? (vi ? 'Bật' : 'On') : (vi ? 'Tắt' : 'Off')}`, '♪']
+          ]
+        };
+      }
+      if (ov === 'settings_reset') {
+        return {
+          title: vi ? 'Cài đặt lại' : 'Reset',
+          type: 'nav',
+          items: [
+            ['rst:settings', vi ? 'Cài đặt & Dữ liệu' : 'Settings & Data', '⊞'],
+            ['rst:vars', vi ? 'Biến nhớ' : 'Variable Memory', 'M'],
+            ['rst:all', vi ? 'Khởi tạo tất cả' : 'Initialize All', '↺']
+          ]
+        };
+      }
+      return null;
+    };
+    if (state.overlay === 'settings_start') {
+      const modelTxt = state.model === 'fx880plus' ? 'fx-880BTG PLUS' : (state.model === 'fx880' ? 'fx-880BTG' : 'fx-580VN X');
       return `
-        <div class="ov-title"><span>${is880 ? L.settings : L.setup}</span><span>1–${items.length} / ▲▼+OK</span></div>
-        <div class="ov-list">${items.map(([act, l, on], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>${on ? '●' : ''}</span></button>`).join('')}</div>`;
+        <div class="ov-title"><span>${prefs.lang === 'vi' ? 'Bắt đầu' : 'Quick Start'}</span><span>OK / ↩</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;text-align:center;">
+          <div style="font-size:16px;font-weight:900;letter-spacing:0.14em;">CASIO ${modelTxt}</div>
+          <div style="font-size:9.5px;font-weight:800;">Boost Your Curiosity</div>
+          <div style="font-size:8.4px;opacity:0.85;">${prefs.lang === 'vi' ? 'Bấm OK hoặc ↩ để tiếp tục' : 'Press OK or ↩ to continue'}</div>
+        </div>`;
+    }
+    const setMenu = getSettingsMenu(state.overlay);
+    if (setMenu) {
+      return `
+        <div class="ov-title"><span>${setMenu.title}</span><span>▲▼+OK</span></div>
+        <div class="ov-list">${setMenu.items.map(([act, l, meta], i) => {
+          if (setMenu.type === 'radio') {
+            return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left"><span class="set-radio">${meta ? '◉' : '○'}</span><span>${l}</span></span></button>`;
+          }
+          return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left">${meta ? `<span class="set-ico">${meta}</span>` : ''}<span>${l}</span></span><span>▸</span></button>`;
+        }).join('')}</div>`;
     }
     if (state.overlay === 'catalog') {
       if (is880) {
@@ -2874,74 +3212,92 @@
     }
     if (state.overlay === 'eq_sub') {
       const isSim = state.eqCat === 'sim';
-      const prompt = isSim ? L.unknownsPrompt : L.degreePrompt;
+      const polyLabels = { 2: 'ax²+bx+c=0', 3: 'ax³+bx²+cx+d=0', 4: 'ax⁴+bx³+cx²+dx+e=0' };
       const items = [2, 3, 4].map(n => [
         `eq:${isSim ? 'sim' : 'poly'}${n}`,
-        `${n}: ${isSim ? L.unknownItem(n) : L.degreeItem(n)}`
+        isSim ? L.unknownItem(n) : polyLabels[n]
       ]);
       return `
-        <div class="ov-title"><span>${isSim ? L.simulEq : L.polyEq} — ${prompt}</span><span>2~4</span></div>
+        <div class="ov-title"><span>${isSim ? L.simulEq : L.polyEq}</span><span>2~4</span></div>
         <div class="ov-list">${items.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'eq_in') {
       const f = state.eqFields[state.eqStep] || { label: '', val: '0' };
       const isSim = state.eqType.startsWith('sim');
+      const coefSpan = (idx) => {
+        const it = state.eqFields[idx] || { val: '0' };
+        const disp = (idx === state.eqStep && state.editingField) ? (state.fieldBackup ?? it.val) : it.val;
+        return `<span class="eq-coef ${idx === state.eqStep ? 'focus' : ''}" data-ov="eq_step:${idx}">${escapeHtml(disp)}</span>`;
+      };
+      const footerBar = state.editingField
+        ? `<div class="eq-preview-bar"><span class="eq-edit-left">${escapeHtml(f.val)}<span class="eq-edit-caret"></span></span><span></span></div>`
+        : `<div class="eq-preview-bar"><button type="button" class="ov-btn active" data-ov="eq_solve_now">${L.solve}</button><span class="eq-preview-val">${escapeHtml(f.val)}</span></div>`;
       if (isSim) {
         const n = parseInt(state.eqType.slice(3), 10);
-        const cols = n === 2 ? ['x', 'y', '='] : n === 3 ? ['x', 'y', 'z', '='] : ['x', 'y', 'z', 't', '='];
-        const formTxt = n === 2 ? 'aₙx + bₙy = cₙ' : n === 3 ? 'aₙx + bₙy + cₙz = dₙ' : 'aₙx + bₙy + cₙz + dₙt = eₙ';
-        const rowN = Math.floor(state.eqStep / (n + 1)) + 1;
-        const colSym = cols[state.eqStep % (n + 1)];
+        const vars = ['x', 'y', 'z', 't'].slice(0, n);
         let rowsHtml = '';
         for (let r = 0; r < n; r++) {
-          let tds = `<th class="row-num">${r + 1}</th>`;
-          for (let c = 0; c <= n; c++) {
+          let line = '';
+          for (let c = 0; c < n; c++) {
             const idx = r * (n + 1) + c;
-            const it = state.eqFields[idx];
-            tds += `<td class="eq-cell ${idx === state.eqStep ? 'focus' : ''}" data-ov="eq_step:${idx}">${escapeHtml(it.val)}</td>`;
+            if (c > 0) line += `<span class="eq-op">+</span>`;
+            line += `${coefSpan(idx)}<span class="eq-var">${vars[c]}</span>`;
           }
-          rowsHtml += `<tr>${tds}</tr>`;
+          const rhsIdx = r * (n + 1) + n;
+          line += `<span class="eq-op">=</span>${coefSpan(rhsIdx)}`;
+          rowsHtml += `<div class="eq-sim-row">${line}</div>`;
         }
+        const braceSvg = '<svg class="eq-brace-svg" viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M10 3 C4 3 5 45 1 50 C5 55 4 97 10 97" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
         return `
           <div class="eq-tier-wrap">
-            <div class="eq-formula-bar"><span>${formTxt}</span><span>${L.simulEq}</span></div>
-            <div class="eq-matrix-wrap">
-              <table class="eq-matrix-table">
-                <thead><tr><th class="row-num"></th>${cols.map(ch => `<th>${ch}</th>`).join('')}</tr></thead>
-                <tbody>${rowsHtml}</tbody>
-              </table>
+            <div class="eq-sim-wrap">
+              ${braceSvg}
+              <div class="eq-sim-rows">${rowsHtml}</div>
             </div>
-            <div class="eq-preview-bar">
-              <span>${rowN},${colSym}:</span>
-              <span class="eq-preview-val">${escapeHtml(f.val)}</span>
-              <button type="button" class="ov-btn active" data-ov="eq_solve_now">${L.solve}</button>
-            </div>
+            ${footerBar}
           </div>`;
       } else {
         const d = parseInt(state.eqType.slice(4), 10);
-        const hdrs = ['a', 'b', 'c', 'd', 'e'].slice(0, d + 1);
-        const formTxt = d === 2 ? 'ax² + bx + c = 0' : d === 3 ? 'ax³ + bx² + cx + d = 0' : 'ax⁴ + bx³ + cx² + dx + e = 0';
-        const tds = state.eqFields.map((it, idx) => `<td class="eq-cell ${idx === state.eqStep ? 'focus' : ''}" data-ov="eq_step:${idx}">${escapeHtml(it.val)}</td>`).join('');
+        const formTxt = d === 2 ? 'ax²+bx+c=0' : d === 3 ? 'ax³+bx²+cx+d=0' : 'ax⁴+bx³+cx²+dx+e=0';
+        let polyLines = '';
+        if (d === 2) {
+          polyLines = `<div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x²</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-op">= 0</span></div>`;
+        } else if (d === 3) {
+          polyLines = `
+            <div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x³</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x²</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-var">x</span></div>
+            <div class="eq-poly-line indent"><span class="eq-op">+</span>${coefSpan(3)}<span class="eq-op">= 0</span></div>`;
+        } else {
+          polyLines = `
+            <div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x⁴</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x³</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-var">x²</span></div>
+            <div class="eq-poly-line indent"><span class="eq-op">+</span>${coefSpan(3)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(4)}<span class="eq-op">= 0</span></div>`;
+        }
         return `
           <div class="eq-tier-wrap">
-            <div class="eq-formula-bar"><span>${formTxt}</span><span>${L.polyEq}</span></div>
-            <div class="eq-matrix-wrap">
-              <table class="eq-matrix-table">
-                <thead><tr>${hdrs.map(h => `<th>${h}</th>`).join('')}</tr></thead>
-                <tbody><tr>${tds}</tr></tbody>
-              </table>
-            </div>
-            <div class="eq-preview-bar">
-              <span>${f.label} =</span>
-              <span class="eq-preview-val">${escapeHtml(f.val)}</span>
-              <button type="button" class="ov-btn active" data-ov="eq_solve_now">${L.solve}</button>
-            </div>
+            <div class="eq-formula-bar"><span>${formTxt}</span><span></span></div>
+            <div class="eq-poly-wrap">${polyLines}</div>
+            ${footerBar}
           </div>`;
       }
     }
     if (state.overlay === 'eq_res') {
-      return `<div class="ov-title"><span>${L.result} (▲▼ / EXE)</span><button type="button" class="ov-btn" data-ov="open_eq">${L.menu}</button></div>
-        <div class="ov-list">${state.eqResults.map((r, i) => `<div class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}">${escapeHtml(r)}</div>`).join('')}</div>`;
+      const total = Math.max(1, state.eqResults.length);
+      const idx = Math.min(state.ovIdx, total - 1);
+      const item = state.eqResults[idx];
+      if (!item || item.msg) {
+        return `<div class="eq-res-page">
+          <div class="eq-res-center">${escapeHtml(item ? item.msg : '')}</div>
+          <div class="eq-res-foot"><span>EXE / AC: ${L.back}</span><button type="button" class="ov-btn" data-ov="eq_back_in">${L.back}</button></div>
+        </div>`;
+      }
+      const valHtml = (!state.eqResDec && item.html) ? item.html : escapeHtml(state.eqResDec ? (item.decText || item.text) : item.text);
+      return `<div class="eq-res-page">
+        <div>
+          ${item.top ? `<div class="eq-res-top">${escapeHtml(item.top)}</div>` : ''}
+          <div class="eq-res-lbl">${escapeHtml(item.label || '')}</div>
+        </div>
+        <div class="eq-res-val">${valHtml}</div>
+        <div class="eq-res-foot"><span>${idx + 1}/${total} ▲▼ EXE</span><span><button type="button" class="ov-btn" data-ov="eq_res_fmt">S⇔D</button> <button type="button" class="ov-btn" data-ov="eq_back_in">${L.back}</button></span></div>
+      </div>`;
     }
     if (state.overlay === 'solver') {
       return `<div class="ov-title"><span>${L.solverTitle}</span><button type="button" class="ov-btn active" data-ov="run_solver">${L.solve}</button></div>
@@ -2950,7 +3306,8 @@
         <div style="font-weight:800;font-size:10.5px;">${escapeHtml(state.eqResults[0] || 'f(x)=g(x) → EXE')}</div>`;
     }
     if (state.overlay === 'ineq_sel') {
-      const items = [2, 3, 4].map(d => [`ineq_deg_pick:${d}`, `${d}: ${L.degreeItem(d)}`]);
+      const forms = { 2: 'ax²+bx+c', 3: 'ax³+bx²+cx+d', 4: 'ax⁴+bx³+cx²+dx+e' };
+      const items = [2, 3, 4].map(d => [`ineq_deg_pick:${d}`, forms[d]]);
       return `
         <div class="ov-title"><span>${L.ineqDegPrompt}</span><span>2~4</span></div>
         <div class="ov-list">${items.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
@@ -2964,23 +3321,31 @@
         <div class="ov-list">${ops.map(([op, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="ineq_op_pick:${op}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'ineq') {
-      const d = state.ineqDeg, names = ['a', 'b', 'c', 'd', 'e'].slice(0, d + 1);
+      const d = state.ineqDeg, op = state.ineqOp;
       const polyTxt = d === 2 ? 'ax²+bx+c' : d === 3 ? 'ax³+bx²+cx+d' : 'ax⁴+bx³+cx²+dx+e';
-      const curName = names[state.ineqCur] || 'a';
       const curVal = state.ineqCoeffs[state.ineqCur] ?? '0';
+      const icSpan = (i) => {
+        const disp = (i === state.ineqCur && state.editingField) ? (state.fieldBackup ?? state.ineqCoeffs[i]) : state.ineqCoeffs[i];
+        return `<span class="eq-coef ${state.ineqCur === i ? 'focus' : ''}" data-ov="ineq_cur:${i}">${escapeHtml(disp)}</span>`;
+      };
+      let lines = '';
+      if (d === 2) {
+        lines = `<div class="eq-poly-line">${icSpan(0)}<span class="eq-var">x²</span><span class="eq-op">+</span>${icSpan(1)}<span class="eq-var">x</span><span class="eq-op">+</span>${icSpan(2)}<span class="eq-op">${op} 0</span></div>`;
+      } else if (d === 3) {
+        lines = `<div class="eq-poly-line">${icSpan(0)}<span class="eq-var">x³</span><span class="eq-op">+</span>${icSpan(1)}<span class="eq-var">x²</span><span class="eq-op">+</span>${icSpan(2)}<span class="eq-var">x</span></div>
+          <div class="eq-poly-line indent"><span class="eq-op">+</span>${icSpan(3)}<span class="eq-op">${op} 0</span></div>`;
+      } else {
+        lines = `<div class="eq-poly-line">${icSpan(0)}<span class="eq-var">x⁴</span><span class="eq-op">+</span>${icSpan(1)}<span class="eq-var">x³</span><span class="eq-op">+</span>${icSpan(2)}<span class="eq-var">x²</span></div>
+          <div class="eq-poly-line indent"><span class="eq-op">+</span>${icSpan(3)}<span class="eq-var">x</span><span class="eq-op">+</span>${icSpan(4)}<span class="eq-op">${op} 0</span></div>`;
+      }
+      const foot = state.editingField
+        ? `<div class="eq-preview-bar"><span class="eq-edit-left">${escapeHtml(curVal)}<span class="eq-edit-caret"></span></span><span></span></div>`
+        : `<div class="eq-preview-bar"><button type="button" class="ov-btn active" data-ov="run_ineq">${L.solve}</button><span class="eq-preview-val">${escapeHtml(state.ineqOut || curVal)}</span></div>`;
       return `
         <div class="eq-tier-wrap">
-          <div class="eq-formula-bar"><span>${polyTxt} ${state.ineqOp} 0</span><button type="button" class="ov-btn" data-ov="open_ineq_sel">${L.menu}</button></div>
-          <div class="eq-matrix-wrap">
-            <table class="eq-matrix-table">
-              <thead><tr>${names.map(nm => `<th>${nm}</th>`).join('')}</tr></thead>
-              <tbody><tr>${names.map((_, i) => `<td class="eq-cell ${state.ineqCur === i ? 'focus' : ''}" data-ov="ineq_cur:${i}">${escapeHtml(state.ineqCoeffs[i])}</td>`).join('')}</tr></tbody>
-            </table>
-          </div>
-          <div class="eq-preview-bar">
-            <span>${state.ineqOut ? escapeHtml(state.ineqOut) : `${curName} = ${escapeHtml(curVal)}`}</span>
-            <button type="button" class="ov-btn active" data-ov="run_ineq">${L.solve}</button>
-          </div>
+          <div class="eq-formula-bar"><span>${polyTxt}${op}0</span><button type="button" class="ov-btn" data-ov="open_ineq_sel">${L.menu}</button></div>
+          <div class="eq-poly-wrap">${lines}</div>
+          ${foot}
         </div>`;
     }
     if (state.overlay === 'ratio') {
@@ -3286,7 +3651,7 @@
           let s1=0,s2=0,s3=0,s4=0,sy=0,sxy=0,sx2y=0;
           for (let i=0;i<n;i++){ const x=X[i],y=Y[i],x2=x*x; s1+=x;s2+=x2;s3+=x2*x;s4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y; }
           const res = solveSimN([n,s1,s2,sy, s1,s2,s3,sxy, s2,s3,s4,sx2y], 3);
-          state.stOut = res.length === 3 ? `a=${res[0].split('= ')[1]} b=${res[1].split('= ')[1]} c=${res[2].split('= ')[1]}` : 'Singular';
+          state.stOut = (res.length === 3 && !res[0].msg) ? `a=${res[0].decText} b=${res[1].decText} c=${res[2].decText}` : 'Singular';
         }
       } else if (state.stReg === 'log') {
         if (X.some(v => v <= 0)) state.stOut = 'Need x>0'; else { const { a, b, r } = fitLin(X.map(Math.log), Y); state.stOut = `a=${formatNum(a)} b=${formatNum(b)} r=${formatNum(r)}`; }
@@ -3535,8 +3900,27 @@
 
   function runOverlayAction(act) {
     if (act.startsWith('app:')) openApp(act.slice(4));
-    else if (act.startsWith('ang:')) { state.angle = act.slice(4); state.overlay = 'none'; saveSession(); render(); }
-    else if (act.startsWith('fmt:')) { state.fmt = act.slice(4); state.overlay = 'none'; saveSession(); render(); }
+    else if (act.startsWith('set_nav:')) { state.overlay = act.slice(8); state.ovIdx = 0; render(); }
+    else if (act.startsWith('io:')) { state.ioMode = act.slice(3); saveSession(); render(); }
+    else if (act.startsWith('ang:')) { state.angle = act.slice(4); saveSession(); render(); }
+    else if (act.startsWith('fmt:')) { state.fmt = act.slice(4); saveSession(); render(); }
+    else if (act.startsWith('engsym:')) { state.engSym = act.slice(7) === 'on'; saveSession(); render(); }
+    else if (act === 'sys_lang') { setLanguage(prefs.lang === 'vi' ? 'en' : 'vi'); render(); }
+    else if (act.startsWith('rst:')) {
+      const mode = act.slice(4);
+      if (mode === 'settings' || mode === 'all') {
+        state.angle = 'DEG'; state.fmt = 'NORM'; state.ioMode = 'math_math'; state.engSym = false;
+      }
+      if (mode === 'vars' || mode === 'all') {
+        Object.keys(state.vars).forEach(k => { state.vars[k] = 0; });
+      }
+      if (mode === 'all') {
+        state.expr = ''; state.cursor = 0; state.lastRaw = 0; state.lastDisp = '0'; state.lastHtml = null;
+        state.cycles = []; state.history = []; state.histIdx = -1; state.app = 'calc';
+      }
+      state.overlay = 'none'; state.hint = 'RESET OK';
+      showToast(T('toastVarsReset')); saveSession(); render();
+    }
     else if (act.startsWith('ins:__ACT__:')) { runOverlayAction(act.slice(12)); }
     else if (act.startsWith('ins:')) { state.overlay = 'none'; insertStr(act.slice(4)); render(); }
     else if (act === 'snd:toggle') {
@@ -3579,6 +3963,8 @@
     }
     else if (act === 'open_solver') { state.overlay = 'solver'; state.eqResults = []; render(); }
     else if (act === 'open_eq') { state.overlay = 'eq_sel'; state.ovIdx = 0; render(); }
+    else if (act === 'eq_back_in') { state.overlay = 'eq_in'; state.eqStep = 0; state.freshField = true; state.editingField = false; render(); }
+    else if (act === 'eq_res_fmt') { state.eqResDec = !state.eqResDec; render(); }
     else if (act === 'open_table') { state.overlay = 'table_in'; render(); }
     else if (act === 'run_fact') {
       const f = primeFactorize(typeof state.lastRaw === 'number' ? state.lastRaw : NaN);
@@ -3599,6 +3985,7 @@
       try {
         const nums = state.eqFields.map(f => evalExpression(f.val || '0', {}, false, state.angle, state.vars));
         state.eqResults = state.eqType.startsWith('sim') ? solveSimN(nums, parseInt(state.eqType.slice(3), 10)) : solvePolyN(nums);
+        state.eqResDec = false;
         state.overlay = 'eq_res'; state.ovIdx = 0;
       } catch (_) { showToast('ERR'); }
       render();
@@ -3754,11 +4141,30 @@
     playClick(rawKey === 'EXE' || rawKey === 'OK' ? 520 : (rawKey === 'AC' || rawKey === 'DEL' ? 580 : 710));
     const key = rawKey === 'OK' ? 'EXE' : rawKey;
 
+    if (key === 'ON') {
+      if (window.__casioOffTimer) { clearTimeout(window.__casioOffTimer); window.__casioOffTimer = null; }
+      state.power = 'on'; state.overlay = 'none'; state.expr = ''; state.cursor = 0;
+      state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.hint = ''; clearMods(); render(); return;
+    }
+    if (state.power !== 'on') return;
+    if (key === 'AC' && state.shift) {
+      state.power = 'off_splash'; state.overlay = 'none'; clearMods(); render();
+      if (window.__casioOffTimer) clearTimeout(window.__casioOffTimer);
+      window.__casioOffTimer = setTimeout(() => {
+        if (state.power === 'off_splash') { state.power = 'off'; render(); }
+      }, 1100);
+      return;
+    }
     if (key === 'HOME') { state.overlay = state.shift ? 'settings' : 'home'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'SETTINGS') { state.overlay = 'settings'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'CONV_OPEN') { state.overlay = 'conv'; state.ovIdx = 0; clearMods(); render(); return; }
-    if (key === 'ON') { state.overlay = 'none'; state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.hint = ''; clearMods(); render(); return; }
     if (key === 'BACK') {
+      if (['settings_io', 'settings_ang', 'settings_fmt', 'settings_eng'].includes(state.overlay)) {
+        state.overlay = is880Family() ? 'settings_calc' : 'settings'; state.ovIdx = 0; clearMods(); render(); return;
+      }
+      if (['settings_calc', 'settings_sys', 'settings_reset', 'settings_start'].includes(state.overlay)) {
+        state.overlay = 'settings'; state.ovIdx = 0; clearMods(); render(); return;
+      }
       if (state.overlay === 'eq_res') state.overlay = 'eq_in';
       else if (state.overlay === 'eq_in') { state.overlay = 'eq_sub'; state.ovIdx = 0; }
       else if (state.overlay === 'eq_sub' || state.overlay === 'solver') { state.overlay = 'eq_sel'; state.ovIdx = 0; }
@@ -3787,7 +4193,6 @@
           render(); return;
         }
         if (state.overlay === 'eq_res') {
-          state.eqFields.forEach(f => { f.val = '0'; });
           state.eqStep = 0; state.freshField = true; state.editingField = false; state.fieldBackup = null;
           state.overlay = 'eq_in';
           render(); return;
@@ -3854,14 +4259,30 @@
         else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= acts.length) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
         render(); return;
       }
-      if (state.overlay === 'settings') {
-        const acts = ['ang:DEG','ang:RAD','ang:GRA','fmt:NORM','fmt:FIX2','fmt:SCI','snd:toggle'];
-
+      if (state.overlay === 'settings_start') {
+        if (key === 'EXE' || key === 'AC') { state.overlay = 'none'; clearMods(); render(); return; }
+        return;
+      }
+      if (state.overlay.startsWith('settings')) {
+        const map = {
+          settings: is880Family()
+            ? ['set_nav:settings_calc', 'set_nav:settings_sys', 'set_nav:settings_reset', 'set_nav:settings_start']
+            : ['set_nav:settings_io', 'set_nav:settings_ang', 'set_nav:settings_fmt', 'set_nav:settings_eng', 'set_nav:settings_sys', 'set_nav:settings_reset'],
+          settings_calc: ['set_nav:settings_io', 'set_nav:settings_ang', 'set_nav:settings_fmt', 'set_nav:settings_eng'],
+          settings_io: ['io:math_math', 'io:math_dec', 'io:line_line', 'io:line_dec'],
+          settings_ang: ['ang:DEG', 'ang:RAD', 'ang:GRA'],
+          settings_fmt: ['fmt:NORM', 'fmt:FIX2', 'fmt:SCI'],
+          settings_eng: ['engsym:on', 'engsym:off'],
+          settings_sys: ['sys_lang', 'snd:toggle'],
+          settings_reset: ['rst:settings', 'rst:vars', 'rst:all']
+        };
+        const acts = map[state.overlay] || [];
         const n = acts.length;
-        if (key === 'RIGHT' || key === 'DOWN') state.ovIdx = (state.ovIdx + 1) % n;
-        else if (key === 'LEFT' || key === 'UP') state.ovIdx = (state.ovIdx + n - 1) % n;
-        else if (key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
-        else if (/^[1-8]$/.test(key) && parseInt(key, 10) <= n) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
+        if (key === 'DOWN') state.ovIdx = (state.ovIdx + 1) % n;
+        else if (key === 'UP') state.ovIdx = (state.ovIdx + n - 1) % n;
+        else if (key === 'RIGHT' || key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
+        else if (key === 'LEFT') { handleKey('BACK'); return; }
+        else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= n) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
         render(); return;
       }
       if (state.overlay === 'ptable') {
@@ -3970,9 +4391,13 @@
       }
       if (state.overlay === 'eq_in') {
         if (key === 'EXE') {
-          commitCurrentField(state.eqFields, state.eqStep);
-          if (state.eqStep < state.eqFields.length - 1) { state.eqStep++; render(); }
-          else { runOverlayAction('eq_solve_now'); }
+          if (state.editingField) {
+            commitCurrentField(state.eqFields, state.eqStep);
+            if (state.eqStep < state.eqFields.length - 1) state.eqStep++;
+            render();
+          } else {
+            runOverlayAction('eq_solve_now');
+          }
           return;
         }
         const isSim = state.eqType.startsWith('sim');
@@ -3981,6 +4406,10 @@
         if (key === 'LEFT' && state.eqStep > 0) { commitCurrentField(state.eqFields, state.eqStep); state.eqStep--; render(); return; }
         if (isSim && key === 'DOWN' && state.eqStep + rowStride < state.eqFields.length) { commitCurrentField(state.eqFields, state.eqStep); state.eqStep += rowStride; render(); return; }
         if (isSim && key === 'UP' && state.eqStep - rowStride >= 0) { commitCurrentField(state.eqFields, state.eqStep); state.eqStep -= rowStride; render(); return; }
+        if (!isSim && state.eqFields.length >= 4) {
+          if (key === 'DOWN' && state.eqStep < 3) { commitCurrentField(state.eqFields, state.eqStep); state.eqStep = Math.min(state.eqFields.length - 1, state.eqStep + 3); render(); return; }
+          if (key === 'UP' && state.eqStep >= 3) { commitCurrentField(state.eqFields, state.eqStep); state.eqStep = Math.max(0, state.eqStep - 3); render(); return; }
+        }
         const nv = editDigitField(state.eqFields[state.eqStep].val, key);
         if (nv !== null) { state.eqFields[state.eqStep].val = nv; render(); }
         return;
@@ -4003,8 +4432,15 @@
       }
       if (state.overlay === 'eq_res') {
         const len = Math.max(1, state.eqResults.length);
-        if (key === 'DOWN' || key === 'RIGHT' || key === 'EXE') { state.ovIdx = (state.ovIdx + 1) % len; render(); return; }
+        if (key === 'FORMAT') { state.eqResDec = !state.eqResDec; render(); return; }
+        if (key === 'EXE') {
+          if (state.ovIdx + 1 < len) { state.ovIdx++; render(); }
+          else { runOverlayAction('eq_back_in'); }
+          return;
+        }
+        if (key === 'DOWN' || key === 'RIGHT') { state.ovIdx = (state.ovIdx + 1) % len; render(); return; }
         if (key === 'UP' || key === 'LEFT') { state.ovIdx = (state.ovIdx + len - 1) % len; render(); return; }
+        return;
       }
       if (state.overlay === 'solver' && key === 'EXE') { runOverlayAction('run_solver'); return; }
       if (state.overlay === 'ineq') {
@@ -4012,9 +4448,14 @@
         if (key === 'RIGHT') { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = (state.ineqCur + 1) % cnt; state.ineqOut = ''; render(); return; }
         if (key === 'LEFT') { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = (state.ineqCur + cnt - 1) % cnt; state.ineqOut = ''; render(); return; }
         if (key === 'EXE') {
-          commitCurrentField(state.ineqCoeffs, state.ineqCur);
-          if (state.ineqCur < cnt - 1 && !state.ineqOut) { state.ineqCur++; render(); return; }
-          runOverlayAction('run_ineq'); return;
+          if (state.editingField) {
+            commitCurrentField(state.ineqCoeffs, state.ineqCur);
+            if (state.ineqCur < cnt - 1) state.ineqCur++;
+            render();
+          } else {
+            runOverlayAction('run_ineq');
+          }
+          return;
         }
         const nv = editDigitField(state.ineqCoeffs[state.ineqCur], key);
         if (nv !== null) { state.ineqCoeffs[state.ineqCur] = nv; state.ineqOut = ''; render(); }
@@ -4104,8 +4545,16 @@
       clearMods(); render(); return;
     }
 
-    if (key === 'LEFT') { state.justEval = false; if (state.cursor > 0) state.cursor--; render(); return; }
-    if (key === 'RIGHT') { state.justEval = false; if (state.cursor < state.expr.length) state.cursor++; render(); return; }
+    if (key === 'LEFT') {
+      state.justEval = false;
+      if (state.expr.length > 0) state.cursor = state.cursor > 0 ? state.cursor - 1 : state.expr.length;
+      render(); return;
+    }
+    if (key === 'RIGHT') {
+      state.justEval = false;
+      if (state.expr.length > 0) state.cursor = state.cursor < state.expr.length ? state.cursor + 1 : 0;
+      render(); return;
+    }
     if (key === 'DOWN') {
       // If inside numerator of (...)/(...), jump cursor into denominator
       const slashIdx = state.expr.indexOf(')/(', state.cursor);
@@ -4132,7 +4581,7 @@
       }
       return;
     }
-    if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.engExp = null; state.justEval = false; state.hint = ''; clearMods(); render(); return; }
+    if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.hint = ''; clearMods(); render(); return; }
     if (key === 'DEL') { if (state.cursor > 0) { state.expr = state.expr.slice(0, state.cursor - 1) + state.expr.slice(state.cursor); state.cursor--; state.justEval = false; } clearMods(); render(); return; }
     if (key === 'FORMAT' && !state.alpha) {
       if (state.shift && is880Family()) { state.shift = false; handleKey('ENG'); return; }
@@ -4161,7 +4610,9 @@
         state.vars.PreAns = state.vars.Ans;
         state.vars.Ans = (res && res._pair) ? res.primary : res;
         state.cycles = buildFormatCycles(res, state.angle, state.fmt);
-        state.cycleIdx = state.shift ? state.cycles.length - 1 : 0;
+        const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+        const wantDec = state.shift || state.ioMode === 'math_dec' || state.ioMode === 'line_dec';
+        state.cycleIdx = wantDec ? (decIdx !== -1 ? decIdx : state.cycles.length - 1) : 0;
         const cur = state.cycles[state.cycleIdx];
         state.lastDisp = cur.text; state.lastHtml = cur.html;
         state.hint = state.cycles.length > 1 ? (is880Family() ? 'FORMAT' : 'S⇔D') : '';
@@ -4189,11 +4640,32 @@
       clearMods(); render(); return;
     }
     if (state.shift) {
+      if (key === 'FRAC') {
+        if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+        const before = state.expr.slice(0, state.cursor);
+        const after = state.expr.slice(state.cursor);
+        const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
+        const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
+        if (mBefore) {
+          // Mixed fraction: whole number before cursor -> W + ()/()
+          state.expr = `${before}+()/()${after}`;
+          state.cursor = before.length + 2; // inside numerator ()
+        } else if (mAfter) {
+          // Cursor wrapped to start before number (e.g. |8961) -> ()/(8961) with cursor in numerator
+          const den = mAfter[1], tail = after.slice(den.length);
+          state.expr = `${before}()/(${den})${tail}`;
+          state.cursor = before.length + 1; // inside numerator ()
+        } else {
+          state.expr = `${before}()+()/()${after}`;
+          state.cursor = before.length + 1;
+        }
+        clearMods(); render(); return;
+      }
       if (is880Family()) {
         const s880 = {
           '7':'π', '8':'e', '9':'i', '4':'A', '5':'B', '6':'C', '1':'D', '2':'E', '3':'F',
           '0':'x', DOT:'y', EXP:'z', ADD:'°', SUB:'-', MUL:'P', DIV:'C',
-          VAR:'∠', FRAC:'/', SQRT:'cbrt(', POW:'^(-1)', SQ:'log(', LOGB:'ln(',
+          VAR:'∠', SQRT:'cbrt(', POW:'^(-1)', SQ:'log(', LOGB:'ln(',
           ANS:'PreAns', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'=', RPAREN:','
         };
         if (s880[key]) insertStr(s880[key]);
@@ -4224,11 +4696,17 @@
       if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
       const before = state.expr.slice(0, state.cursor);
       const after = state.expr.slice(state.cursor);
-      const m = before.match(/([0-9a-zA-Zπe.]+)$/);
-      if (m) {
-        const num = m[1], head = before.slice(0, -num.length);
+      const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
+      const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
+      if (mBefore) {
+        const num = mBefore[1], head = before.slice(0, -num.length);
         state.expr = `${head}(${num})/()${after}`;
         state.cursor = head.length + num.length + 4; // inside denominator ()
+      } else if (mAfter) {
+        // Cursor at start before number (e.g. |8961) -> ()/(8961) with cursor in numerator
+        const den = mAfter[1], tail = after.slice(den.length);
+        state.expr = `${before}()/(${den})${tail}`;
+        state.cursor = before.length + 1; // inside numerator ()
       } else {
         state.expr = `${before}()/()${after}`;
         state.cursor = before.length + 1; // inside numerator ()
@@ -4282,9 +4760,14 @@
     if (state.model && !document.getElementById('app-container').classList.contains('hidden')) saveSession();
     state.model = (modelId === 'fx580' || modelId === 'fx880plus') ? modelId : 'fx880';
     storage.set(KEY_LAST, state.model);
-    const allowed = getActiveApps().map(a => a.id);
-    if (!allowed.includes(state.app)) { state.app = 'calc'; state.overlay = 'none'; }
     restoreSession(state.model);
+    state.power = 'on';
+    state.app = 'calc';
+    state.overlay = 'none';
+    state.ovIdx = 0;
+    state.stoPending = false;
+    state.rclPending = false;
+    clearMods();
     document.getElementById('launcher-screen').classList.add('hidden');
     document.getElementById('app-container').classList.remove('hidden');
     document.body?.classList?.add('in-calc');
