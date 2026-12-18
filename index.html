@@ -142,24 +142,28 @@
     .launcher-footer { text-align: center; margin-top: 16px; font-size: 12px; color: var(--text-muted); }
 
     /* ---- Main Workspace ---- */
-    body.in-calc.model-880 { background: #8f8987; }
-    body.in-calc.model-880plus { background: #2c323d; }
-    body.in-calc.model-580 { background: #141519; }
+    body.in-calc.model-880 { background: #121316; }
+    body.in-calc.model-880plus { background: #0e0f12; }
+    body.in-calc.model-580 { background: #0b0c0f; }
     .calc-shell.theme-880.is-plus {
-      background: linear-gradient(180deg, #3c4352 0%, #2b313d 48%, #1e232c 100%);
-      border-color: #64748b;
+      background: linear-gradient(180deg, #28292c 0%, #1d1e21 48%, #141517 100%);
+      border-color: #3f4146;
     }
     .calc-shell.theme-880.is-plus .lcd-bezel {
-      background: linear-gradient(180deg, #232833, #171b23);
-      border-color: #475569;
+      background: #0c0d0f;
+      border-color: #34363b;
     }
-    .calc-shell.theme-880.is-plus .lcd-bezel::after { content: "CLASSWIZ PLUS"; color: #fde047; }
-    .calc-shell.theme-880.is-plus .brand-model { color: #fde047; }
+    .calc-shell.theme-880.is-plus .lcd-bezel::after { content: "CLASSWIZ PLUS"; color: #facc15; }
+    .calc-shell.theme-880.is-plus .brand-model { color: #facc15; }
+    .calc-shell.theme-880.is-plus .dpad-880 {
+      background: radial-gradient(circle, #2a2c30 0%, #191a1d 100%);
+      border-color: #3b3d42;
+    }
     .calc-shell.theme-880.is-plus .kbtn.k-880-round,
     .calc-shell.theme-880.is-plus .dpad-880 .dpad-cross-btn,
     .calc-shell.theme-880.is-plus .pg-rocker {
-      background: linear-gradient(180deg, #4b5563, #334155);
-      color: #f8fafc; border-color: #64748b;
+      background: linear-gradient(180deg, #35373c, #232529);
+      color: #f8fafc; border-color: #4b4e54;
     }
     .calc-shell.theme-880.is-plus .pg-rocker button { color: #f8fafc; }
     .tb-btn.plus-badge { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.55); color: #fde047; }
@@ -186,7 +190,8 @@
        ========================================================================= */
     .calc-shell {
       width: 100%;
-      max-width: 412px;
+      max-width: 368px;
+      margin: 0 auto;
       position: relative;
       user-select: none;
       -webkit-user-select: none;
@@ -194,27 +199,27 @@
       flex-direction: column;
     }
 
-    /* --- 1. CASIO FX-880BTG-GY (Matte Cool-Grey Body, Round Keys, Cross D-Pad) --- */
+    /* --- 1. CASIO FX-880BTG-GY (Matte Cool-Grey Body, Black LCD Frame, Round Keys, Circular D-Pad) --- */
     .calc-shell.theme-880 {
-      border-radius: 32px;
-      padding: 16px 16px 20px;
-      background: linear-gradient(180deg, #9d9795 0%, #8e8886 48%, #7d7876 100%);
-      border: 3px solid #b5b0ae;
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.32), inset 0 -5px 12px rgba(0, 0, 0, 0.25);
+      border-radius: 28px;
+      padding: 12px 13px 15px;
+      background: linear-gradient(180deg, #9c9795 0%, #8d8886 50%, #7d7876 100%);
+      border: 2.5px solid #b5b0ae;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.3), inset 0 -5px 10px rgba(0, 0, 0, 0.22);
     }
-    .theme-880 .calc-brand-row { margin-bottom: 8px; padding: 0 6px; }
-    .theme-880 .brand-casio { font-size: 17px; font-weight: 900; letter-spacing: 0.14em; color: #f5f5f4; line-height: 1; }
-    .theme-880 .brand-model { font-size: 12px; font-weight: 800; color: #e7e5e4; margin-top: 3px; }
+    .theme-880 .calc-brand-row { margin-bottom: 5px; padding: 0 5px; }
+    .theme-880 .brand-casio { font-size: 16px; font-weight: 900; letter-spacing: 0.14em; color: #f5f5f4; line-height: 1; }
+    .theme-880 .brand-model { font-size: 11px; font-weight: 800; color: #e7e5e4; margin-top: 2px; }
     .theme-880 .brand-model span { display: none; }
     .theme-880 .solar-wrap { display: none; }
     .theme-880 .classwiz-top-580 { display: none; }
     .theme-880 .lcd-bezel {
-      background: linear-gradient(180deg, #86807e, #77716f);
-      border-radius: 16px;
-      padding: 9px 9px 22px;
-      border: 1.5px solid #686361;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
-      margin-bottom: 10px;
+      background: #141618;
+      border-radius: 13px;
+      padding: 7px 7px 20px;
+      border: 1.5px solid #2b2d30;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.2);
+      margin-bottom: 8px;
       position: relative;
     }
     .theme-880 .lcd-bezel::after {
@@ -254,29 +259,34 @@
     .nav-880-pg-slot { grid-column: 6; display: flex; justify-content: center; align-items: center; }
     .ico-svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
-    /* Plus-shaped 5-button Cross D-pad */
+    /* Seamless Circular D-pad Cluster with Centered OK */
     .dpad-880 {
       display: grid;
-      grid-template-columns: repeat(3, 36px);
-      grid-template-rows: repeat(3, 30px);
-      gap: 3px;
+      grid-template-columns: repeat(3, 32px);
+      grid-template-rows: repeat(3, 28px);
+      gap: 1.5px;
       justify-content: center;
       align-items: center;
       margin: 0 auto;
+      padding: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #7e7977 0%, #686361 100%);
+      border: 1.5px solid #57534e;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.36), 0 1px 0 rgba(255,255,255,0.22);
     }
     .dpad-880 .dpad-cross-btn {
-      width: 36px; height: 30px; border-radius: 999px;
-      border: 1.5px solid #57534e;
-      background: linear-gradient(180deg, #9e9896, #807a78);
-      color: #292524; font-size: 11px; font-weight: 900; cursor: pointer;
+      width: 32px; height: 28px; border-radius: 999px;
+      border: 1px solid rgba(41,37,36,0.55);
+      background: linear-gradient(180deg, #a29c9a, #847e7c);
+      color: #262321; font-size: 10.5px; font-weight: 900; cursor: pointer;
       display: flex; align-items: center; justify-content: center; padding: 0;
-      box-shadow: 0 2.5px 0 rgba(41,37,36,0.65), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 1.5px 0 rgba(41,37,36,0.55), inset 0 1px 0 rgba(255,255,255,0.28);
     }
-    .dpad-880 .dpad-cross-btn:active { transform: translateY(1.5px); box-shadow: 0 1px 0 rgba(41,37,36,0.65); }
+    .dpad-880 .dpad-cross-btn:active { transform: translateY(1px); box-shadow: 0 0.5px 0 rgba(41,37,36,0.55); }
     .dpad-880 .dpad-cross-ok {
-      width: 36px; height: 32px;
-      background: linear-gradient(180deg, #a8a29e, #8a8482);
-      font-size: 11px; color: #1c1917;
+      width: 32px; height: 30px; border-radius: 50%;
+      background: linear-gradient(180deg, #b0aaa6, #8f8986);
+      font-size: 10.5px; color: #1c1917;
     }
     /* Vertical Pill Page Rocker */
     .pg-rocker {
@@ -337,26 +347,26 @@
       border: 3px solid #cfd5df;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78), inset 0 1px 2px rgba(255, 255, 255, 0.16);
     }
-    .theme-580 .calc-brand-row { align-items: center; margin-bottom: 3px; padding: 0 4px; }
-    .theme-580 .brand-casio { font-size: 16px; font-weight: 900; letter-spacing: 0.14em; color: #ffffff; line-height: 1; }
-    .theme-580 .brand-model { font-size: 12px; font-weight: 800; font-style: italic; color: #f8fafc; margin-top: 0; }
+    .theme-580 .calc-brand-row { align-items: center; margin-bottom: 3px; padding: 0 3px; gap: 6px; }
+    .theme-580 .brand-casio { font-size: 15px; font-weight: 900; letter-spacing: 0.14em; color: #ffffff; line-height: 1; }
+    .theme-580 .brand-model { font-size: 11px; font-weight: 800; font-style: italic; color: #f8fafc; margin-top: 2px; }
     .theme-580 .brand-model span { display: none; }
     .theme-880 #brand-right-580 { display: none !important; }
     .theme-880 #brand-model-label { display: block !important; }
-    .theme-580 #brand-model-label { display: none !important; }
-    .theme-580 #brand-right-580 { display: block !important; }
-    .theme-580 .solar-wrap { display: none; }
+    .theme-580 #brand-model-label { display: block !important; }
+    .theme-580 #brand-right-580 { display: none !important; }
+    .theme-580 .solar-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
     .theme-580 .classwiz-top-580 {
-      display: block; text-align: center; font-size: 10.5px; font-weight: 800;
-      letter-spacing: 0.24em; color: #ec4899; margin-bottom: 5px;
+      display: block; text-align: left; font-size: 9px; font-weight: 800;
+      letter-spacing: 0.22em; color: #f472b6; margin: 0 0 4px 4px; line-height: 1;
     }
     .theme-580 .lcd-bezel {
-      background: #0a0c10;
-      border-radius: 10px;
-      padding: 7px;
-      border: 2px solid #9ca3af;
+      background: #090b0f;
+      border-radius: 9px;
+      padding: 6px;
+      border: 1.5px solid #9ca3af;
       box-shadow: inset 0 3px 10px rgba(0,0,0,0.85), 0 0 0 1px #1e293b;
-      margin-bottom: 9px;
+      margin-bottom: 7px;
     }
     .nav-580 {
       display: grid;
@@ -425,22 +435,31 @@
     .solar-cell div:last-child { border-right: none; }
     .solar-caption { font-size: 7.5px; letter-spacing: 0.08em; color: #94a3b8; text-align: right; margin-top: 2px; }
 
-    /* ---- High-Res 4-Shade ClassWiz 192x63 Dot-Matrix LCD ---- */
-    .theme-880 .lcd-screen, .theme-880-plus .lcd-screen { --lcd-0: #c5cebe; background: #c5cebe; }
-    .theme-580 .lcd-screen { --lcd-0: #cad3c8; background: #cad3c8; }
+    /* ---- High-Res 4-Shade Neutral Grey LCD (880/Plus like fx-991CW) vs Grey-Green Mono (580VN X) ---- */
+    .theme-880 .lcd-screen, .theme-880-plus .lcd-screen {
+      --lcd-0: #dadcd9; --lcd-1: #b4b7b3; --lcd-2: #6e726d; --lcd-3: #161816;
+      background: #dadcd9;
+      text-shadow: none;
+    }
+    .theme-580 .lcd-screen {
+      --lcd-0: #cad3c8; --lcd-1: #9aa698; --lcd-2: #525d50; --lcd-3: #161c16;
+      background: #cad3c8;
+    }
     .lcd-screen {
       background: var(--lcd-0);
       color: var(--lcd-3);
-      border-radius: 8px;
-      height: 148px;
-      padding: 7px 11px 8px;
+      border-radius: 6px;
+      height: 136px;
+      padding: 6px 10px 7px;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
-      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
+      font-family: "Noto Sans", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .lcd-expr, .lcd-result, .eq-coef, .eq-preview-val, .eq-res-val {
+      font-family: "JetBrains Mono", "DejaVu Sans Mono", "Noto Sans", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     .lcd-screen.is-off .lcd-status,
     .lcd-screen.is-off .lcd-main,
@@ -739,9 +758,10 @@
       height: 12px; padding: 0 2px 1.5px; font-size: 7.8px; font-weight: 800; line-height: 1;
       pointer-events: none; overflow: hidden; white-space: nowrap;
     }
-    .lbl-s { color: #fcd34d; }
-    .lbl-a { color: #f472b6; }
-    .lbl-b { color: #38bdf8; }
+    .lbl-s { color: #facc15; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+    .lbl-a { color: #f472b6; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+    .lbl-b { color: #38bdf8; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
+    .theme-880:not(.is-plus) .lbl-s { color: #fef08a; text-shadow: 0 1px 1px rgba(0,0,0,0.55); }
 
     .kbtn {
       appearance: none; width: 100%; min-width: 0; padding: 0 2px;
@@ -800,48 +820,48 @@
         min-height: 0;
         width: 100%;
         max-width: 100%;
-        padding: 0;
+        padding: 6px 10px 8px;
         gap: 0;
         display: flex;
         flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
       .calc-shell,
       .calc-shell.theme-880,
       .calc-shell.theme-580 {
-        flex: 1;
-        min-height: 0;
-        max-width: 100%;
-        width: 100%;
-        border-radius: 0;
-        border-top: none;
-        border-bottom: none;
-        box-shadow: none;
-        padding: 5px 8px 8px;
-        justify-content: space-between;
+        flex: 0 0 auto;
+        width: min(358px, 100%);
+        max-width: 358px;
+        max-height: 100%;
+        border-radius: 24px;
+        padding: 10px 11px 12px;
+        justify-content: flex-start;
         overflow-y: auto;
       }
-      .calc-shell.theme-880 { border-left: 3px solid #b5b0ae; border-right: 3px solid #b5b0ae; }
-      .calc-shell.theme-580 { border-left: 3px solid #cfd5df; border-right: 3px solid #cfd5df; }
+      .calc-shell.theme-880 { border: 2px solid #b5b0ae; }
+      .calc-shell.theme-880.is-plus { border: 2px solid #3f4146; }
+      .calc-shell.theme-580 { border: 2px solid #cfd5df; }
 
-      .calc-brand-row { margin-bottom: 2px; padding: 0 4px; }
+      .calc-brand-row { margin-bottom: 3px; padding: 0 4px; }
       .theme-880 .brand-casio, .theme-580 .brand-casio { font-size: 14px; }
       .theme-880 .brand-model, .theme-580 .brand-model { font-size: 10.5px; margin-top: 1px; }
-      .theme-880 .lcd-bezel { margin-bottom: 4px; padding: 5px 6px 15px; }
+      .theme-880 .lcd-bezel { margin-bottom: 6px; padding: 6px 6px 17px; }
       .theme-880 .lcd-bezel::after { font-size: 8.5px; bottom: 3px; right: 9px; }
-      .theme-580 .lcd-bezel { margin-bottom: 4px; padding: 5px; }
-      .lcd-screen { height: clamp(104px, 16.5dvh, 138px); padding: 5px 8px 6px; }
-      .lcd-result { font-size: clamp(16.5px, 4.2vw, 20px); }
+      .theme-580 .lcd-bezel { margin-bottom: 6px; padding: 5px; }
+      .lcd-screen { height: clamp(106px, 16dvh, 132px); padding: 5px 8px 6px; }
+      .lcd-result { font-size: clamp(16.5px, 4.2vw, 19.5px); }
 
-      .nav-880 { margin-bottom: 2px; gap: 4px; }
+      .nav-880 { margin-bottom: 5px; gap: 4px; }
       .nav-880-col { gap: 3px; }
       .nav-880-lbl { font-size: 6.8px; margin-bottom: 1px; }
       .kbtn.k-880-round { width: 34px; height: 26px; font-size: 11.5px; }
       .kbtn.k-880-on { width: 30px; height: 25px; }
-      .dpad-880 { grid-template-columns: repeat(3, 32px); grid-template-rows: repeat(3, 24px); gap: 2px; }
-      .dpad-880 .dpad-cross-btn { width: 32px; height: 24px; font-size: 10px; }
-      .dpad-880 .dpad-cross-ok { width: 32px; height: 26px; font-size: 10px; }
+      .dpad-880 { grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 24px); gap: 1.5px; padding: 3px; }
+      .dpad-880 .dpad-cross-btn { width: 30px; height: 24px; font-size: 10px; }
+      .dpad-880 .dpad-cross-ok { width: 30px; height: 26px; font-size: 10px; }
       .pg-rocker { width: 34px; height: 60px; }
-      .nav-580 { margin-bottom: 3px; }
+      .nav-580 { margin-bottom: 5px; }
 
       .key-labels { height: 10px; font-size: 7px; }
       .key-grid-6 { gap: 3px 4px; margin-bottom: 4px; }
@@ -996,7 +1016,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.15</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.16</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1199,7 +1219,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.15</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.16</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1214,7 +1234,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.15';
+  const APP_VERSION = 'v1.2.16';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -1840,26 +1860,37 @@
       const rec = toRecurringDecimal(fr.n, fr.d);
       if (rec) out.push({ label: '0.(a)', text: rec, html: null });
     }
-    if (Number.isFinite(val) && Math.abs(val) > 1e-6 && Math.abs(val) < 1e6) {
-      const piR = toFraction(val / Math.PI, 100);
-      if (piR) {
+    const toRational = (x, maxDen = 36) => {
+      if (!Number.isFinite(x)) return null;
+      const rx = Math.round(x);
+      if (Math.abs(x - rx) < 1e-10 && rx !== 0 && Math.abs(rx) <= 200) return { n: rx, d: 1 };
+      return toFraction(x, maxDen);
+    };
+    if (!fr && Number.isFinite(val) && Math.abs(val) > 1e-6 && Math.abs(val) < 1e6) {
+      const piR = toRational(val / Math.PI, 100);
+      if (piR && Math.abs(piR.n) <= 200) {
         const sgn = piR.n < 0 ? '−' : '', an = Math.abs(piR.n), top = an === 1 ? 'π' : `${an}π`;
-        out.push({ label: 'π', text: `${sgn}${top}/${piR.d}`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${top}</span><span class="mp-den">${piR.d}</span></span>` });
+        if (piR.d === 1) {
+          out.unshift({ label: 'π', text: `${sgn}${top}`, html: `${sgn}${top}` });
+        } else {
+          out.unshift({ label: 'π', text: `${sgn}${top}/${piR.d}`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${top}</span><span class="mp-den">${piR.d}</span></span>` });
+        }
       } else {
-        const ip = toFraction(val * Math.PI, 100);
-        if (ip && Math.abs(val) < 100) {
+        const ip = toRational(val * Math.PI, 100);
+        if (ip && Math.abs(val) < 100 && Math.abs(ip.n) <= 50) {
           const sgn = ip.n < 0 ? '−' : '', an = Math.abs(ip.n), den = ip.d === 1 ? 'π' : `${ip.d}π`;
-          out.push({ label: '1/π', text: `${sgn}${an}/(${den})`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${an}</span><span class="mp-den">${den}</span></span>` });
+          out.unshift({ label: '1/π', text: `${sgn}${an}/(${den})`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${an}</span><span class="mp-den">${den}</span></span>` });
         }
       }
     }
-    // Detect exact radical forms (k * sqrt(rad) / d), e.g., 3√2/2
+    // Detect exact radical forms: k√r/d (e.g. √8=2√2, √12=2√3, √50=5√2, √2/2) AND (a ± b√r)/d
     if (!fr && Number.isFinite(val) && Math.abs(val) > 1e-6 && Math.abs(val) < 1e4) {
       const radSvg = '<svg class="mp-rad-svg" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M1 12 L4 18 L9 2"/></svg>';
-      const sqFree = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23, 26, 29, 30];
+      const sqFree = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21, 22, 23, 26, 29, 30, 31, 33, 34, 35, 37, 38, 39, 41, 42, 43, 46, 47];
+      let matchedRad = false;
       for (const r of sqFree) {
-        const rf = toFraction(val / Math.sqrt(r), 24);
-        if (rf && Math.abs(rf.n) <= 50) {
+        const rf = toRational(val / Math.sqrt(r), 36);
+        if (rf && Math.abs(rf.n) <= 100) {
           const sgn = rf.n < 0 ? '−' : '', an = Math.abs(rf.n);
           const radHtml = `<span class="mp-sqrt">${radSvg}<span class="mp-rad-body">${r}</span></span>`;
           const topHtml = an === 1 ? radHtml : `${an}${radHtml}`;
@@ -1869,7 +1900,33 @@
           } else {
             out.unshift({ label: '√', text: `${sgn}${topTxt}/${rf.d}`, html: `${sgn}<span class="mp-frac"><span class="mp-num">${topHtml}</span><span class="mp-den">${rf.d}</span></span>` });
           }
+          matchedRad = true;
           break;
+        }
+      }
+      if (!matchedRad && out.length === 0) {
+        outerRad: for (const d of [1, 2, 3, 4, 6]) {
+          const scaled = val * d;
+          for (const r of [2, 3, 5, 6, 7, 10]) {
+            const sr = Math.sqrt(r);
+            for (const b of [1, -1, 2, -2, 3, -3, 4, -4]) {
+              const a = Math.round(scaled - b * sr);
+              if (a !== 0 && Math.abs(a) <= 20 && Math.abs(scaled - (a + b * sr)) < 1e-9) {
+                const radHtml = `<span class="mp-sqrt">${radSvg}<span class="mp-rad-body">${r}</span></span>`;
+                const ab = Math.abs(b);
+                const bSign = b > 0 ? '+' : '−';
+                const aTxt = a < 0 ? `−${Math.abs(a)}` : `${a}`;
+                const bTxt = ab === 1 ? `√${r}` : `${ab}√${r}`;
+                const bHtml = ab === 1 ? radHtml : `${ab}${radHtml}`;
+                if (d === 1) {
+                  out.unshift({ label: '√', text: `${aTxt}${bSign}${bTxt}`, html: `${aTxt}${bSign}${bHtml}` });
+                } else {
+                  out.unshift({ label: '√', text: `(${aTxt}${bSign}${bTxt})/${d}`, html: `<span class="mp-frac"><span class="mp-num">${aTxt}${bSign}${bHtml}</span><span class="mp-den">${d}</span></span>` });
+                }
+                break outerRad;
+              }
+            }
+          }
         }
       }
     }
@@ -3035,16 +3092,13 @@
       const list = getActiveApps();
       const sel = list[Math.min(state.ovIdx, list.length - 1)] || list[0];
       if (is880) {
-        const tierLabel = state.model === 'fx880plus' ? 'fx-880BTG Plus (14)' : 'fx-880BTG (12)';
         return `
-          <div class="ov-title"><span>HOME — ${T('apps')[sel.id][0]}</span><span>${tierLabel}</span></div>
-          <div class="ov-grid-3 home-880-grid">
+          <div class="ov-grid-3 home-880-grid" style="padding-top:2px;">
             ${list.map((a, i) => `<button type="button" class="ov-btn icon-tile ${i === state.ovIdx ? 'focus' : ''}" data-ov="app:${a.id}"><span class="ico">${a.ico}</span><span class="lbl">${T('apps')[a.id][0]}</span></button>`).join('')}
           </div>`;
       }
       return `
-        <div class="ov-title"><span>${sel.key}:${T('apps')[sel.id][0]}</span><span>MENU (1–9,A–C)</span></div>
-        <div class="ov-grid-3 menu-580-grid">
+        <div class="ov-grid-3 menu-580-grid" style="padding-top:2px;">
           ${APPS_580.map((a, i) => `<button type="button" class="ov-btn icon-tile ${i === state.ovIdx ? 'focus' : ''}" data-ov="app:${a.id}"><span class="ico">${a.ico || APP_ICONS[a.id] || ''}</span><span class="lbl">${a.key}:${T('apps')[a.id][0]}</span></button>`).join('')}
         </div>`;
     }
@@ -4825,7 +4879,7 @@
       if (state.shift && is880Family()) { state.shift = false; handleKey('ENG'); return; }
       if (state.cycles.length > 1) {
         state.cycleIdx = (state.cycleIdx + 1) % state.cycles.length;
-        const c = state.cycles[state.cycleIdx]; state.lastDisp = c.text; state.lastHtml = c.html; state.hint = c.label;
+        const c = state.cycles[state.cycleIdx]; state.lastDisp = c.text; state.lastHtml = c.html; state.hint = '';
       } else showToast(T('toastNoOtherFmt'));
       clearMods(); render(); return;
     }
@@ -4853,7 +4907,7 @@
         state.cycleIdx = wantDec ? (decIdx !== -1 ? decIdx : state.cycles.length - 1) : 0;
         const cur = state.cycles[state.cycleIdx];
         state.lastDisp = cur.text; state.lastHtml = cur.html;
-        state.hint = state.cycles.length > 1 ? (is880Family() ? 'FORMAT' : 'S⇔D') : '';
+        state.hint = '';
         state.justEval = true; state.histIdx = -1;
         state.history.unshift({ expr: state.expr, disp: cur.text });
         if (state.history.length > 30) state.history.pop();
@@ -5013,7 +5067,7 @@
     document.body?.classList?.toggle('model-880plus', state.model === 'fx880plus');
     document.body?.classList?.toggle('model-580', state.model === 'fx580');
     const tc = document.getElementById('meta-theme-color');
-    if (tc && tc.setAttribute) tc.setAttribute('content', state.model === 'fx880' ? '#8e8886' : (state.model === 'fx880plus' ? '#2b313d' : '#16181e'));
+    if (tc && tc.setAttribute) tc.setAttribute('content', state.model === 'fx880' ? '#8d8886' : (state.model === 'fx880plus' ? '#1d1e21' : '#16181e'));
     const tierBtn = document.getElementById('btn-switch-880-tier');
     if (tierBtn) {
       tierBtn.classList.toggle('hidden', !is880Family());
