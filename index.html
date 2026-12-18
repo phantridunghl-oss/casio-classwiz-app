@@ -178,9 +178,44 @@
       margin: 0 auto;
       padding: 6px 12px 24px;
       display: grid;
-      grid-template-columns: minmax(340px, 412px) minmax(280px, 1fr);
-      gap: 18px;
+      grid-template-columns: minmax(360px, var(--calc-col-w, 456px)) minmax(280px, 1fr);
+      gap: 20px;
       align-items: start;
+    }
+    :root {
+      --calc-max-w: 404px;
+      --calc-col-w: 456px;
+      --calc-mob-w: 396px;
+      --key-h-scale: 1.06;
+      --user-font-scale: 1.05;
+      --app-font: "Inter", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+      --lcd-font: "CasioLCDPixel", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Courier New", ui-monospace, monospace;
+    }
+    body { font-family: var(--app-font); }
+    html[data-ui-size="compact"] { --calc-max-w: 356px; --calc-col-w: 404px; --calc-mob-w: 344px; --key-h-scale: 0.96; }
+    html[data-ui-size="medium"]  { --calc-max-w: 404px; --calc-col-w: 456px; --calc-mob-w: 396px; --key-h-scale: 1.06; }
+    html[data-ui-size="large"]   { --calc-max-w: 452px; --calc-col-w: 500px; --calc-mob-w: 430px; --key-h-scale: 1.14; }
+    html[data-ui-size="xlarge"]  { --calc-max-w: 504px; --calc-col-w: 548px; --calc-mob-w: 460px; --key-h-scale: 1.22; }
+    html[data-ui-font="pixel"] {
+      --app-font: "Inter", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+      --lcd-font: "CasioLCDPixel", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Courier New", ui-monospace, monospace;
+    }
+    html[data-ui-font="sans"] {
+      --app-font: "Inter", "Segoe UI", "Roboto", "Noto Sans", system-ui, -apple-system, sans-serif;
+      --lcd-font: "Inter", "Segoe UI", "Roboto", "Noto Sans", system-ui, -apple-system, sans-serif;
+    }
+    html[data-ui-font="mono"] {
+      --app-font: "DejaVu Sans Mono", "Liberation Mono", "Consolas", ui-monospace, monospace;
+      --lcd-font: "DejaVu Sans Mono", "Liberation Mono", "Consolas", ui-monospace, monospace;
+    }
+    html[data-ui-font="serif"] {
+      --app-font: "Georgia", "Times New Roman", "DejaVu Serif", serif;
+      --lcd-font: "Georgia", "Times New Roman", "DejaVu Serif", serif;
+    }
+    html:not([data-ui-font="pixel"]) .lcd-screen,
+    html:not([data-ui-font="pixel"]) .lcd-screen * {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     .mobile-only-btn { display: none; }
     .drawer-head-mobile { display: none; }
@@ -190,7 +225,7 @@
        ========================================================================= */
     .calc-shell {
       width: 100%;
-      max-width: 368px;
+      max-width: var(--calc-max-w, 404px);
       margin: 0 auto;
       position: relative;
       user-select: none;
@@ -464,7 +499,7 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      font-family: "CasioLCDPixel", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Courier New", ui-monospace, monospace;
+      font-family: var(--lcd-font);
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: none;
       -moz-osx-font-smoothing: grayscale;
@@ -490,7 +525,7 @@
     }
     .lcd-power-brand { font-size: calc(14 * var(--px)); font-weight: 900; letter-spacing: 0.16em; line-height: 1; }
     .lcd-power-sub { font-size: calc(6 * var(--px)); font-weight: 800; letter-spacing: 0.03em; color: var(--lcd-2); }
-    .set-ico { display: inline-flex; align-items: center; justify-content: center; width: calc(7.5 * var(--px)); margin-right: calc(2.5 * var(--px)); font-size: calc(5.6 * var(--px)); flex-shrink: 0; }
+    .set-ico { display: inline-flex; align-items: center; justify-content: center; width: calc(7.5 * var(--px)); margin-right: calc(2.5 * var(--px)); font-size: calc(5.6 * var(--px) * var(--user-font-scale, 1)); flex-shrink: 0; }
     .set-radio { display: inline-flex; align-items: center; justify-content: center; width: calc(7.5 * var(--px)); margin-right: calc(2.5 * var(--px)); font-size: calc(6 * var(--px)); flex-shrink: 0; }
     .ov-btn.list-row .row-left { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .var-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(1 * var(--px)) calc(3 * var(--px)); padding-top: calc(1 * var(--px)); }
@@ -549,7 +584,7 @@
     .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(1.5 * var(--px)); min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
       flex: 1 1 auto;
-      font-size: calc(9.2 * var(--px)); font-weight: 700; line-height: 1.18;
+      font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.18;
       min-height: 0; max-height: calc(29 * var(--px)); overflow: auto; word-break: break-all;
       display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: calc(1 * var(--px));
       padding-top: calc(0.8 * var(--px));
@@ -572,7 +607,7 @@
     .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--px)); min-height: calc(15 * var(--px)); padding-top: calc(0.8 * var(--px)); flex-shrink: 0; }
     .lcd-hint { font-size: calc(5.2 * var(--px)); color: var(--lcd-2); font-weight: 700; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: calc(0.8 * var(--px)); }
     .lcd-result {
-      font-size: calc(11.4 * var(--px)); font-weight: 800; text-align: right; line-height: 1.08;
+      font-size: calc(11.4 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; text-align: right; line-height: 1.08;
       margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap;
       padding-bottom: calc(0.5 * var(--px)); transition: opacity 0.12s ease;
       scrollbar-width: none; -ms-overflow-style: none;
@@ -623,7 +658,7 @@
 
     /* LCD Overlay — Pixel Scrollbar (No Native Scrollbar) & Authentic Menus */
     .lcd-overlay {
-      flex: 1; overflow-y: auto; font-size: calc(5.6 * var(--px)); line-height: 1.24; min-height: 0;
+      flex: 1; overflow-y: auto; font-size: calc(5.6 * var(--px) * var(--user-font-scale, 1)); line-height: 1.24; min-height: 0;
       position: relative; z-index: 2; padding: 0 calc(4 * var(--px)) calc(1 * var(--px)) 0;
       scrollbar-width: none; -ms-overflow-style: none;
     }
@@ -663,12 +698,12 @@
     .ov-list { display: flex; flex-direction: column; gap: calc(1.2 * var(--px)); }
     .ov-btn {
       appearance: none; border: 1px solid color-mix(in srgb, var(--lcd-2) 50%, transparent); background: color-mix(in srgb, var(--lcd-3) 5%, transparent);
-      color: var(--lcd-3); border-radius: 2px; padding: calc(1.4 * var(--px)) calc(2.8 * var(--px)); font-size: calc(5.5 * var(--px)); font-weight: 700;
+      color: var(--lcd-3); border-radius: 2px; padding: calc(1.4 * var(--px)) calc(2.8 * var(--px)); font-size: calc(5.5 * var(--px) * var(--user-font-scale, 1)); font-weight: 700;
       text-align: left; cursor: pointer; font-family: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .ov-btn.list-row {
       display: flex; align-items: center; justify-content: space-between;
-      border-radius: 1.5px; padding: calc(1.8 * var(--px)) calc(3 * var(--px)); font-size: calc(5.6 * var(--px)); border: 1px solid transparent;
+      border-radius: 1.5px; padding: calc(1.8 * var(--px)) calc(3 * var(--px)); font-size: calc(5.6 * var(--px) * var(--user-font-scale, 1)); border: 1px solid transparent;
       border-bottom: 1px solid color-mix(in srgb, var(--lcd-2) 32%, transparent); background: transparent;
     }
     .ov-btn.list-row.focus, .ov-btn.list-row.active {
@@ -679,7 +714,7 @@
       text-align: center; padding: calc(1.8 * var(--px)) calc(1.5 * var(--px)); gap: calc(1 * var(--px)); min-height: calc(19.5 * var(--px)); border-radius: 2px;
     }
     .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: calc(9 * var(--px)); line-height: 1; }
-    .ov-btn.icon-tile .lbl { font-size: calc(4.8 * var(--px)); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .ov-btn.icon-tile .lbl { font-size: calc(4.8 * var(--px) * var(--user-font-scale, 1)); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     /* 880BTG HOME: full color inversion on focused tile */
     .home-880-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 42%, transparent); background: transparent; }
     .home-880-grid .ov-btn.icon-tile.focus {
@@ -694,7 +729,7 @@
     .ov-input {
       background: color-mix(in srgb, var(--lcd-3) 10%, transparent); border: 1px solid color-mix(in srgb, var(--lcd-3) 34%, transparent);
       color: var(--lcd-3); border-radius: 2px; padding: calc(0.6 * var(--px)) calc(2 * var(--px)); font-family: inherit;
-      font-size: calc(5.5 * var(--px)); font-weight: 700; outline: none; min-width: 0;
+      font-size: calc(5.5 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; outline: none; min-width: 0;
     }
     .ov-input.focus { background: var(--lcd-3); color: var(--lcd-0); }
     .ov-table { width: 100%; border-collapse: collapse; font-size: calc(5.2 * var(--px)); font-weight: 700; }
@@ -766,7 +801,7 @@
     .eq-res-top { font-size: calc(5.8 * var(--px)); font-weight: 800; color: var(--lcd-3); line-height: 1.24; }
     .eq-res-lbl { font-size: calc(6.6 * var(--px)); font-weight: 900; color: var(--lcd-3); margin-top: calc(1 * var(--px)); }
     .eq-res-val {
-      margin-top: auto; text-align: right; font-size: calc(9.2 * var(--px)); font-weight: 900;
+      margin-top: auto; text-align: right; font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 900;
       color: var(--lcd-3); line-height: 1.15; padding: calc(1 * var(--px));
     }
     .eq-res-center {
@@ -775,7 +810,7 @@
     }
     .eq-res-foot {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: calc(4.8 * var(--px)); font-weight: 800; color: var(--lcd-2); border-top: 1px solid color-mix(in srgb, var(--lcd-2) 45%, transparent); padding-top: calc(0.8 * var(--px));
+      font-size: calc(4.8 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; color: var(--lcd-2); border-top: 1px solid color-mix(in srgb, var(--lcd-2) 45%, transparent); padding-top: calc(0.8 * var(--px));
     }
 
     /* Shared D-pad & Key Grid Helpers */
@@ -863,7 +898,7 @@
         min-height: 0;
         width: 100%;
         max-width: 100%;
-        padding: 6px 10px 8px;
+        padding: 4px 6px 6px;
         gap: 0;
         display: flex;
         flex-direction: column;
@@ -874,8 +909,8 @@
       .calc-shell.theme-880,
       .calc-shell.theme-580 {
         flex: 0 0 auto;
-        width: min(358px, 100%);
-        max-width: 358px;
+        width: min(var(--calc-mob-w, 396px), 100%);
+        max-width: var(--calc-mob-w, 396px);
         max-height: 100%;
         border-radius: 24px;
         padding: 10px 11px 12px;
@@ -909,14 +944,14 @@
       .key-grid-6 { gap: 3px 4px; margin-bottom: 4px; }
       .key-grid-5 { gap: 4px 5px; }
 
-      .theme-880 .kbtn.k-fn { height: clamp(27px, 4.0dvh, 36px); font-size: clamp(10px, 2.8vw, 12.5px); }
+      .theme-880 .kbtn.k-fn { height: calc(clamp(29px, 4.3dvh, 38px) * var(--key-h-scale, 1)); font-size: calc(clamp(10.5px, 3vw, 13px) * var(--user-font-scale, 1)); }
       .theme-880 .kbtn.k-num,
       .theme-880 .kbtn.k-op,
       .theme-880 .kbtn.k-del,
       .theme-880 .kbtn.k-ac,
       .theme-880 .kbtn.k-exe {
-        height: clamp(36px, 5.4dvh, 47px);
-        font-size: clamp(15px, 4.3vw, 18.5px);
+        height: calc(clamp(39px, 5.7dvh, 50px) * var(--key-h-scale, 1));
+        font-size: calc(clamp(16px, 4.5vw, 19.5px) * var(--user-font-scale, 1));
       }
 
       .theme-580 .kbtn.k-nav { height: clamp(23px, 3.3dvh, 30px); }
@@ -1016,12 +1051,23 @@
       padding: 16px;
     }
     .modal-card {
-      width: 100%; max-width: 420px;
+      width: 100%; max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
       background: #0f172a;
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 20px;
       padding: 18px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .seg-group-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+    @media (max-width: 420px) { .seg-group-4 { grid-template-columns: repeat(2, 1fr); } }
+    .pref-range-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .pref-range { flex: 1; accent-color: #38bdf8; cursor: pointer; }
+    .pref-range-val {
+      min-width: 44px; text-align: center; font-size: 12px; font-weight: 800;
+      color: #7dd3fc; background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 3px 6px;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-title { margin: 0; font-size: 16px; font-weight: 800; }
@@ -1058,7 +1104,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.17</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.18</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1259,10 +1305,41 @@
         </div>
       </div>
 
+      <div class="setting-row">
+        <div class="setting-label" data-i18n="uiSizeLabel">Kích thước giao diện máy tính</div>
+        <div class="setting-desc" data-i18n="uiSizeDesc">Phóng to hoặc thu nhỏ vỏ máy, màn hình LCD và phím bấm.</div>
+        <div class="seg-group-4">
+          <button type="button" class="seg-btn" id="opt-size-compact" data-pref-size="compact" data-i18n="sizeCompact">Nhỏ</button>
+          <button type="button" class="seg-btn" id="opt-size-medium" data-pref-size="medium" data-i18n="sizeMedium">Vừa</button>
+          <button type="button" class="seg-btn" id="opt-size-large" data-pref-size="large" data-i18n="sizeLarge">Lớn</button>
+          <button type="button" class="seg-btn" id="opt-size-xlarge" data-pref-size="xlarge" data-i18n="sizeXLarge">Rất lớn</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label" data-i18n="fontScaleLabel">Cỡ chữ hiển thị (LCD &amp; phím)</div>
+        <div class="setting-desc" data-i18n="fontScaleDesc">Kéo thanh trượt để chỉnh độ lớn chữ từ 85% đến 125%.</div>
+        <div class="pref-range-row">
+          <input type="range" id="pref-font-scale" class="pref-range" min="85" max="125" step="5" value="105" aria-label="Cỡ chữ" />
+          <span class="pref-range-val" id="pref-font-scale-val">105%</span>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label" data-i18n="uiFontLabel">Phông chữ (Font)</div>
+        <div class="setting-desc" data-i18n="uiFontDesc">Đổi phông chữ cho màn hình LCD và giao diện ứng dụng.</div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" id="opt-font-pixel" data-pref-font="pixel" data-i18n="fontPixel">Pixel Casio (Mặc định)</button>
+          <button type="button" class="seg-btn" id="opt-font-sans" data-pref-font="sans" data-i18n="fontSans">Hiện đại (Sans)</button>
+          <button type="button" class="seg-btn" id="opt-font-mono" data-pref-font="mono" data-i18n="fontMono">Kỹ thuật (Mono)</button>
+          <button type="button" class="seg-btn" id="opt-font-serif" data-pref-font="serif" data-i18n="fontSerif">Sách toán (Serif)</button>
+        </div>
+      </div>
+
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.17</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.18</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1277,7 +1354,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.17';
+  const APP_VERSION = 'v1.2.18';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -1337,6 +1414,21 @@
       toastClearedExit: 'Đã xóa câu trả lời cũ khi thoát',
       toastKeepSaved: 'Chế độ: Giữ nguyên câu trả lời cũ',
       toastClearSaved: 'Chế độ: Xóa câu trả lời cũ khi thoát',
+      uiSizeLabel: 'Kích thước giao diện máy tính',
+      uiSizeDesc: 'Phóng to hoặc thu nhỏ vỏ máy, màn hình LCD và phím bấm.',
+      sizeCompact: 'Nhỏ',
+      sizeMedium: 'Vừa',
+      sizeLarge: 'Lớn',
+      sizeXLarge: 'Rất lớn',
+      fontScaleLabel: 'Cỡ chữ hiển thị (LCD & phím)',
+      fontScaleDesc: 'Kéo thanh trượt để chỉnh độ lớn chữ từ 85% đến 125%.',
+      uiFontLabel: 'Phông chữ (Font)',
+      uiFontDesc: 'Đổi phông chữ cho màn hình LCD và giao diện ứng dụng.',
+      fontPixel: 'Pixel Casio (Mặc định)',
+      fontSans: 'Hiện đại (Sans)',
+      fontMono: 'Kỹ thuật (Mono)',
+      fontSerif: 'Sách toán (Serif)',
+      toastDisplaySaved: 'Đã cập nhật kích thước / phông chữ',
       toastLangSwitched: 'Đã chuyển sang Tiếng Việt',
       toastSavedVar: (v) => `Đã lưu vào biến ${v}`,
       toastVarsReset: 'Đã đặt lại biến về 0',
@@ -1502,6 +1594,21 @@
       toastClearedExit: 'Cleared previous answers on exit',
       toastKeepSaved: 'Preference: Keep previous answers',
       toastClearSaved: 'Preference: Clear old answers on exit',
+      uiSizeLabel: 'Calculator Size',
+      uiSizeDesc: 'Scale up or down the calculator body, LCD screen, and keypad.',
+      sizeCompact: 'Small',
+      sizeMedium: 'Medium',
+      sizeLarge: 'Large',
+      sizeXLarge: 'XL',
+      fontScaleLabel: 'Text Size (LCD & Keys)',
+      fontScaleDesc: 'Drag the slider to adjust text size from 85% to 125%.',
+      uiFontLabel: 'Font Family',
+      uiFontDesc: 'Switch font style for the LCD display and app interface.',
+      fontPixel: 'Casio Pixel (Default)',
+      fontSans: 'Modern (Sans)',
+      fontMono: 'Technical (Mono)',
+      fontSerif: 'Textbook (Serif)',
+      toastDisplaySaved: 'Display size / font updated',
       toastLangSwitched: 'Switched language to English',
       toastSavedVar: (v) => `Stored into ${v}`,
       toastVarsReset: 'All variables reset to 0',
@@ -1716,8 +1823,30 @@
 
   const prefs = {
     lang: storage.get('casio_suite_lang') === 'en' ? 'en' : 'vi',
-    exitBehavior: storage.get('casio_suite_exit') === 'clear' ? 'clear' : 'keep'
+    exitBehavior: storage.get('casio_suite_exit') === 'clear' ? 'clear' : 'keep',
+    uiSize: ['compact', 'medium', 'large', 'xlarge'].includes(storage.get('casio_suite_size')) ? storage.get('casio_suite_size') : 'medium',
+    uiFont: ['pixel', 'sans', 'mono', 'serif'].includes(storage.get('casio_suite_font')) ? storage.get('casio_suite_font') : 'pixel',
+    fontScale: (() => {
+      const v = parseInt(storage.get('casio_suite_font_scale') || '105', 10);
+      return Number.isFinite(v) && v >= 85 && v <= 125 ? v : 105;
+    })()
   };
+
+  function applyDisplayPrefs() {
+    document.documentElement.setAttribute('data-ui-size', prefs.uiSize);
+    document.documentElement.setAttribute('data-ui-font', prefs.uiFont);
+    document.documentElement.style.setProperty('--user-font-scale', (prefs.fontScale / 100).toFixed(2));
+    ['compact', 'medium', 'large', 'xlarge'].forEach(s => {
+      document.getElementById('opt-size-' + s)?.classList.toggle('active', prefs.uiSize === s);
+    });
+    ['pixel', 'sans', 'mono', 'serif'].forEach(f => {
+      document.getElementById('opt-font-' + f)?.classList.toggle('active', prefs.uiFont === f);
+    });
+    const rng = document.getElementById('pref-font-scale');
+    const lbl = document.getElementById('pref-font-scale-val');
+    if (rng && rng.value !== String(prefs.fontScale)) rng.value = String(prefs.fontScale);
+    if (lbl) lbl.textContent = prefs.fontScale + '%';
+  }
 
   function T(k) { return I18N[prefs.lang][k]; }
 
@@ -1733,6 +1862,7 @@
     document.getElementById('opt-lang-en')?.classList.toggle('active', prefs.lang === 'en');
     document.getElementById('opt-exit-keep')?.classList.toggle('active', prefs.exitBehavior === 'keep');
     document.getElementById('opt-exit-clear')?.classList.toggle('active', prefs.exitBehavior === 'clear');
+    applyDisplayPrefs();
   }
 
   /* =========================================================================
@@ -5207,6 +5337,22 @@
     if (prefLang) { setLanguage(prefLang.getAttribute('data-pref-lang')); return; }
     const prefExit = e.target.closest('[data-pref-exit]');
     if (prefExit) { setExitBehavior(prefExit.getAttribute('data-pref-exit')); return; }
+    const prefSize = e.target.closest('[data-pref-size]');
+    if (prefSize) {
+      prefs.uiSize = prefSize.getAttribute('data-pref-size');
+      storage.set('casio_suite_size', prefs.uiSize);
+      applyDisplayPrefs();
+      showToast(T('toastDisplaySaved'));
+      return;
+    }
+    const prefFont = e.target.closest('[data-pref-font]');
+    if (prefFont) {
+      prefs.uiFont = prefFont.getAttribute('data-pref-font');
+      storage.set('casio_suite_font', prefs.uiFont);
+      applyDisplayPrefs();
+      showToast(T('toastDisplaySaved'));
+      return;
+    }
     const kBtn = e.target.closest('[data-key]');
     if (kBtn) { handleKey(kBtn.getAttribute('data-key')); return; }
     const ovBtn = e.target.closest('[data-ov]');
@@ -5223,6 +5369,15 @@
 
   document.addEventListener('input', (e) => {
     const t = e.target;
+    if (t.id === 'pref-font-scale') {
+      const v = parseInt(t.value, 10);
+      if (Number.isFinite(v) && v >= 85 && v <= 125) {
+        prefs.fontScale = v;
+        storage.set('casio_suite_font_scale', String(v));
+        applyDisplayPrefs();
+      }
+      return;
+    }
     if (t.id === 'ov-solver-in') state.solverExpr = t.value;
     else if (t.id === 'ov-st-x') state.stX = t.value;
     else if (t.id === 'ov-st-y') state.stY = t.value;
