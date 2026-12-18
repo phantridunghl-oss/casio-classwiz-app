@@ -1204,7 +1204,7 @@
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .hist-del-btn:hover { background: rgba(239,68,68,0.38); color: #fff; }
-    #ext-modal .modal-card { max-width: 720px; width: 96vw; max-height: 90vh; overflow-y: auto; }
+    #ext-modal .modal-card { max-width: 720px; width: 96vw; max-height: 90vh; overflow-y: auto; overflow-anchor: none; }
     .ext-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .ext-tab {
       padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25);
@@ -1221,11 +1221,12 @@
     .ext-out {
       background: rgba(2,6,23,0.75); border: 1px solid rgba(56,189,248,0.25); border-radius: 9px;
       padding: 10px; font-size: 12.5px; color: #e2e8f0; margin-top: 8px; line-height: 1.5;
+      min-height: 46px; box-sizing: border-box; overflow-anchor: none;
     }
     .ext-badge-exact { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
     .ext-badge-approx { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
     .ext-graph-canvas { width: 100%; height: 290px; background: #0b1220; border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; display: block; }
-    .ext-const-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .ext-const-list { min-height: 210px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; overflow-anchor: none; }
     .ext-const-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 7px 9px; border-radius: 8px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.16);
@@ -1288,7 +1289,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.1.0</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.2.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1535,10 +1536,27 @@
         </div>
       </div>
 
+      <div class="setting-row">
+        <div class="setting-label" data-i18n="autoRoundLabel">Tự động làm tròn số thập phân</div>
+        <div class="setting-desc" data-i18n="autoRoundDesc">Chọn mức làm tròn mặc định cho kết quả thập phân (giữ nguyên phân số/căn thức chính xác).</div>
+        <div class="seg-group">
+          <button type="button" class="seg-btn" id="opt-round-off" data-pref-round="off" data-i18n="roundOff">Không</button>
+          <button type="button" class="seg-btn" id="opt-round-10" data-pref-round="10" data-i18n="round10">Phần 10 (0.1)</button>
+          <button type="button" class="seg-btn" id="opt-round-100" data-pref-round="100" data-i18n="round100">Phần 100 (0.01)</button>
+          <button type="button" class="seg-btn" id="opt-round-1000" data-pref-round="1000" data-i18n="round1000">Phần 1000 (0.001)</button>
+          <button type="button" class="seg-btn" id="opt-round-custom" data-pref-round="custom" data-i18n="roundCustom">Tùy chọn</button>
+        </div>
+        <div id="pref-round-custom-row" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);">
+          <button type="button" class="seg-btn" id="btn-round-dec" data-pref-round-step="-1" style="flex:0 0 auto;min-width:40px;padding:6px 12px;font-size:15px;font-weight:800;" aria-label="Giảm chữ số thập phân">−</button>
+          <span id="pref-round-custom-val" style="font-size:12.5px;font-weight:700;color:#e2e8f0;text-align:center;flex:1;">4 chữ số (Phần 10.000)</span>
+          <button type="button" class="seg-btn" id="btn-round-inc" data-pref-round-step="1" style="flex:0 0 auto;min-width:40px;padding:6px 12px;font-size:15px;font-weight:800;" aria-label="Tăng chữ số thập phân">+</button>
+        </div>
+      </div>
+
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.1.0</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.3.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -3413,13 +3431,20 @@
 
   function getExact() {
     if (root && root.CasioExactEngine) return root.CasioExactEngine;
-    
     return null;
   }
 
   function formatNumberClean(n, fmt = 'NORM') {
     if (typeof n !== 'number' || !Number.isFinite(n)) return 'Math ERROR';
     if (Math.abs(n) < 1e-13) n = 0;
+    const rd = (typeof globalThis !== 'undefined' && typeof globalThis.__casioRoundDigits === 'number') ? globalThis.__casioRoundDigits : null;
+    if (rd !== null && fmt !== 'SCI' && Math.abs(n) < 1e12) {
+      const f = Math.pow(10, rd);
+      const r = (n < 0 ? -1 : 1) * Math.round(Math.abs(n) * f + 1e-12) / f;
+      const clean = Math.abs(r) < 1e-13 ? 0 : r;
+      const s = Number(clean.toFixed(rd)).toString();
+      return s.replace('-', '−');
+    }
     if (fmt === 'FIX2') return n.toFixed(2);
     if (fmt === 'SCI') return n.toExponential(6).replace('e+', '×10^').replace('e', '×10^');
     if (Math.abs(n) > 0 && (Math.abs(n) >= 1e10 || Math.abs(n) < 1e-4)) {
@@ -3507,12 +3532,11 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = CasioFormatter;
   if (root) root.CasioFormatter = CasioFormatter;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
-
   </script>
   <script data-module="extended-tools.js">
 /* =============================================================================
    MODULE: CasioExtendedTools (9-Category Unit Converter, Categorized Scientific
-   Constants, Graphing Intersection & Table Engine)
+   Constants, Adaptive Graphing Intersection Finder: Cross + Tangent + Asymptote Guard)
    ============================================================================= */
 (function (root) {
   'use strict';
@@ -3621,24 +3645,35 @@
     }
   ];
 
+  function parseUnitValueStrict(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+    const s = String(raw ?? '').trim().replace(/−/g, '-');
+    if (!s || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return NaN;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
   function convertUnit(catId, value, fromKey, toKey) {
-    const val = Number(value);
+    const val = parseUnitValueStrict(value);
     if (!Number.isFinite(val)) return NaN;
     const cat = UNIT_CATEGORIES.find(c => c.id === catId);
     if (!cat) return NaN;
+    let out = NaN;
     if (cat.isTemp) {
       let c = val;
       if (fromKey === 'F') c = (val - 32) * 5 / 9;
       else if (fromKey === 'K') c = val - 273.15;
-      if (toKey === 'C') return c;
-      if (toKey === 'F') return c * 9 / 5 + 32;
-      if (toKey === 'K') return c + 273.15;
-      return NaN;
+      if (toKey === 'C') out = c;
+      else if (toKey === 'F') out = c * 9 / 5 + 32;
+      else if (toKey === 'K') out = c + 273.15;
+    } else {
+      const uFrom = cat.units.find(u => u.k === fromKey);
+      const uTo = cat.units.find(u => u.k === toKey);
+      if (!uFrom || !uTo) return NaN;
+      if (fromKey === toKey) out = val;
+      else out = val * (uFrom.f / uTo.f);
     }
-    const uFrom = cat.units.find(u => u.k === fromKey);
-    const uTo = cat.units.find(u => u.k === toKey);
-    if (!uFrom || !uTo) return NaN;
-    return (val * uFrom.f) / uTo.f;
+    return Number.isFinite(out) ? out : NaN;
   }
 
   /* 2. SCIENTIFIC CONSTANTS (CODATA 2018/2022) */
@@ -3667,57 +3702,122 @@
     { cat: 'Tiêu chuẩn', sym: 'atm', name: 'Áp suất khí quyển tiêu chuẩn', val: '101325', unit: 'Pa' }
   ];
 
-  /* 3. GRAPHING INTERSECTION FINDER */
-  function findIntersections(fFn, gFn, xMin, xMax, samples = 400) {
-    const roots = [];
-    const dx = (xMax - xMin) / samples;
-    const h = (x) => {
+  /* 3. ADAPTIVE GRAPHING INTERSECTION FINDER (CROSS + TANGENT + ASYMPTOTE GUARD) */
+  function findIntersections(fFn, gFn, xMin, xMax, samples = 500) {
+    const out = [];
+    out.asymptoteSkipped = 0;
+    if (!(xMax > xMin) || !Number.isFinite(xMin) || !Number.isFinite(xMax)) return out;
+
+    const evalPair = (x) => {
       try {
         const y1 = fFn(x), y2 = gFn(x);
-        if (!Number.isFinite(y1) || !Number.isFinite(y2)) return NaN;
-        return y1 - y2;
-      } catch (_) { return NaN; }
+        if (!Number.isFinite(y1) || !Number.isFinite(y2)) return { ok: false, h: NaN, y1: NaN, y2: NaN };
+        return { ok: true, h: y1 - y2, y1, y2 };
+      } catch (_) {
+        return { ok: false, h: NaN, y1: NaN, y2: NaN };
+      }
     };
-    let prevX = xMin, prevH = h(xMin);
-    for (let i = 1; i <= samples; i++) {
-      const curX = xMin + i * dx;
-      const curH = h(curX);
-      if (Number.isFinite(prevH) && Number.isFinite(curH)) {
-        if (Math.abs(curH) < 1e-9) {
-          roots.push(curX);
-        } else if (prevH * curH < 0) {
-          // Bisection refinement
-          let lo = prevX, hi = curX, hLo = prevH;
-          for (let it = 0; it < 36; it++) {
-            const mid = (lo + hi) / 2;
-            const hMid = h(mid);
-            if (!Number.isFinite(hMid)) break;
-            if (Math.abs(hMid) < 1e-11) { lo = hi = mid; break; }
-            if (hLo * hMid <= 0) hi = mid;
-            else { lo = mid; hLo = hMid; }
-          }
-          const xr = (lo + hi) / 2;
-          const yr = fFn(xr);
-          if (Number.isFinite(yr) && Math.abs(yr - gFn(xr)) < 1e-3) roots.push(xr);
+
+    const verifyContinuousRoot = (xr, tol) => {
+      const p = evalPair(xr);
+      if (!p.ok) return null;
+      const scale = Math.max(1, Math.abs(p.y1), Math.abs(p.y2));
+      if (Math.abs(p.h) > tol * scale) return null;
+      // Reject vertical asymptotes / jump discontinuities by checking tiny neighbors
+      const eps = Math.max(1e-6, (xMax - xMin) * 1e-6);
+      const pl = evalPair(xr - eps), pr = evalPair(xr + eps);
+      if (!pl.ok || !pr.ok) return null;
+      const jump = Math.max(Math.abs(pl.h - p.h), Math.abs(pr.h - p.h));
+      if (jump > Math.max(0.5, scale * 0.5)) {
+        out.asymptoteSkipped++;
+        return null;
+      }
+      return p;
+    };
+
+    // Golden-section search for local minimum of |h(x)| on [a, b] (tangent / even-multiplicity roots)
+    const refineMinAbs = (a, b) => {
+      const phi = (Math.sqrt(5) - 1) / 2;
+      let lo = a, hi = b;
+      let c = hi - phi * (hi - lo), d = lo + phi * (hi - lo);
+      let hc = Math.abs(evalPair(c).h), hd = Math.abs(evalPair(d).h);
+      for (let it = 0; it < 42; it++) {
+        if (!Number.isFinite(hc) || !Number.isFinite(hd)) return NaN;
+        if (hc < hd) {
+          hi = d; d = c; hd = hc;
+          c = hi - phi * (hi - lo); hc = Math.abs(evalPair(c).h);
+        } else {
+          lo = c; c = d; hc = hd;
+          d = lo + phi * (hi - lo); hd = Math.abs(evalPair(d).h);
         }
       }
-      prevX = curX; prevH = curH;
+      return (lo + hi) / 2;
+    };
+
+    const dx = (xMax - xMin) / samples;
+    const xs = new Array(samples + 1);
+    const ps = new Array(samples + 1);
+    for (let i = 0; i <= samples; i++) {
+      xs[i] = xMin + i * dx;
+      ps[i] = evalPair(xs[i]);
     }
-    // Deduplicate close x values
-    const uniq = [];
-    for (const x of roots) {
-      if (!uniq.length || Math.abs(x - uniq[uniq.length - 1].x) > dx * 0.5) {
-        const cx = Math.abs(x) < 1e-9 ? 0 : Number(x.toPrecision(7));
-        const cyRaw = fFn(x);
-        const cy = Math.abs(cyRaw) < 1e-9 ? 0 : Number(cyRaw.toPrecision(7));
-        uniq.push({ x: cx, y: cy });
+
+    const candidates = [];
+
+    for (let i = 0; i <= samples; i++) {
+      const cur = ps[i];
+      // Exact hit on grid point
+      if (cur.ok && Math.abs(cur.h) < 1e-9) {
+        const prev = i > 0 ? ps[i - 1] : null;
+        const next = i < samples ? ps[i + 1] : null;
+        const sameSign = prev && next && prev.ok && next.ok && (prev.h * next.h > 0);
+        candidates.push({ x: xs[i], type: sameSign ? 'tangent' : 'cross' });
+      }
+      // 1) Sign-change bracketing (cutting intersection)
+      if (i > 0 && ps[i - 1].ok && cur.ok && ps[i - 1].h * cur.h < 0) {
+        let lo = xs[i - 1], hi = xs[i], hLo = ps[i - 1].h;
+        for (let it = 0; it < 44; it++) {
+          const mid = (lo + hi) / 2;
+          const pm = evalPair(mid);
+          if (!pm.ok) break;
+          if (Math.abs(pm.h) < 1e-12) { lo = hi = mid; break; }
+          if (hLo * pm.h <= 0) hi = mid;
+          else { lo = mid; hLo = pm.h; }
+        }
+        const xr = (lo + hi) / 2;
+        if (verifyContinuousRoot(xr, 1e-4)) {
+          candidates.push({ x: xr, type: 'cross' });
+        }
+      }
+      // 2) Local minimum of |h(x)| (tangent / even-multiplicity intersection)
+      if (i > 0 && i < samples && ps[i - 1].ok && cur.ok && ps[i + 1].ok) {
+        const a0 = Math.abs(ps[i - 1].h), a1 = Math.abs(cur.h), a2 = Math.abs(ps[i + 1].h);
+        if (a1 <= a0 && a1 <= a2 && ps[i - 1].h * ps[i + 1].h >= 0) {
+          const xStar = refineMinAbs(xs[i - 1], xs[i + 1]);
+          if (Number.isFinite(xStar) && verifyContinuousRoot(xStar, 1e-4)) {
+            candidates.push({ x: xStar, type: 'tangent' });
+          }
+        }
       }
     }
-    return uniq;
+
+    candidates.sort((a, b) => a.x - b.x);
+    for (const c of candidates) {
+      const last = out[out.length - 1];
+      if (!last || Math.abs(c.x - last.x) > Math.max(1e-4, dx * 0.75)) {
+        const p = verifyContinuousRoot(c.x, 1e-4);
+        if (!p) continue;
+        const cx = Math.abs(c.x) < 1e-8 ? 0 : Number(c.x.toPrecision(7));
+        const cy = Math.abs(p.y1) < 1e-8 ? 0 : Number(p.y1.toPrecision(7));
+        out.push({ x: cx, y: cy, type: c.type });
+      }
+    }
+    return out;
   }
 
   const CasioExtendedTools = {
     UNIT_CATEGORIES,
+    parseUnitValueStrict,
     convertUnit,
     SCI_CONSTANTS,
     findIntersections
@@ -3864,7 +3964,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v2.1.0';
+  const APP_VERSION = 'v2.3.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -3933,6 +4033,13 @@
       fontScaleLabel: 'Cỡ chữ hiển thị (LCD & phím)',
       fontScaleDesc: 'Kéo thanh trượt để chỉnh độ lớn chữ từ 85% đến 125%.',
       uiFontLabel: 'Phông chữ (Font)',
+      autoRoundLabel: 'Tự động làm tròn số thập phân',
+      autoRoundDesc: 'Chọn mức làm tròn mặc định cho kết quả thập phân (giữ nguyên phân số/căn thức chính xác).',
+      roundOff: 'Không',
+      round10: 'Phần 10 (0.1)',
+      round100: 'Phần 100 (0.01)',
+      round1000: 'Phần 1000 (0.001)',
+      roundCustom: 'Tùy chọn',
       uiFontDesc: 'Đổi phông chữ cho màn hình LCD và giao diện ứng dụng.',
       fontPixel: 'Pixel Casio (Mặc định)',
       fontSans: 'Hiện đại (Sans)',
@@ -4116,6 +4223,13 @@
       fontScaleLabel: 'Text Size (LCD & Keys)',
       fontScaleDesc: 'Drag the slider to adjust text size from 85% to 125%.',
       uiFontLabel: 'Font Family',
+      autoRoundLabel: 'Auto-Round Decimals',
+      autoRoundDesc: 'Choose default rounding for decimal results (preserves exact fractions & radicals).',
+      roundOff: 'Off',
+      round10: 'Tenths (0.1)',
+      round100: 'Hundredths (0.01)',
+      round1000: 'Thousandths (0.001)',
+      roundCustom: 'Custom',
       uiFontDesc: 'Switch font style for the LCD display and app interface.',
       fontPixel: 'Casio Pixel (Default)',
       fontSans: 'Modern (Sans)',
@@ -4373,8 +4487,30 @@
     fontScale: (() => {
       const v = parseInt(storage.get('casio_suite_font_scale') || '105', 10);
       return Number.isFinite(v) && v >= 85 && v <= 125 ? v : 105;
+    })(),
+    roundMode: ['off', '10', '100', '1000', 'custom'].includes(storage.get('casio_suite_round_mode')) ? storage.get('casio_suite_round_mode') : 'off',
+    roundCustom: (() => {
+      const v = parseInt(storage.get('casio_suite_round_custom') || '4', 10);
+      return Number.isFinite(v) && v >= 0 && v <= 10 ? v : 4;
     })()
   };
+
+  function getAutoRoundDigits() {
+    if (prefs.roundMode === '10') return 1;
+    if (prefs.roundMode === '100') return 2;
+    if (prefs.roundMode === '1000') return 3;
+    if (prefs.roundMode === 'custom') return prefs.roundCustom;
+    return null;
+  }
+
+  function formatCustomRoundLabel(d) {
+    if (prefs.lang === 'en') {
+      if (d === 0) return '0 decimals (Integer)';
+      return `${d} decimal${d > 1 ? 's' : ''} (1/${Math.pow(10, d).toLocaleString('en-US')})`;
+    }
+    if (d === 0) return '0 chữ số (Hàng đơn vị)';
+    return `${d} chữ số (Phần ${Math.pow(10, d).toLocaleString('vi-VN')})`;
+  }
 
   function applyDisplayPrefs() {
     document.documentElement.setAttribute('data-ui-size', prefs.uiSize);
@@ -4390,6 +4526,15 @@
     const lbl = document.getElementById('pref-font-scale-val');
     if (rng && rng.value !== String(prefs.fontScale)) rng.value = String(prefs.fontScale);
     if (lbl) lbl.textContent = prefs.fontScale + '%';
+
+    window.__casioRoundDigits = getAutoRoundDigits();
+    ['off', '10', '100', '1000', 'custom'].forEach(r => {
+      document.getElementById('opt-round-' + r)?.classList.toggle('active', prefs.roundMode === r);
+    });
+    const customRow = document.getElementById('pref-round-custom-row');
+    const customVal = document.getElementById('pref-round-custom-val');
+    if (customRow) customRow.style.display = prefs.roundMode === 'custom' ? 'flex' : 'none';
+    if (customVal) customVal.textContent = formatCustomRoundLabel(prefs.roundCustom);
   }
 
   function T(k) { return I18N[prefs.lang][k]; }
@@ -4449,6 +4594,13 @@
     if (Object.is(n, -0) || n === 0) return '0';
     const abs = Math.abs(n);
     if (fmt === 'FIX2') return n.toFixed(2).replace('-', '−');
+    const rd = (typeof window !== 'undefined' && typeof window.__casioRoundDigits === 'number') ? window.__casioRoundDigits : null;
+    if (rd !== null && fmt !== 'SCI' && abs < 1e12) {
+      const f = Math.pow(10, rd);
+      const r = (n < 0 ? -1 : 1) * Math.round(abs * f + 1e-12) / f;
+      const clean = Math.abs(r) < 1e-13 ? 0 : r;
+      return String(Number(clean.toFixed(rd))).replace('-', '−');
+    }
     if (fmt === 'SCI' || abs >= 1e10 || abs < 1e-4) {
       const [m, e] = n.toExponential(9).split('e');
       return `${parseFloat(m)}×10^${parseInt(e, 10)}`.replace(/-/g, '−');
@@ -6245,26 +6397,33 @@
       }
       syncExtActiveField(); return true;
     }
+    const refreshInPlace = (targetId) => {
+      if (targetId === 'ext-u-val') updateExtUnitResultInPlace();
+      else if (targetId === 'ext-c-q') updateExtConstListInPlace();
+      else if (targetId === 'ext-chem-f') updateExtChemResultInPlace();
+    };
+
     if (key === 'DEL') {
       const res = window.CasioInputManager.applyDelete(el.value, casioInp.extCaret);
       syncExtStateFromInput(el, res.value);
       casioInp.extCaret = res.caret;
-      if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
-      else syncExtActiveField();
+      refreshInPlace(el.id);
+      syncExtActiveField();
       return true;
     }
     if (key === 'AC') {
       syncExtStateFromInput(el, '');
       casioInp.extCaret = 0;
-      if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
-      else syncExtActiveField();
+      refreshInPlace(el.id);
+      syncExtActiveField();
       return true;
     }
     if (key === 'EXE') {
-      if (extState.tab === 'graph') renderExtTab();
-      else if (extState.tab === 'chem') renderExtTab();
+      if (extState.tab === 'graph') drawExtGraph();
+      else if (extState.tab === 'chem') updateExtChemResultInPlace();
       else if (extState.tab === 'calcx') renderExtTab();
-      else if (extState.tab === 'unit') renderExtTab();
+      else if (extState.tab === 'unit') updateExtUnitResultInPlace();
+      else if (extState.tab === 'const') updateExtConstListInPlace();
       else if (extState.tab === 'scan') {
         const t = (extState.scanText || '').trim();
         if (t) {
@@ -6282,8 +6441,8 @@
     syncExtStateFromInput(el, res.value);
     casioInp.extCaret = res.caret;
     clearMods();
-    if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
-    else syncExtActiveField();
+    refreshInPlace(el.id);
+    syncExtActiveField();
     return true;
   }
 
@@ -8885,6 +9044,43 @@
       showToast(T('toastDisplaySaved'));
       return;
     }
+    const refreshAfterRoundChange = () => {
+      applyDisplayPrefs();
+      if (state.justEval && state.cycles && state.cycles.length && typeof state.lastRaw === 'number' && Number.isFinite(state.lastRaw)) {
+        const curLabel = state.cycles[state.cycleIdx] ? state.cycles[state.cycleIdx].label : 'Dec';
+        state.cycles.forEach(c => {
+          if (c.label === 'Dec') {
+            c.text = formatNum(state.lastRaw, state.fmt);
+            c.html = null;
+          }
+        });
+        const cur = state.cycles[state.cycleIdx];
+        if (cur && curLabel === 'Dec') {
+          state.lastDisp = cur.text;
+          state.lastHtml = cur.html;
+        }
+      }
+      if (typeof extState !== 'undefined' && extState.open && extState.tab === 'units' && typeof updateExtUnitResultInPlace === 'function') {
+        updateExtUnitResultInPlace();
+      }
+      render();
+      showToast(T('toastDisplaySaved'));
+    };
+    const prefRound = e.target.closest('[data-pref-round]');
+    if (prefRound) {
+      prefs.roundMode = prefRound.getAttribute('data-pref-round');
+      storage.set('casio_suite_round_mode', prefs.roundMode);
+      refreshAfterRoundChange();
+      return;
+    }
+    const prefRoundStep = e.target.closest('[data-pref-round-step]');
+    if (prefRoundStep) {
+      const delta = parseInt(prefRoundStep.getAttribute('data-pref-round-step'), 10) || 0;
+      prefs.roundCustom = Math.max(0, Math.min(10, prefs.roundCustom + delta));
+      storage.set('casio_suite_round_custom', String(prefs.roundCustom));
+      refreshAfterRoundChange();
+      return;
+    }
     const kBtn = e.target.closest('[data-key]');
     if (kBtn) { handleKey(kBtn.getAttribute('data-key')); return; }
     const ovBtn = e.target.closest('[data-ov]');
@@ -9092,13 +9288,80 @@
         }
       }
       if (outEl) {
+        const asymNote = pts.asymptoteSkipped > 0
+          ? ` <span style="color:#fcd34d;font-size:11px;">(Đã loại ${pts.asymptoteSkipped} điểm gián đoạn/tiệm cận)</span>` : '';
         outEl.innerHTML = pts.length
-          ? `<strong>Giao điểm f(x) = g(x):</strong> ` + pts.map(p => `<span class="ext-badge-exact">(${p.x}; ${p.y})</span>`).join(' ')
-          : `Không tìm thấy giao điểm trong khoảng [${xMin}; ${xMax}].`;
+          ? `<strong>Giao điểm f(x) = g(x):</strong> ` + pts.map(p => `<span class="${p.type === 'tangent' ? 'ext-badge-approx' : 'ext-badge-exact'}">(${p.x}; ${p.y})${p.type === 'tangent' ? ' tiếp xúc' : ''}</span>`).join(' ') + asymNote
+          : `Không tìm thấy giao điểm tin cậy trong khoảng [${xMin}; ${xMax}].${asymNote}`;
       }
     } else if (outEl) {
       outEl.innerHTML = `Đang vẽ f(x) (xanh dương) và g(x) (vàng cam).`;
     }
+  }
+
+
+  function formatExtUnitVal(n) {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return 'Giá trị không hợp lệ';
+    if (Math.abs(n) === 0) return '0';
+    if (Math.abs(n) >= 1e9 || Math.abs(n) < 1e-4) {
+      return n.toExponential(6).replace(/\.?0+e/, 'e').replace('e+', '×10^').replace('e', '×10^');
+    }
+    return formatNum(n);
+  }
+
+  function updateExtUnitResultInPlace() {
+    const cats = window.CasioExtendedTools.UNIT_CATEGORIES;
+    const cat = cats.find(c => c.id === extState.uCat) || cats[0];
+    const resVal = window.CasioExtendedTools.convertUnit(cat.id, extState.uVal, extState.uFrom, extState.uTo);
+    const valid = Number.isFinite(resVal);
+    const resTxt = valid ? formatExtUnitVal(resVal) : 'Giá trị không hợp lệ';
+    const echoEl = document.getElementById('ext-u-src-echo');
+    const resEl = document.getElementById('ext-u-res-val');
+    const fromEl = document.getElementById('ext-u-from-lbl');
+    const toEl = document.getElementById('ext-u-to-lbl');
+    const insBtn = document.getElementById('ext-u-ins-btn');
+    if (echoEl) echoEl.textContent = extState.uVal === '' ? '0' : extState.uVal;
+    if (fromEl) fromEl.textContent = extState.uFrom;
+    if (toEl) toEl.textContent = valid ? extState.uTo : '';
+    if (resEl) {
+      resEl.textContent = resTxt;
+      resEl.style.color = valid ? '#38bdf8' : '#fca5a5';
+    }
+    if (insBtn) insBtn.dataset.extAct = 'ins_val:' + (valid ? String(resVal) : '');
+  }
+
+  function buildExtConstListHtml() {
+    const q = (extState.cQuery || '').trim().toLowerCase();
+    const list = window.CasioExtendedTools.SCI_CONSTANTS.filter(c =>
+      !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.unit.toLowerCase().includes(q)
+    );
+    if (!list.length) return `<div style="font-size:12px;color:#94a3b8;padding:12px;text-align:center;">Không tìm thấy hằng số khớp "${escapeHtml(extState.cQuery)}".</div>`;
+    return list.map(c => `<div class="ext-const-item">
+      <div><strong style="color:#7dd3fc;">${escapeHtml(c.sym)}</strong> — ${escapeHtml(c.name)} <span style="color:#94a3b8;font-size:10.5px;">[${c.cat}]</span><div style="font-family:monospace;color:#e2e8f0;margin-top:2px;">${c.val} ${escapeHtml(c.unit)}</div></div>
+      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${c.val}">Chèn</button>
+    </div>`).join('');
+  }
+
+  function updateExtConstListInPlace() {
+    const listEl = document.getElementById('ext-const-list');
+    if (listEl) listEl.innerHTML = buildExtConstListHtml();
+  }
+
+  function buildExtChemOutHtml() {
+    const elsBySym = {};
+    ELEMENTS_118.forEach(el => { elsBySym[el.sym] = { z: el.z, name: el.sym, mass: el.w }; });
+    const parsed = window.CasioSolvers.parseChemicalFormula(extState.chemFormula, elsBySym);
+    if (parsed.error) return `<div style="color:#fca5a5;">${escapeHtml(parsed.error)}</div>`;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+      <div>Khối lượng mol <strong>${escapeHtml(parsed.formula)}</strong> = <strong style="color:#34d399;font-size:15px;">${parsed.molarMass.toFixed(4)} g/mol</strong></div>
+      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${parsed.molarMass.toFixed(4)}">Chèn vào LCD</button>
+    </div>
+    <div style="font-size:11.5px;color:#cbd5e1;">${parsed.breakdown.map(b => `${b.sym} (Z=${b.z}): ${b.count} × ${b.atomicMass} = ${b.subtotal.toFixed(3)} g/mol (${b.percent.toFixed(2)}%)`).join('<br>')}</div>`;
+  }
+
+  function updateExtChemResultInPlace() {
+    const outEl = document.getElementById('ext-chem-out');
+    if (outEl) outEl.innerHTML = buildExtChemOutHtml();
   }
 
   function renderExtTab() {
@@ -9148,59 +9411,42 @@
       if (!cat.units.some(u => u.k === extState.uFrom)) extState.uFrom = cat.units[0].k;
       if (!cat.units.some(u => u.k === extState.uTo)) extState.uTo = (cat.units[1] || cat.units[0]).k;
       const resVal = window.CasioExtendedTools.convertUnit(cat.id, extState.uVal, extState.uFrom, extState.uTo);
-      const resTxt = Number.isFinite(resVal) ? formatNum(resVal) : 'Lỗi dữ liệu';
+      const valid = Number.isFinite(resVal);
+      const resTxt = valid ? formatExtUnitVal(resVal) : 'Giá trị không hợp lệ';
       body.innerHTML = `<div class="ext-box">
         <div class="ext-row">${cats.map(c => `<button type="button" class="ext-tab ${c.id===cat.id?'active':''}" data-ext-act="u_cat:${c.id}">${c.nameVi}</button>`).join('')}</div>
         <div class="ext-row">
-          <input id="ext-u-val" class="ext-inp" style="width:120px;" value="${escapeHtml(extState.uVal)}" />
+          <input id="ext-u-val" class="ext-inp" style="width:130px;" value="${escapeHtml(extState.uVal)}" />
           <select id="ext-u-from" class="ext-sel">${cat.units.map(u => `<option value="${u.k}" ${u.k===extState.uFrom?'selected':''}>${u.l}</option>`).join('')}</select>
           <span>→</span>
           <select id="ext-u-to" class="ext-sel">${cat.units.map(u => `<option value="${u.k}" ${u.k===extState.uTo?'selected':''}>${u.l}</option>`).join('')}</select>
           <button type="button" class="tb-btn" data-ext-act="u_swap">⇄</button>
         </div>
-        <div class="ext-out" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>Kết quả:</strong> ${escapeHtml(extState.uVal)} ${extState.uFrom} = <strong style="color:#38bdf8;font-size:15px;">${resTxt}</strong> ${extState.uTo}</div>
-          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${Number.isFinite(resVal) ? resVal : ''}">Chèn vào LCD</button>
+        <div class="ext-out" id="ext-u-out" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><strong>Kết quả:</strong> <span id="ext-u-src-echo">${escapeHtml(extState.uVal)}</span> <span id="ext-u-from-lbl">${extState.uFrom}</span> = <strong id="ext-u-res-val" style="color:${valid ? '#38bdf8' : '#fca5a5'};font-size:15px;">${resTxt}</strong> <span id="ext-u-to-lbl">${valid ? extState.uTo : ''}</span></div>
+          <button type="button" id="ext-u-ins-btn" class="tb-btn primary" data-ext-act="ins_val:${valid ? resVal : ''}">Chèn vào LCD</button>
         </div>
       </div>`;
       return;
     }
 
     if (extState.tab === 'const') {
-      const q = extState.cQuery.trim().toLowerCase();
-      const list = window.CasioExtendedTools.SCI_CONSTANTS.filter(c => !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
       body.innerHTML = `<div class="ext-box">
         <div class="ext-row"><input id="ext-c-q" class="ext-inp" style="flex:1;" placeholder="Tìm hằng số (VD: ánh sáng, Planck, Avogadro, g...)" value="${escapeHtml(extState.cQuery)}" /></div>
-        <div class="ext-const-list">${list.map(c => `<div class="ext-const-item">
-          <div><strong style="color:#7dd3fc;">${escapeHtml(c.sym)}</strong> — ${escapeHtml(c.name)} <span style="color:#94a3b8;font-size:10.5px;">[${c.cat}]</span><div style="font-family:monospace;color:#e2e8f0;margin-top:2px;">${c.val} ${escapeHtml(c.unit)}</div></div>
-          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${c.val}">Chèn</button>
-        </div>`).join('')}</div>
+        <div class="ext-const-list" id="ext-const-list">${buildExtConstListHtml()}</div>
       </div>`;
       return;
     }
 
     if (extState.tab === 'chem') {
-      const elsBySym = {};
-      ELEMENTS_118.forEach(el => { elsBySym[el.sym] = { z: el.z, name: el.name, mass: el.mass }; });
-      const parsed = window.CasioSolvers.parseChemicalFormula(extState.chemFormula, elsBySym);
-      let outHtml = '';
-      if (parsed.error) {
-        outHtml = `<div style="color:#fca5a5;">${escapeHtml(parsed.error)}</div>`;
-      } else {
-        outHtml = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-          <div>Khối lượng mol <strong>${escapeHtml(parsed.formula)}</strong> = <strong style="color:#34d399;font-size:15px;">${parsed.molarMass.toFixed(4)} g/mol</strong></div>
-          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${parsed.molarMass.toFixed(4)}">Chèn vào LCD</button>
-        </div>
-        <div style="font-size:11.5px;color:#cbd5e1;">${parsed.breakdown.map(b => `${b.sym} (Z=${b.z}): ${b.count} × ${b.atomicMass} = ${b.subtotal.toFixed(3)} g/mol (${b.percent.toFixed(2)}%)`).join('<br>')}</div>`;
-      }
       body.innerHTML = `<div class="ext-box">
         <div class="ext-row">
           <input id="ext-chem-f" class="ext-inp" style="flex:1;" placeholder="Nhập công thức (H2SO4, Ca(OH)2, CuSO4·5H2O)" value="${escapeHtml(extState.chemFormula)}" />
           <button type="button" class="tb-btn primary" data-ext-act="chem_calc">Tính khối lượng mol</button>
         </div>
-        <div class="ext-out">${outHtml}</div>
+        <div class="ext-out" id="ext-chem-out">${buildExtChemOutHtml()}</div>
         <div style="font-size:11.5px;color:#94a3b8;margin-top:10px;font-weight:700;">Bảng tuần hoàn 118 nguyên tố (bấm để thêm ký hiệu vào công thức):</div>
-        <div class="ext-pt-mini">${ELEMENTS_118.map(el => `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.name} (${el.mass})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${el.mass}</div></button>`).join('')}</div>
+        <div class="ext-pt-mini">${ELEMENTS_118.map(el => `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.sym} (Z=${el.z}, ${el.w})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${el.w}</div></button>`).join('')}</div>
       </div>`;
       return;
     }
@@ -9330,7 +9576,8 @@
     const i = inputs.indexOf(inp);
     if (i !== -1) {
       casioInp.extIdx = i;
-      casioInp.extCaret = (inp.value || '').length;
+      casioInp.extCaret = typeof inp.selectionStart === 'number' ? inp.selectionStart : (inp.value || '').length;
+      setTimeout(() => { if (document.activeElement === inp && typeof inp.selectionStart === 'number') casioInp.extCaret = inp.selectionStart; }, 0);
       inputs.forEach((el, k) => el.classList.toggle('casio-active-field', k === i));
       const stEl = document.getElementById('ext-mk-status');
       if (stEl) stEl.textContent = `Đang nhập: ${inp.id || ('Ô ' + (i + 1))}`;
@@ -9398,22 +9645,36 @@
     } else if (act.startsWith('u_cat:')) {
       extState.uCat = act.slice(6); renderExtTab();
     } else if (act === 'u_swap') {
-      const t = extState.uFrom; extState.uFrom = extState.uTo; extState.uTo = t; renderExtTab();
+      const t = extState.uFrom; extState.uFrom = extState.uTo; extState.uTo = t;
+      const selF = document.getElementById('ext-u-from'), selT = document.getElementById('ext-u-to');
+      if (selF) selF.value = extState.uFrom;
+      if (selT) selT.value = extState.uTo;
+      updateExtUnitResultInPlace();
+      syncExtActiveField();
     } else if (act.startsWith('ins_val:')) {
       const v = act.slice(8);
       if (v) {
         state.overlay = 'none'; state.app = 'calc';
+        if (state.justEval) { state.justEval = false; state.cursor = state.expr.length; }
         insertStr(v); render();
         document.getElementById('ext-modal').classList.add('hidden');
         showToast('Đã chèn vào màn hình LCD');
       }
     } else if (act === 'chem_calc') {
-      extState.chemFormula = document.getElementById('ext-chem-f').value;
-      renderExtTab();
-    } else if (act.startsWith('chem_add:')) {
       const inp = document.getElementById('ext-chem-f');
-      extState.chemFormula = (inp ? inp.value : extState.chemFormula) + act.slice(9);
-      renderExtTab();
+      if (inp) extState.chemFormula = inp.value;
+      updateExtChemResultInPlace();
+      syncExtActiveField();
+    } else if (act.startsWith('chem_add:')) {
+      const sym = act.slice(9);
+      const inp = document.getElementById('ext-chem-f');
+      const curVal = inp ? inp.value : extState.chemFormula;
+      const res = window.CasioInputManager.applyInsert(curVal, casioInp.extCaret, sym);
+      extState.chemFormula = res.value;
+      if (inp) inp.value = res.value;
+      casioInp.extCaret = res.caret;
+      updateExtChemResultInPlace();
+      syncExtActiveField();
     } else if (act === 'cx_run') {
       extState.cxOp = document.getElementById('ext-cx-op').value;
       extState.cxExpr = document.getElementById('ext-cx-expr').value;
@@ -9433,12 +9694,16 @@
   });
 
   document.getElementById('ext-tab-body').addEventListener('input', (e) => {
-    if (e.target.id === 'ext-u-val') { extState.uVal = e.target.value; renderExtTab(); const el = document.getElementById('ext-u-val'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
-    if (e.target.id === 'ext-c-q') { extState.cQuery = e.target.value; renderExtTab(); const el = document.getElementById('ext-c-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    const t = e.target;
+    if (t && typeof t.selectionStart === 'number') casioInp.extCaret = t.selectionStart;
+    if (t.id === 'ext-u-val') { extState.uVal = t.value; updateExtUnitResultInPlace(); }
+    else if (t.id === 'ext-c-q') { extState.cQuery = t.value; updateExtConstListInPlace(); }
+    else if (t.id === 'ext-chem-f') { extState.chemFormula = t.value; updateExtChemResultInPlace(); }
+    else if (t.tagName === 'INPUT') { syncExtStateFromInput(t, t.value); }
   });
   document.getElementById('ext-tab-body').addEventListener('change', (e) => {
-    if (e.target.id === 'ext-u-from') { extState.uFrom = e.target.value; renderExtTab(); }
-    if (e.target.id === 'ext-u-to') { extState.uTo = e.target.value; renderExtTab(); }
+    if (e.target.id === 'ext-u-from') { extState.uFrom = e.target.value; updateExtUnitResultInPlace(); }
+    if (e.target.id === 'ext-u-to') { extState.uTo = e.target.value; updateExtUnitResultInPlace(); }
     if (e.target.id === 'ext-cx-op') { extState.cxOp = e.target.value; renderExtTab(); }
     if (e.target.id === 'ext-scan-file' && e.target.files && e.target.files[0]) {
       const f = e.target.files[0];
