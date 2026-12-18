@@ -2913,7 +2913,42 @@
     'W': ['#.....#','#.....#','#.....#','#..#..#','#..#..#','#.#.#.#','##...##','#.....#','.......'],
     'X': ['#....#','.#..#.','..##..','..##..','..##..','.#..#.','#....#','#....#','......'],
     'Y': ['#....#','.#..#.','..##..','..##..','..##..','..##..','..##..','..##..','......'],
-    'Z': ['######','....#.','...#..','..#...','.#....','#.....','#.....','######','......']
+    'Z': ['######','....#.','...#..','..#...','.#....','#.....','#.....','######','......'],
+    '√': ['...###','...#..','...#..','..#...','..#...','##....','.#....','..#...','......'],
+    '∛': ['##.###','.#.#..','##.#..','..#...','..#...','##....','.#....','..#...','......'],
+    '∫': ['...###','..#...','..#...','..#...','..#...','..#...','..#...','###...','......'],
+    'Σ': ['######','.#....','..#...','...#..','..#...','.#....','#.....','######','......'],
+    'Π': ['######','.#..#.','.#..#.','.#..#.','.#..#.','.#..#.','.#..#.','.#..#.','......'],
+    'θ': ['.####.','#....#','#....#','######','#....#','#....#','#....#','.####.','......'],
+    'σ': ['......','......','.#####','#...#.','#...#.','#...#.','#...#.','.###..','......'],
+    'μ': ['......','......','#...#.','#...#.','#...#.','#...#.','####..','#.....','#.....'],
+    'Δ': ['..##..','..##..','.#..#.','.#..#.','#....#','#....#','######','......','......'],
+    '≈': ['......','.##.#.','#..##.','......','.##.#.','#..##.','......','......','......'],
+    '±': ['..##..','..##..','######','..##..','..##..','......','######','......','......'],
+    'ⁿ': ['####.','#...#','#...#','#...#','.....','.....','.....','.....','.....'],
+    '²': ['###.','...#','.##.','#...','####','....','....','....','....'],
+    '³': ['###.','...#','.##.','...#','###.','....','....','....','....'],
+    '¹': ['.#.','##.','.#.','.#.','###','...','...','...','...'],
+    '⁰': ['.##.','#..#','#..#','#..#','.##.','....','....','....','....'],
+    '⁻': ['....','....','####','....','....','....','....','....','....'],
+    'ˣ': ['#..#','.##.','.##.','#..#','....','....','....','....','....'],
+    '·': ['..','..','..','##','##','..','..','..','..'],
+    '→': ['......','...#..','....#.','######','....#.','...#..','......','......','......'],
+    '⇒': ['......','...#..','#####.','....##','#####.','...#..','......','......','......'],
+    '⇔': ['......','.#..#.','######','#....#','######','.#..#.','......','......','......'],
+    '⁄': ['....#','...#.','...#.','..#..','..#..','.#...','.#...','#....','.....'],
+    '—': ['......','......','......','......','######','......','......','......','......'],
+    '|': ['.#.','.#.','.#.','.#.','.#.','.#.','.#.','.#.','.#.'],
+    '□': ['#####','#...#','#...#','#...#','#...#','#...#','#####','.....','.....'],
+    '▭': ['######','#....#','#....#','#....#','#....#','######','......','......','......'],
+    'x̄': ['######','......','......','.#..#.','..##..','..##..','.##.#.','#...#.','......'],
+    '∈': ['......','.####.','#.....','#####.','#.....','.####.','......','......','......'],
+    '∪': ['......','#....#','#....#','#....#','#....#','#....#','.####.','......','......'],
+    '∩': ['......','.####.','#....#','#....#','#....#','#....#','#....#','......','......'],
+    '∅': ['....#.','.####.','#..##.','#.#.#.','##..#.','.####.','#.....','......','......'],
+    '½': ['.#...#','.#..#.','.#.#..','..#...','.#.##.','#...#.','...#..','..###.','......'],
+    '¼': ['.#...#','.#..#.','.#.#..','..#...','.#..#.','#.#.#.','..###.','....#.','......'],
+    '¾': ['##...#','.#..#.','##.#..','..#...','.#..#.','#.#.#.','..###.','....#.','......']
   };
 
   const _dmGlyphCache = Object.create(null);
@@ -2942,7 +2977,10 @@
     const s = String(str ?? '');
     if (!isDotMatrixMode()) return escapeHtml(s);
     let out = '';
-    for (let i = 0; i < s.length; i++) out += dmChar(s[i]);
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === 'x' && s[i + 1] === '\u0304') { out += dmChar('x̄'); i++; continue; }
+      out += dmChar(s[i]);
+    }
     return out;
   }
 
@@ -3105,9 +3143,19 @@
 
   function renderLineMode(str) {
     let out = '';
-    const norm = str.replace(/sqrt\(/g, '√(').replace(/\*/g, '×').replace(/-/g, '−').replace(/\//g, '⌟');
+    const norm = str
+      .replace(/cbrt\(/g, '∛(')
+      .replace(/nroot\(/g, 'ⁿ√(')
+      .replace(/sqrt\(/g, '√(')
+      .replace(/int\(/g, '∫(')
+      .replace(/sum\(/g, 'Σ(')
+      .replace(/prod\(/g, 'Π(')
+      .replace(/\*/g, '×')
+      .replace(/-/g, '−')
+      .replace(/\//g, '⌟');
     for (let i = 0; i < norm.length; i++) {
       if (norm[i] === CURSOR_MARK) out += '<span class="lcd-cursor"></span>';
+      else if (norm[i] === 'x' && norm[i + 1] === '\u0304') { out += dmChar('x̄'); i++; }
       else out += dmChar(norm[i]);
     }
     return out;
@@ -3129,6 +3177,7 @@
     model: 'fx880',
     app: 'calc',
     overlay: 'none',
+    resetPending: null,
     angle: 'DEG',
     fmt: 'NORM',
     ioMode: 'math_math',
@@ -3218,7 +3267,7 @@
       else if (typeof d.preAns === 'number') state.preAns = d.preAns;
       if (d.angle) state.angle = d.angle;
       if (d.fmt) state.fmt = d.fmt;
-      if (d.ioMode === 'math' || d.ioMode === 'line') state.ioMode = d.ioMode;
+      if (['math_math', 'math_dec', 'line_line', 'line_dec'].includes(d.ioMode)) state.ioMode = d.ioMode;
     } catch (_) {}
   }
 
@@ -4087,6 +4136,31 @@
         <div class="ov-grid-2" style="font-weight:800;margin-bottom:3px;"><div id="base-out-dec">DEC:${bc.dec}</div><div id="base-out-hex">HEX:${bc.hex}</div><div id="base-out-bin">BIN:${bc.bin}</div><div id="base-out-oct">OCT:${bc.oct}</div></div>
         <div style="display:flex;gap:3px;align-items:center;">${['AND','OR','XOR','NOT'].map(o=>`<button type="button" class="ov-btn" data-ov="base_op:${o}">${o}</button>`).join('')}<strong id="base-out-op" style="margin-left:4px;">${escapeHtml(state.baseOut)}</strong></div>`;
     }
+    if (state.overlay === 'reset_menu') {
+      const vi = prefs.lang === 'vi';
+      const items = [
+        ['rst580_pick:setup', vi ? '1: Cài đặt (Setup Data)' : '1: Setup Data'],
+        ['rst580_pick:memory', vi ? '2: Bộ nhớ (Memory)' : '2: Memory'],
+        ['rst580_pick:all', vi ? '3: Khởi tạo tất cả (Initialize All)' : '3: Initialize All']
+      ];
+      return `<div class="ov-title"><span>RESET</span><span>1-3 / AC</span></div>
+        <div class="ov-list">${items.map(([act, lbl], idx) => `<button type="button" class="ov-row ${state.ovIdx === idx ? 'focus' : ''}" data-ov="${act}">${lbl}</button>`).join('')}</div>`;
+    }
+    if (state.overlay === 'reset_confirm') {
+      const vi = prefs.lang === 'vi';
+      const labels = {
+        setup: vi ? 'Đặt lại Cài đặt (Setup Data)?' : 'Reset Setup Data?',
+        memory: vi ? 'Xóa Bộ nhớ (Memory)?' : 'Reset Memory?',
+        all: vi ? 'Khởi tạo tất cả (Initialize All)?' : 'Initialize All?'
+      };
+      const title = labels[state.resetPending] || labels.all;
+      return `<div class="ov-title"><span>RESET</span><span>[=]:Yes [AC]:No</span></div>
+        <div style="font-weight:900;margin:4px 0 6px;">${title}</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="ov-btn ${state.ovIdx === 0 ? 'active' : ''}" style="flex:1;" data-ov="rst580_exec">${vi ? '[=] Có (Yes)' : '[=] Yes'}</button>
+          <button type="button" class="ov-btn ${state.ovIdx === 1 ? 'active' : ''}" style="flex:1;" data-ov="rst580_cancel">${vi ? '[AC] Hủy (No)' : '[AC] Cancel'}</button>
+        </div>`;
+    }
     if (state.overlay === 'verify') {
       const ops = ['=', '≠', '<', '≤', '>', '≥'];
       return `<div class="ov-title"><span>${L.verifyTitle || 'VERIFY'}</span><button type="button" class="ov-btn active" data-ov="run_verify">${L.verifyBtn || 'Check'}</button></div>
@@ -4744,20 +4818,48 @@
       state.overlay = 'var_edit';
       render();
     }
-    else if (act.startsWith('rst:')) {
-      const mode = act.slice(4);
-      if (mode === 'settings' || mode === 'all') {
-        state.angle = 'DEG'; state.fmt = 'NORM'; state.ioMode = 'math_math'; state.engSym = false;
+    else if (act.startsWith('rst580_pick:')) {
+      state.resetPending = act.slice(12);
+      state.overlay = 'reset_confirm';
+      state.ovIdx = 0;
+      render();
+    }
+    else if (act === 'rst580_cancel') {
+      state.resetPending = null;
+      state.overlay = 'none';
+      render();
+    }
+    else if (act === 'rst580_exec') {
+      const mode = state.resetPending || 'setup';
+      if (mode === 'setup' || mode === 'all') {
+        state.angle = 'DEG'; state.fmt = 'NORM'; state.ioMode = 'math_math'; state.engSym = false; state.engExp = null;
       }
-      if (mode === 'vars' || mode === 'all') {
+      if (mode === 'memory' || mode === 'all') {
         Object.keys(state.vars).forEach(k => { state.vars[k] = 0; });
+        state.lastRaw = 0; state.preAns = 0; state.history = []; state.histIdx = -1;
+        state.matA = [[1, 2], [3, 4]]; state.matB = [[5, 6], [7, 8]];
+        state.vecA = [1, 2, 3]; state.vecB = [4, 5, 6];
+        state.stX = '1, 2, 3, 4, 5'; state.stY = '2, 4, 5, 4, 5'; state.stOut = '';
       }
       if (mode === 'all') {
-        state.expr = ''; state.cursor = 0; state.lastRaw = 0; state.lastDisp = '0'; state.lastHtml = null;
-        state.cycles = []; state.history = []; state.histIdx = -1; state.app = 'calc';
+        state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null;
+        state.cycles = []; state.app = 'calc';
+        storage.del(sessionKey());
+      } else {
+        saveSession();
       }
-      state.overlay = 'none'; state.hint = 'RESET OK';
-      showToast(T('toastVarsReset')); saveSession(); render();
+      state.resetPending = null;
+      state.overlay = 'none';
+      state.hint = mode === 'setup' ? 'RESET SETUP OK' : mode === 'memory' ? 'RESET MEMORY OK' : 'INITIALIZE ALL OK';
+      showToast(T('toastVarsReset'));
+      render();
+    }
+    else if (act.startsWith('rst:')) {
+      const raw = act.slice(4);
+      state.resetPending = raw === 'settings' ? 'setup' : raw === 'vars' ? 'memory' : 'all';
+      state.overlay = 'reset_confirm';
+      state.ovIdx = 0;
+      render();
     }
     else if (act.startsWith('ins:__ACT__:')) { runOverlayAction(act.slice(12)); }
     else if (act.startsWith('ins:')) { state.overlay = 'none'; insertStr(act.slice(4)); render(); }
@@ -4977,6 +5079,81 @@
     else if (act === 'run_verify') runVerifyCalc();
   }
 
+  function handlePageScroll(dir) {
+    const ov = state.overlay;
+    if (ov === 'none') {
+      const exprWrap = document.getElementById('lcd-expr');
+      const resWrap = document.getElementById('lcd-result');
+      if (state.history.length > 0) {
+        const step = 3;
+        if (dir < 0) {
+          state.histIdx = state.histIdx < 0 ? 0 : Math.min(state.history.length - 1, state.histIdx + step);
+        } else {
+          state.histIdx = state.histIdx <= 0 ? -1 : Math.max(0, state.histIdx - step);
+        }
+        if (state.histIdx >= 0 && state.history[state.histIdx]) {
+          const h = state.history[state.histIdx];
+          state.expr = h.expr; state.cursor = h.expr.length;
+          state.lastDisp = h.disp; state.lastHtml = null; state.justEval = true;
+        }
+        render();
+        return 'history';
+      }
+      if (exprWrap && exprWrap.scrollWidth > exprWrap.clientWidth) {
+        exprWrap.scrollLeft = Math.max(0, exprWrap.scrollLeft + dir * Math.max(40, Math.round(exprWrap.clientWidth * 0.75)));
+        return 'expr_scroll';
+      }
+      if (resWrap && resWrap.scrollWidth > resWrap.clientWidth) {
+        resWrap.scrollLeft = Math.max(0, resWrap.scrollLeft + dir * Math.max(40, Math.round(resWrap.clientWidth * 0.75)));
+        return 'res_scroll';
+      }
+      return 'noop';
+    }
+    if (ov === 'table_res') {
+      const maxP = Math.max(0, Math.ceil(state.tblRows.length / 4) - 1);
+      state.tblPage = Math.max(0, Math.min(maxP, state.tblPage + dir));
+      render();
+      return 'table_page';
+    }
+    if (ov === 'ptable') {
+      state.ptZ = Math.max(1, Math.min(118, state.ptZ + dir * 18));
+      render();
+      return 'ptable_page';
+    }
+    const listLenMap = {
+      home: getActiveApps().length,
+      catalog: (T('catalog') || []).length,
+      catalog_sub: ((T('catalog') || [])[state.catGroup] || { items: [] }).items.length,
+      consts: CONST_LIST.length,
+      conv: CONV_LIST.length,
+      tools: state.model === 'fx880' ? 4 : 9,
+      func_menu: 4,
+      eq_res: Math.max(1, state.eqResults.length),
+      settings: is880Family() ? 4 : 6,
+      settings_calc: 4, settings_io: 4, settings_ang: 3, settings_fmt: 3, settings_eng: 2, settings_sys: 3, settings_reset: 3
+    };
+    const total = listLenMap[ov];
+    if (total && total > 1) {
+      const pageStep = ov === 'home' ? 6 : 4;
+      state.ovIdx = Math.max(0, Math.min(total - 1, state.ovIdx + dir * pageStep));
+      render();
+      const ovEl = document.getElementById('lcd-overlay');
+      if (ovEl) {
+        const focused = ovEl.querySelector('.focus, .active');
+        if (focused && focused.scrollIntoView) focused.scrollIntoView({ block: 'nearest' });
+        else ovEl.scrollTop = Math.max(0, (ovEl.scrollTop || 0) + dir * Math.max(36, Math.round((ovEl.clientHeight || 60) * 0.8)));
+      }
+      return 'menu_page';
+    }
+    const ovEl = document.getElementById('lcd-overlay');
+    if (ovEl) {
+      const delta = dir * Math.max(36, Math.round((ovEl.clientHeight || 60) * 0.8));
+      ovEl.scrollTop = Math.max(0, (ovEl.scrollTop || 0) + delta);
+      return 'overlay_scroll';
+    }
+    return 'noop';
+  }
+
   function handleKey(rawKey) {
     playClick(rawKey === 'EXE' || rawKey === 'OK' ? 520 : (rawKey === 'AC' || rawKey === 'DEL' ? 580 : 710));
     const key = rawKey === 'OK' ? 'EXE' : rawKey;
@@ -5026,6 +5203,10 @@
     }
 
     if (state.overlay !== 'none') {
+      if (key === 'PGUP' || key === 'PGDN') {
+        handlePageScroll(key === 'PGDN' ? 1 : -1);
+        return;
+      }
       if (key === 'AC') {
         clearMods();
         if (state.overlay === 'eq_in') {
@@ -5377,10 +5558,25 @@
       }
       if (state.overlay === 'ratio' && key === 'EXE') { runOverlayAction('run_ratio'); return; }
       if (state.overlay === 'table_in' && key === 'EXE') { runOverlayAction('run_table'); return; }
+      if (state.overlay === 'reset_menu') {
+        const modes = ['setup', 'memory', 'all'];
+        if (key === 'DOWN' || key === 'RIGHT') { state.ovIdx = (state.ovIdx + 1) % 3; render(); return; }
+        if (key === 'UP' || key === 'LEFT') { state.ovIdx = (state.ovIdx + 2) % 3; render(); return; }
+        if (key === 'EXE') { runOverlayAction(`rst580_pick:${modes[state.ovIdx] || 'setup'}`); return; }
+        if (key === '1' || key === '2' || key === '3') { runOverlayAction(`rst580_pick:${modes[parseInt(key, 10) - 1]}`); return; }
+        return;
+      }
+      if (state.overlay === 'reset_confirm') {
+        if (key === 'LEFT' || key === 'RIGHT' || key === 'UP' || key === 'DOWN') { state.ovIdx = state.ovIdx === 0 ? 1 : 0; render(); return; }
+        if (key === '1') { runOverlayAction('rst580_exec'); return; }
+        if (key === '2') { runOverlayAction('rst580_cancel'); return; }
+        if (key === 'EXE') { runOverlayAction(state.ovIdx === 0 ? 'rst580_exec' : 'rst580_cancel'); return; }
+        return;
+      }
       if (state.overlay === 'table_res') {
         const maxP = Math.max(0, Math.ceil(state.tblRows.length / 4) - 1);
-        if (key === 'PGDN' || key === 'DOWN') { state.tblPage = Math.min(maxP, state.tblPage + 1); render(); return; }
-        if (key === 'PGUP' || key === 'UP') { state.tblPage = Math.max(0, state.tblPage - 1); render(); return; }
+        if (key === 'DOWN') { state.tblPage = Math.min(maxP, state.tblPage + 1); render(); return; }
+        if (key === 'UP') { state.tblPage = Math.max(0, state.tblPage - 1); render(); return; }
       }
       if (state.overlay === 'stat' && key === 'EXE') { runStatCalc(); return; }
       if (state.overlay === 'dist' && key === 'EXE') { runDistCalc(); return; }
@@ -5394,6 +5590,7 @@
       return;
     }
 
+    if (key === 'PGUP' || key === 'PGDN') { handlePageScroll(key === 'PGDN' ? 1 : -1); return; }
     if (key === 'SHIFT') { state.shift = !state.shift; state.alpha = false; render(); return; }
     if (key === 'ALPHA') { state.alpha = !state.alpha; state.shift = false; render(); return; }
     if (key === 'HYP') { state.hypMode = !state.hypMode; render(); return; }
@@ -5592,10 +5789,8 @@
       if (key === '7') { state.overlay = 'consts'; state.ovIdx = 0; clearMods(); render(); return; }
       if (key === '8') { state.overlay = 'conv'; state.ovIdx = 0; clearMods(); render(); return; }
       if (key === '9') {
-        Object.keys(state.vars).forEach(k => { state.vars[k] = 0; });
-        state.angle = 'DEG'; state.fmt = 'NORM'; state.expr = ''; state.cursor = 0;
-        state.lastDisp = '0'; state.lastHtml = null; state.hint = 'RESET OK';
-        showToast(T('toastVarsReset')); saveSession(); clearMods(); render(); return;
+        state.overlay = 'reset_menu'; state.ovIdx = 0; state.resetPending = null;
+        clearMods(); render(); return;
       }
       if (key === 'DMS') { runOverlayAction('run_fact'); clearMods(); return; }
       if (key === 'DOT') { insertStr((Math.random()).toFixed(3)); clearMods(); render(); return; }
@@ -5861,7 +6056,7 @@
     setLanguage, setExitBehavior, evalExpression, formatNum, primeFactorize, evalSheetCell,
     solveSimN, solvePolyN, solveGeneralEq, solveIneqPoly, runVerifyCalc, runStatCalc, runDistCalc,
     solveGeoTri, solveGeoCircle, parseBaseStrict, formatBaseConversions, updateBaseReadoutInPlace,
-    parseStatListStrict, saveSession, restoreSession, CASIO_DOT_GLYPHS, dmText, dmHtml, renderMathPrint,
+    parseStatListStrict, saveSession, restoreSession, handlePageScroll, CASIO_DOT_GLYPHS, dmText, dmHtml, renderMathPrint,
     matDet, matInv, calcCasioQuartiles, invNorm, binomPdf,
     CONST_LIST, CONV_LIST, APPS_880, APPS_880_STD, APPS_880_PLUS, APPS_580, getActiveApps
   };
