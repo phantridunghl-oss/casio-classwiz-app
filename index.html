@@ -435,304 +435,347 @@
     .solar-cell div:last-child { border-right: none; }
     .solar-caption { font-size: 7.5px; letter-spacing: 0.08em; color: #94a3b8; text-align: right; margin-top: 2px; }
 
-    /* ---- High-Res 4-Shade Neutral Grey LCD (880/Plus like fx-991CW) vs Grey-Green Mono (580VN X) ---- */
-    .theme-880 .lcd-screen, .theme-880-plus .lcd-screen {
+    /* ---- Authentic 192x63 Dot-Matrix ClassWiz LCD (4-Shade Grey 880/Plus vs Grey-Green 580VN X) ---- */
+    @font-face {
+      font-family: "CasioLCDPixel";
+      src: local("DejaVu Sans Mono"), local("Liberation Mono"), local("Consolas"), local("Courier New");
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    .theme-880 .lcd-screen, .theme-880.is-plus .lcd-screen {
       --lcd-0: #dadcd9; --lcd-1: #b4b7b3; --lcd-2: #6e726d; --lcd-3: #161816;
-      background: #dadcd9;
-      text-shadow: none;
     }
     .theme-580 .lcd-screen {
       --lcd-0: #cad3c8; --lcd-1: #9aa698; --lcd-2: #525d50; --lcd-3: #161c16;
-      background: #cad3c8;
     }
     .lcd-screen {
+      --lcd-ink: var(--lcd-3);
+      --px: calc(100cqw / 192);
+      container-type: inline-size;
+      width: 100%;
+      aspect-ratio: 192 / 63;
+      height: auto;
       background: var(--lcd-0);
       color: var(--lcd-3);
-      border-radius: 6px;
-      height: 136px;
-      padding: 6px 10px 7px;
+      border-radius: 4px;
+      padding: calc(2 * var(--px)) calc(4 * var(--px)) calc(2 * var(--px));
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
-      font-family: "Noto Sans", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.28);
+      font-family: "CasioLCDPixel", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Courier New", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
+      text-rendering: optimizeSpeed;
+      text-shadow: none;
+      box-shadow: inset 0 2px 5px color-mix(in srgb, var(--lcd-3) 26%, transparent);
     }
-    .lcd-expr, .lcd-result, .eq-coef, .eq-preview-val, .eq-res-val {
-      font-family: "JetBrains Mono", "DejaVu Sans Mono", "Noto Sans", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    .lcd-screen * {
+      font-family: inherit;
+      -webkit-font-smoothing: none;
+      font-smooth: never;
+      text-rendering: optimizeSpeed;
     }
     .lcd-screen.is-off .lcd-status,
     .lcd-screen.is-off .lcd-main,
-    .lcd-screen.is-off .lcd-overlay { visibility: hidden; opacity: 0; }
+    .lcd-screen.is-off .lcd-overlay,
+    .lcd-screen.is-off .lcd-px-scroll { visibility: hidden; opacity: 0; }
     .lcd-power-splash {
       position: absolute; inset: 0; z-index: 3;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; background: var(--lcd-0); color: var(--lcd-3); text-align: center;
+      gap: calc(2 * var(--px)); background: var(--lcd-0); color: var(--lcd-3); text-align: center;
     }
-    .lcd-power-brand { font-size: 24px; font-weight: 900; letter-spacing: 0.16em; line-height: 1; }
-    .lcd-power-sub { font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; opacity: 0.92; }
-    .set-ico { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 9.5px; flex-shrink: 0; }
-    .set-radio { display: inline-flex; align-items: center; justify-content: center; width: 13px; margin-right: 4px; font-size: 10.5px; flex-shrink: 0; }
+    .lcd-power-brand { font-size: calc(14 * var(--px)); font-weight: 900; letter-spacing: 0.16em; line-height: 1; }
+    .lcd-power-sub { font-size: calc(6 * var(--px)); font-weight: 800; letter-spacing: 0.03em; color: var(--lcd-2); }
+    .set-ico { display: inline-flex; align-items: center; justify-content: center; width: calc(7.5 * var(--px)); margin-right: calc(2.5 * var(--px)); font-size: calc(5.6 * var(--px)); flex-shrink: 0; }
+    .set-radio { display: inline-flex; align-items: center; justify-content: center; width: calc(7.5 * var(--px)); margin-right: calc(2.5 * var(--px)); font-size: calc(6 * var(--px)); flex-shrink: 0; }
     .ov-btn.list-row .row-left { display: inline-flex; align-items: center; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-    .var-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; padding-top: 2px; }
+    .var-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(1 * var(--px)) calc(3 * var(--px)); padding-top: calc(1 * var(--px)); }
     .var-cell {
       appearance: none; border: none; background: transparent; color: var(--lcd-3);
-      font-family: inherit; font-size: 9.6px; font-weight: 800; text-align: left;
-      padding: 2px 4px; border-radius: 2px; cursor: pointer;
+      font-family: inherit; font-size: calc(5.8 * var(--px)); font-weight: 800; text-align: left;
+      padding: calc(1 * var(--px)) calc(2 * var(--px)); border-radius: 1px; cursor: pointer;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .var-cell.focus { background: var(--lcd-3); color: var(--lcd-0); text-shadow: none; }
-    .var-edit-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 98px; padding: 6px 4px 2px; }
-    .var-edit-line { font-size: 14px; font-weight: 800; color: var(--lcd-3); word-break: break-all; }
+    .var-cell.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .var-edit-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; height: 100%; padding: calc(2 * var(--px)) calc(2 * var(--px)) calc(1 * var(--px)); }
+    .var-edit-line { font-size: calc(8.5 * var(--px)); font-weight: 800; color: var(--lcd-3); word-break: break-all; }
     .lcd-screen::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(24, 28, 24, 0.048) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(24, 28, 24, 0.048) 1px, transparent 1px);
-      background-size: 3px 3px;
+        linear-gradient(color-mix(in srgb, var(--lcd-3) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--lcd-3) 6%, transparent) 1px, transparent 1px);
+      background-size: var(--px) var(--px);
       z-index: 4;
     }
     .lcd-status {
       display: flex; align-items: center; justify-content: space-between;
-      min-height: 16px;
-      font-size: 9px; font-weight: 800;
+      height: calc(9.5 * var(--px));
+      flex-shrink: 0;
+      font-size: calc(5.4 * var(--px)); font-weight: 800;
       border-bottom: 1px solid var(--lcd-2);
-      padding-bottom: 3px; margin-bottom: 5px; gap: 6px;
+      padding-bottom: calc(1.2 * var(--px)); margin-bottom: calc(1.8 * var(--px)); gap: calc(2 * var(--px));
       position: relative; z-index: 2;
     }
-    .lcd-badges { display: flex; align-items: center; gap: 3px; }
+    .lcd-badges { display: flex; align-items: center; gap: calc(2 * var(--px)); min-width: 0; }
     .calc-shell.theme-880 #ind-A,
     .calc-shell.theme-880 #ind-STO,
+    .calc-shell.theme-880 #ind-RCL,
     .calc-shell.theme-880 #ind-MATH { display: none; }
-    .mb-svg { width: 100%; height: 64px; display: block; stroke: var(--lcd-ink); fill: none; }
+    .mb-svg { width: 100%; height: calc(36 * var(--px)); display: block; stroke: var(--lcd-3); fill: none; }
     .mb-cfg-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .mb-cfg-val { font-weight: 800; }
     .lcd-ind {
-      padding: 0 3px; border-radius: 2px; font-size: 8.2px;
-      color: var(--lcd-2); opacity: 0.24; border: 1px solid transparent;
-      line-height: 1.25;
+      visibility: hidden;
+      padding: 0 calc(2 * var(--px)); border-radius: 1px; font-size: calc(5.2 * var(--px));
+      color: var(--lcd-3); border: 1px solid transparent;
+      line-height: 1.2;
     }
-    .lcd-ind.on { background: var(--lcd-3); color: var(--lcd-0); opacity: 1; text-shadow: none; }
-    .theme-880 .lcd-ind, .theme-880-plus .lcd-ind { border-radius: 3px; padding: 0 3.5px; }
-    .theme-880 #ind-STO, .theme-880-plus #ind-STO,
-    .theme-880 #ind-MATH, .theme-880-plus #ind-MATH { display: none; }
-    .theme-580 #ind-SCROLL { display: none; }
-    .lcd-right-status { display: flex; align-items: center; gap: 4px; min-width: 0; }
-    .lcd-scroll-arrows { font-size: 8px; letter-spacing: -1px; color: var(--lcd-2); opacity: 0.85; font-weight: 900; }
-    .lcd-app-name { font-size: 8.8px; color: var(--lcd-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lcd-ind.on { visibility: visible; background: var(--lcd-3); color: var(--lcd-0); }
+    .theme-880 .lcd-ind, .theme-880.is-plus .lcd-ind { border-radius: 1.5px; padding: 0 calc(2.2 * var(--px)); }
+    .lcd-right-status { display: flex; align-items: center; gap: calc(2 * var(--px)); flex-shrink: 0; }
+    .lcd-scroll-arrows {
+      visibility: hidden;
+      font-size: calc(5.2 * var(--px)); letter-spacing: -0.5px; color: var(--lcd-3); font-weight: 900; line-height: 1;
+    }
+    .lcd-scroll-arrows.on { visibility: visible; }
 
-    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-height: 0; position: relative; z-index: 2; }
+    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(1.5 * var(--px)); min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
       flex: 1 1 auto;
-      font-size: 16px; font-weight: 700; line-height: 1.3;
-      min-height: 44px; max-height: 68px; overflow: auto; word-break: break-all;
-      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: 1.5px;
-      padding-top: 2px;
+      font-size: calc(9.2 * var(--px)); font-weight: 700; line-height: 1.18;
+      min-height: 0; max-height: calc(29 * var(--px)); overflow: auto; word-break: break-all;
+      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: calc(1 * var(--px));
+      padding-top: calc(0.8 * var(--px));
       text-align: left;
+      scrollbar-width: none; -ms-overflow-style: none;
     }
+    .lcd-expr::-webkit-scrollbar,
+    .lcd-result::-webkit-scrollbar,
+    .lcd-overlay::-webkit-scrollbar,
+    .eq-matrix-wrap::-webkit-scrollbar,
+    .eq-sim-rows::-webkit-scrollbar,
+    .eq-poly-wrap::-webkit-scrollbar { display: none; width: 0; height: 0; }
     .lcd-cursor {
-      display: inline-block; width: 2px; height: 1.12em;
+      display: inline-block; width: max(1.5px, var(--px)); height: 1.08em;
       background: var(--lcd-3); vertical-align: middle;
-      margin: 0 0.5px;
+      margin: 0 calc(0.4 * var(--px));
       animation: blink 1s step-end infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 36px; padding-top: 2px; }
-    .lcd-hint { font-size: 8.5px; color: var(--lcd-2); font-weight: 700; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: 2px; }
-    .lcd-result { font-size: 19.5px; font-weight: 800; text-align: right; line-height: 1.12; margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 1px; transition: opacity 0.12s ease; }
+    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--px)); min-height: calc(15 * var(--px)); padding-top: calc(0.8 * var(--px)); flex-shrink: 0; }
+    .lcd-hint { font-size: calc(5.2 * var(--px)); color: var(--lcd-2); font-weight: 700; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: calc(0.8 * var(--px)); }
+    .lcd-result {
+      font-size: calc(11.4 * var(--px)); font-weight: 800; text-align: right; line-height: 1.08;
+      margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap;
+      padding-bottom: calc(0.5 * var(--px)); transition: opacity 0.12s ease;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
     .lcd-result.is-preview { opacity: 0.72; }
 
-    /* MathPrint 2D DOM/SVG Engine + Smart Placeholder Boxes (▭) */
-    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2.5px; font-size: 0.78em; line-height: 1.06; }
-    .lcd-result .mp-frac { font-size: 0.72em; line-height: 1.04; }
-    .mp-num { border-bottom: 1.25px solid var(--lcd-3); padding: 0 4px 1.5px; min-width: 14px; text-align: center; }
-    .mp-den { padding: 1.5px 4px 0; min-width: 14px; text-align: center; }
-    .mp-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 1.5px; }
-    .mp-rad-idx { font-size: 0.56em; align-self: flex-start; margin-right: -3px; margin-top: -2px; line-height: 1; }
-    .mp-rad-svg { width: 9px; height: 1.18em; flex-shrink: 0; display: block; stroke: var(--lcd-3); fill: none; stroke-width: 1.6; }
-    .mp-rad-body { border-top: 1px solid var(--lcd-3); padding: 1px 3px 0 1px; line-height: 1.12; min-width: 11px; display: inline-flex; align-items: center; }
+    /* MathPrint 2D DOM/SVG Engine + Smart Placeholder Boxes */
+    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 calc(1.4 * var(--px)); font-size: 0.72em; line-height: 1.02; }
+    .lcd-result .mp-frac { font-size: 0.66em; line-height: 1; }
+    .mp-num { border-bottom: max(1px, calc(0.75 * var(--px))) solid var(--lcd-3); padding: 0 calc(2 * var(--px)) calc(0.6 * var(--px)); min-width: calc(7 * var(--px)); text-align: center; }
+    .mp-den { padding: calc(0.6 * var(--px)) calc(2 * var(--px)) 0; min-width: calc(7 * var(--px)); text-align: center; }
+    .mp-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(1 * var(--px)); }
+    .mp-rad-idx { font-size: 0.56em; align-self: flex-start; margin-right: calc(-1.5 * var(--px)); margin-top: calc(-1 * var(--px)); line-height: 1; }
+    .mp-rad-svg { width: calc(5.5 * var(--px)); height: 1.12em; flex-shrink: 0; display: block; stroke: var(--lcd-3); fill: none; stroke-width: 1.6; }
+    .mp-rad-body { border-top: max(1px, calc(0.7 * var(--px))) solid var(--lcd-3); padding: calc(0.5 * var(--px)) calc(1.5 * var(--px)) 0 calc(0.6 * var(--px)); line-height: 1.08; min-width: calc(6 * var(--px)); display: inline-flex; align-items: center; }
     .mp-sup { font-size: 0.66em; vertical-align: super; line-height: 0.9; display: inline-block; }
-    .mp-sub { font-size: 0.62em; vertical-align: sub; line-height: 0.9; display: inline-block; margin-right: 1px; }
-    .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 2px; gap: 1px; }
+    .mp-sub { font-size: 0.62em; vertical-align: sub; line-height: 0.9; display: inline-block; margin-right: calc(0.5 * var(--px)); }
+    .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 calc(1 * var(--px)); gap: calc(0.6 * var(--px)); }
     .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.85; }
-    .mp-bigop-sym { font-size: 1.25em; line-height: 0.9; font-weight: 400; }
+    .mp-bigop-sym { font-size: 1.2em; line-height: 0.9; font-weight: 400; }
     .mp-bigop-lim { font-size: 0.56em; line-height: 1; }
-    .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: 1px solid var(--lcd-3); padding-left: 2px; margin-left: 1px; font-size: 0.62em; }
-    .mp-mat { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 2px; border-left: 1.5px solid var(--lcd-3); border-right: 1.5px solid var(--lcd-3); border-radius: 3px; padding: 1px 3px; font-size: 0.72em; }
-    .mp-mat-grid { display: grid; gap: 1px 5px; text-align: center; }
-    .home-880-grid, .menu-580-grid, .ov-list { padding-bottom: 6px; }
+    .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: 1px solid var(--lcd-3); padding-left: calc(1 * var(--px)); margin-left: calc(0.6 * var(--px)); font-size: 0.62em; }
+    .mp-mat { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(1 * var(--px)); border-left: 1.5px solid var(--lcd-3); border-right: 1.5px solid var(--lcd-3); border-radius: 2px; padding: calc(0.6 * var(--px)) calc(1.5 * var(--px)); font-size: 0.7em; }
+    .mp-mat-grid { display: grid; gap: calc(0.6 * var(--px)) calc(2.5 * var(--px)); text-align: center; }
+    .home-880-grid, .menu-580-grid, .ov-list { padding-bottom: calc(2 * var(--px)); }
     /* Periodic Table 118-element monochrome grid */
-    .pt-info { display: flex; justify-content: space-between; align-items: center; font-size: 8.6px; font-weight: 800; border-bottom: 1px solid var(--lcd-2); padding-bottom: 2px; margin-bottom: 2.5px; }
+    .pt-info { display: flex; justify-content: space-between; align-items: center; font-size: calc(5.2 * var(--px)); font-weight: 800; border-bottom: 1px solid var(--lcd-2); padding-bottom: calc(1 * var(--px)); margin-bottom: calc(1.2 * var(--px)); }
     .pt-grid { display: grid; grid-template-columns: repeat(18, 1fr); gap: 1px; }
     .pt-cell {
-      height: 7.5px; border: 1px solid rgba(75, 83, 75, 0.45); background: rgba(24, 28, 24, 0.06);
+      height: calc(4.2 * var(--px)); border: 1px solid color-mix(in srgb, var(--lcd-2) 55%, transparent); background: color-mix(in srgb, var(--lcd-3) 6%, transparent);
       padding: 0; cursor: pointer; position: relative;
     }
-    .pt-cell.focus { background: #181c18; border-color: #181c18; transform: scale(1.25); z-index: 2; }
-    .pt-gap { height: 7.5px; }
+    .pt-cell.focus { background: var(--lcd-3); border-color: var(--lcd-3); transform: scale(1.25); z-index: 2; }
+    .pt-gap { height: calc(4.2 * var(--px)); }
     .mp-box {
       display: inline-block;
       min-width: 0.66em; height: 0.84em;
-      border: 1.2px dashed var(--lcd-2);
-      background: rgba(140, 150, 140, 0.45);
+      border: 1px dashed var(--lcd-2);
+      background: color-mix(in srgb, var(--lcd-1) 65%, transparent);
       color: var(--lcd-1);
       vertical-align: middle;
       border-radius: 1px;
-      margin: 0 1px;
+      margin: 0 calc(0.5 * var(--px));
       line-height: 0.8;
       text-align: center;
       font-size: 0.78em;
     }
 
-    /* LCD Overlay — Model-Specific Menus & Scrollbars */
+    /* LCD Overlay — Pixel Scrollbar (No Native Scrollbar) & Authentic Menus */
     .lcd-overlay {
-      flex: 1; overflow-y: auto; font-size: 9.4px; line-height: 1.3; min-height: 0;
-      position: relative; z-index: 2; padding: 0 3px 2px 1px;
-      scrollbar-width: thin; scrollbar-color: var(--lcd-2) rgba(75, 83, 75, 0.14);
+      flex: 1; overflow-y: auto; font-size: calc(5.6 * var(--px)); line-height: 1.24; min-height: 0;
+      position: relative; z-index: 2; padding: 0 calc(4 * var(--px)) calc(1 * var(--px)) 0;
+      scrollbar-width: none; -ms-overflow-style: none;
     }
-    .lcd-overlay::-webkit-scrollbar { width: 4px; }
-    .lcd-overlay::-webkit-scrollbar-track { background: rgba(75, 83, 75, 0.14); border-radius: 2px; }
-    .lcd-overlay::-webkit-scrollbar-thumb { background: var(--lcd-2); border-radius: 2px; }
+    .lcd-px-scroll {
+      position: absolute;
+      right: calc(1.5 * var(--px));
+      top: calc(13.5 * var(--px));
+      bottom: calc(2.5 * var(--px));
+      width: 2px;
+      background: var(--lcd-1);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .lcd-px-scroll.hidden { display: none; }
+    .lcd-px-thumb {
+      position: absolute;
+      left: 0;
+      width: 2px;
+      background: var(--lcd-3);
+      top: 0;
+      height: 30%;
+    }
     .ov-title {
       position: sticky; top: 0; z-index: 3; background: var(--lcd-0);
-      font-weight: 800; font-size: 9.5px; border-bottom: 1px solid var(--lcd-2);
-      padding: 0 0 3px; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-weight: 800; font-size: calc(5.8 * var(--px)); border-bottom: 1px solid var(--lcd-2);
+      padding: 0 0 calc(1.2 * var(--px)); margin-bottom: calc(1.8 * var(--px)); display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--px));
     }
     .lcd-svg {
-      width: 15px; height: 15px; display: inline-block; vertical-align: middle;
+      width: calc(8.6 * var(--px)); height: calc(8.6 * var(--px)); display: inline-block; vertical-align: middle;
       stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
       flex-shrink: 0;
     }
     .app-chip-title .lcd-svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; }
-    .ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-    .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .ov-list { display: flex; flex-direction: column; gap: 2.5px; }
+    .ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(2 * var(--px)); }
+    .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(2 * var(--px)); }
+    .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(2 * var(--px)); }
+    .ov-list { display: flex; flex-direction: column; gap: calc(1.2 * var(--px)); }
     .ov-btn {
-      appearance: none; border: 1px solid rgba(75, 83, 75, 0.35); background: rgba(24, 28, 24, 0.05);
-      color: var(--lcd-3); border-radius: 3px; padding: 3px 5px; font-size: 9px; font-weight: 700;
+      appearance: none; border: 1px solid color-mix(in srgb, var(--lcd-2) 50%, transparent); background: color-mix(in srgb, var(--lcd-3) 5%, transparent);
+      color: var(--lcd-3); border-radius: 2px; padding: calc(1.4 * var(--px)) calc(2.8 * var(--px)); font-size: calc(5.5 * var(--px)); font-weight: 700;
       text-align: left; cursor: pointer; font-family: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .ov-btn.list-row {
       display: flex; align-items: center; justify-content: space-between;
-      border-radius: 2.5px; padding: 3.5px 6px; font-size: 9.2px; border: 1px solid transparent;
-      border-bottom: 1px solid rgba(75, 83, 75, 0.22); background: transparent;
+      border-radius: 1.5px; padding: calc(1.8 * var(--px)) calc(3 * var(--px)); font-size: calc(5.6 * var(--px)); border: 1px solid transparent;
+      border-bottom: 1px solid color-mix(in srgb, var(--lcd-2) 32%, transparent); background: transparent;
     }
     .ov-btn.list-row.focus, .ov-btn.list-row.active {
-      background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3); text-shadow: none;
+      background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3);
     }
     .ov-btn.icon-tile {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 4px 3px; gap: 2px; min-height: 34px; border-radius: 4px;
+      text-align: center; padding: calc(1.8 * var(--px)) calc(1.5 * var(--px)); gap: calc(1 * var(--px)); min-height: calc(19.5 * var(--px)); border-radius: 2px;
     }
-    .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: 16px; line-height: 1; }
-    .ov-btn.icon-tile .lbl { font-size: 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: calc(9 * var(--px)); line-height: 1; }
+    .ov-btn.icon-tile .lbl { font-size: calc(4.8 * var(--px)); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     /* 880BTG HOME: full color inversion on focused tile */
-    .home-880-grid .ov-btn.icon-tile { border: 1px solid rgba(75, 83, 75, 0.3); background: transparent; }
+    .home-880-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 42%, transparent); background: transparent; }
     .home-880-grid .ov-btn.icon-tile.focus {
-      background: #181c18; color: #c5cebe; border-color: #181c18; text-shadow: none;
+      background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3);
     }
-    /* 580VN X MENU: bold dark outer frame on focused tile */
-    .menu-580-grid .ov-btn.icon-tile { border: 1px solid rgba(75, 83, 75, 0.26); background: transparent; border-radius: 2px; }
+    /* 580VN X MENU: authentic dark inverted fill on focused tile */
+    .menu-580-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 38%, transparent); background: transparent; border-radius: 1px; }
     .menu-580-grid .ov-btn.icon-tile.focus {
-      background: rgba(24, 28, 24, 0.1); color: #181c18;
-      border: 2px solid #181c18; box-shadow: inset 0 0 0 1px rgba(24, 28, 24, 0.25);
+      background: var(--lcd-3); color: var(--lcd-0); border: 1px solid var(--lcd-3); box-shadow: none;
     }
-    .ov-btn.focus, .ov-btn.active { background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3); text-shadow: none; }
+    .ov-btn.focus, .ov-btn.active { background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3); }
     .ov-input {
-      background: rgba(20, 28, 19, 0.1); border: 1px solid rgba(20, 28, 19, 0.28);
-      color: var(--lcd-3); border-radius: 3px; padding: 1px 4px; font-family: inherit;
-      font-size: 9.2px; font-weight: 700; outline: none; min-width: 0;
+      background: color-mix(in srgb, var(--lcd-3) 10%, transparent); border: 1px solid color-mix(in srgb, var(--lcd-3) 34%, transparent);
+      color: var(--lcd-3); border-radius: 2px; padding: calc(0.6 * var(--px)) calc(2 * var(--px)); font-family: inherit;
+      font-size: calc(5.5 * var(--px)); font-weight: 700; outline: none; min-width: 0;
     }
     .ov-input.focus { background: var(--lcd-3); color: var(--lcd-0); }
-    .ov-table { width: 100%; border-collapse: collapse; font-size: 8.5px; font-weight: 700; }
-    .ov-table th, .ov-table td { border: 1px solid var(--lcd-2); padding: 1.5px 3px; text-align: right; }
-    .ov-table th { background: rgba(24, 28, 24, 0.12); text-align: center; }
+    .ov-table { width: 100%; border-collapse: collapse; font-size: calc(5.2 * var(--px)); font-weight: 700; }
+    .ov-table th, .ov-table td { border: 1px solid var(--lcd-2); padding: calc(0.8 * var(--px)) calc(1.5 * var(--px)); text-align: right; }
+    .ov-table th { background: color-mix(in srgb, var(--lcd-3) 12%, transparent); text-align: center; }
 
     /* Authentic 3-Tier ClassWiz Matrix Input (Equation & Inequality) */
-    .eq-tier-wrap { display: flex; flex-direction: column; height: 100%; min-height: 106px; justify-content: space-between; gap: 3px; }
+    .eq-tier-wrap { display: flex; flex-direction: column; height: 100%; min-height: 0; justify-content: space-between; gap: calc(1.4 * var(--px)); }
     .eq-formula-bar {
-      font-size: 8.4px; font-weight: 800; color: var(--lcd-3);
-      border-bottom: 1px solid var(--lcd-2); padding-bottom: 1.5px;
-      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      font-size: calc(5.1 * var(--px)); font-weight: 800; color: var(--lcd-3);
+      border-bottom: 1px solid var(--lcd-2); padding-bottom: calc(0.8 * var(--px));
+      display: flex; justify-content: space-between; align-items: center; gap: calc(2 * var(--px));
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .eq-matrix-wrap { flex: 1; overflow-y: auto; min-height: 0; }
-    .eq-matrix-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.6px; font-weight: 800; }
+    .eq-matrix-wrap { flex: 1; overflow-y: auto; min-height: 0; scrollbar-width: none; -ms-overflow-style: none; }
+    .eq-matrix-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(5.2 * var(--px)); font-weight: 800; }
     .eq-matrix-table th, .eq-matrix-table td {
-      border: 1px solid var(--lcd-2); padding: 1.5px 3px; text-align: right;
+      border: 1px solid var(--lcd-2); padding: calc(0.8 * var(--px)) calc(1.6 * var(--px)); text-align: right;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .eq-matrix-table th {
-      background: rgba(24, 28, 24, 0.12); color: var(--lcd-3); text-align: center; font-size: 8.2px;
+      background: color-mix(in srgb, var(--lcd-3) 12%, transparent); color: var(--lcd-3); text-align: center; font-size: calc(5 * var(--px));
     }
-    .eq-matrix-table th.row-num { width: 16px; background: rgba(24, 28, 24, 0.15); }
+    .eq-matrix-table th.row-num { width: calc(10 * var(--px)); background: color-mix(in srgb, var(--lcd-3) 16%, transparent); }
     .eq-matrix-table td.eq-cell { cursor: pointer; background: transparent; color: var(--lcd-3); }
-    .eq-matrix-table td.eq-cell.focus {
-      background: #181c18; color: var(--lcd-0); text-shadow: none;
-    }
+    .eq-matrix-table td.eq-cell.focus { background: var(--lcd-3); color: var(--lcd-0); }
     .eq-preview-bar {
-      border-top: 1px solid var(--lcd-2); padding: 3px 2px 0;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      font-size: 9.6px; font-weight: 800; background: var(--lcd-0);
+      border-top: 1px solid var(--lcd-2); padding: calc(1.2 * var(--px)) calc(1 * var(--px)) 0;
+      display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--px));
+      font-size: calc(5.8 * var(--px)); font-weight: 800; background: var(--lcd-0);
     }
-    .eq-preview-val { font-size: 11.5px; font-weight: 900; margin-left: auto; text-align: right; }
+    .eq-preview-val { font-size: calc(7 * var(--px)); font-weight: 900; margin-left: auto; text-align: right; }
     .eq-sim-wrap {
-      flex: 1; display: flex; align-items: stretch; gap: 4px; min-height: 0; overflow: hidden; padding: 3px 2px;
+      flex: 1; display: flex; align-items: stretch; gap: calc(2 * var(--px)); min-height: 0; overflow: hidden; padding: calc(1.2 * var(--px)) calc(1 * var(--px));
     }
-    .eq-brace-svg {
-      width: 10px; flex-shrink: 0; color: var(--lcd-3); align-self: stretch;
-    }
+    .eq-brace-svg { width: calc(6 * var(--px)); flex-shrink: 0; color: var(--lcd-3); align-self: stretch; }
     .eq-sim-rows {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-      overflow-x: auto; overflow-y: auto; scrollbar-width: thin; padding: 2px 1px;
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: calc(2 * var(--px));
+      overflow-x: auto; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; padding: calc(1 * var(--px));
     }
     .eq-sim-row {
-      display: flex; align-items: baseline; white-space: nowrap; gap: 2px;
-      font-size: 10.6px; font-weight: 800; line-height: 1.28; color: var(--lcd-3);
+      display: flex; align-items: baseline; white-space: nowrap; gap: calc(1 * var(--px));
+      font-size: calc(6.4 * var(--px)); font-weight: 800; line-height: 1.22; color: var(--lcd-3);
     }
     .eq-poly-wrap {
-      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px;
-      padding: 3px 3px; overflow: auto;
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: calc(2.2 * var(--px));
+      padding: calc(1.5 * var(--px)); overflow: auto; scrollbar-width: none; -ms-overflow-style: none;
     }
     .eq-poly-line {
-      display: flex; align-items: baseline; white-space: nowrap; gap: 2px;
-      font-size: 10.8px; font-weight: 800; line-height: 1.28; color: var(--lcd-3);
+      display: flex; align-items: baseline; white-space: nowrap; gap: calc(1 * var(--px));
+      font-size: calc(6.5 * var(--px)); font-weight: 800; line-height: 1.22; color: var(--lcd-3);
     }
-    .eq-poly-line.indent { padding-left: 12px; }
+    .eq-poly-line.indent { padding-left: calc(7 * var(--px)); }
     .eq-coef {
-      display: inline-block; min-width: 18px; max-width: 44px; padding: 0.5px 3px;
-      text-align: right; border-radius: 1.5px; cursor: pointer; font-weight: 900;
+      display: inline-block; min-width: calc(10 * var(--px)); max-width: calc(26 * var(--px)); padding: 0 calc(1.6 * var(--px));
+      text-align: right; border-radius: 1px; cursor: pointer; font-weight: 900;
       color: var(--lcd-3); background: transparent; overflow: hidden; text-overflow: ellipsis;
       vertical-align: baseline;
     }
-    .eq-coef.focus {
-      background: #181c18; color: var(--lcd-0); text-shadow: none;
-    }
-    .eq-var { font-style: italic; font-weight: 800; margin-right: 1px; }
-    .eq-op { font-weight: 800; padding: 0 1.5px; }
-    .eq-edit-left { font-size: 11.5px; font-weight: 900; color: var(--lcd-3); letter-spacing: 0.02em; }
-    .eq-edit-caret { display: inline-block; width: 1.5px; height: 11.5px; background: var(--lcd-3); vertical-align: -1.5px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+    .eq-coef.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .eq-var { font-style: italic; font-weight: 800; margin-right: calc(0.6 * var(--px)); }
+    .eq-op { font-weight: 800; padding: 0 calc(0.8 * var(--px)); }
+    .eq-edit-left { font-size: calc(6.8 * var(--px)); font-weight: 900; color: var(--lcd-3); letter-spacing: 0.02em; }
+    .eq-edit-caret { display: inline-block; width: max(1px, var(--px)); height: calc(7 * var(--px)); background: var(--lcd-3); vertical-align: -1px; margin-left: calc(0.6 * var(--px)); animation: blink 1s steps(1) infinite; }
     .eq-res-page {
       flex: 1; display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 106px; padding: 3px 4px 2px;
+      min-height: 0; height: 100%; padding: calc(1.2 * var(--px)) calc(2 * var(--px)) calc(1 * var(--px));
     }
-    .eq-res-top { font-size: 9.6px; font-weight: 800; color: var(--lcd-3); line-height: 1.3; }
-    .eq-res-lbl { font-size: 11px; font-weight: 900; color: var(--lcd-3); margin-top: 2px; }
+    .eq-res-top { font-size: calc(5.8 * var(--px)); font-weight: 800; color: var(--lcd-3); line-height: 1.24; }
+    .eq-res-lbl { font-size: calc(6.6 * var(--px)); font-weight: 900; color: var(--lcd-3); margin-top: calc(1 * var(--px)); }
     .eq-res-val {
-      margin-top: auto; text-align: right; font-size: 15.5px; font-weight: 900; padding-bottom: 2px;
-      color: var(--lcd-3); line-height: 1.2; padding: 2px 1px;
+      margin-top: auto; text-align: right; font-size: calc(9.2 * var(--px)); font-weight: 900;
+      color: var(--lcd-3); line-height: 1.15; padding: calc(1 * var(--px));
     }
     .eq-res-center {
       flex: 1; display: flex; align-items: center; justify-content: center;
-      font-size: 11.5px; font-weight: 900; color: var(--lcd-3);
+      font-size: calc(6.8 * var(--px)); font-weight: 900; color: var(--lcd-3);
     }
     .eq-res-foot {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 8px; font-weight: 800; color: var(--lcd-2); border-top: 1px solid rgba(24,28,24,0.18); padding-top: 1.5px;
+      font-size: calc(4.8 * var(--px)); font-weight: 800; color: var(--lcd-2); border-top: 1px solid color-mix(in srgb, var(--lcd-2) 45%, transparent); padding-top: calc(0.8 * var(--px));
     }
 
     /* Shared D-pad & Key Grid Helpers */
@@ -849,8 +892,7 @@
       .theme-880 .lcd-bezel { margin-bottom: 6px; padding: 6px 6px 17px; }
       .theme-880 .lcd-bezel::after { font-size: 8.5px; bottom: 3px; right: 9px; }
       .theme-580 .lcd-bezel { margin-bottom: 6px; padding: 5px; }
-      .lcd-screen { height: clamp(106px, 16dvh, 132px); padding: 5px 8px 6px; }
-      .lcd-result { font-size: clamp(16.5px, 4.2vw, 19.5px); }
+      .lcd-screen { padding: calc(2 * var(--px)) calc(3.5 * var(--px)) calc(2 * var(--px)); }
 
       .nav-880 { margin-bottom: 5px; gap: 4px; }
       .nav-880-col { gap: 3px; }
@@ -1016,7 +1058,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.16</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.17</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1130,12 +1172,12 @@
                 <span class="lcd-ind" id="ind-A">A</span>
                 <span class="lcd-ind" id="ind-M">M</span>
                 <span class="lcd-ind" id="ind-STO">STO</span>
+                <span class="lcd-ind" id="ind-RCL">RCL</span>
                 <span class="lcd-ind on" id="ind-ANG">D</span>
-                <span class="lcd-ind on" id="ind-MATH">MathI/MathO</span>
+                <span class="lcd-ind" id="ind-MATH">Line</span>
                 <span class="lcd-ind" id="ind-CMPLX">i</span>
               </div>
               <div class="lcd-right-status">
-                <span class="lcd-app-name" id="lcd-app-name">Tính toán</span>
                 <span class="lcd-scroll-arrows" id="ind-SCROLL">▲▼</span>
               </div>
             </div>
@@ -1147,6 +1189,7 @@
               </div>
             </div>
             <div class="lcd-overlay hidden" id="lcd-overlay"></div>
+            <div class="lcd-px-scroll hidden" id="lcd-px-scroll"><div class="lcd-px-thumb" id="lcd-px-thumb"></div></div>
           </div>
         </div>
 
@@ -1219,7 +1262,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.16</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.17</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1234,7 +1277,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.16';
+  const APP_VERSION = 'v1.2.17';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -2968,12 +3011,16 @@
     document.getElementById('ind-S').classList.toggle('on', state.shift);
     const indA = document.getElementById('ind-A');
     const indSto = document.getElementById('ind-STO');
+    const indRcl = document.getElementById('ind-RCL');
     const indMath = document.getElementById('ind-MATH');
     if (indA) { indA.style.display = is880Now ? 'none' : ''; indA.classList.toggle('on', !is880Now && state.alpha); }
-    if (indSto) { indSto.style.display = is880Now ? 'none' : ''; indSto.classList.toggle('on', !is880Now && (state.stoPending || state.rclPending)); }
+    if (indSto) { indSto.style.display = is880Now ? 'none' : ''; indSto.classList.toggle('on', !is880Now && state.stoPending); }
+    if (indRcl) { indRcl.style.display = is880Now ? 'none' : ''; indRcl.classList.toggle('on', !is880Now && state.rclPending); }
     if (indMath) {
       indMath.style.display = is880Now ? 'none' : '';
-      indMath.textContent = state.ioMode.startsWith('line') ? 'Line' : 'Math';
+      const isLineIo = state.ioMode.startsWith('line');
+      indMath.textContent = 'Line';
+      indMath.classList.toggle('on', !is880Now && isLineIo);
     }
     const lcdScreen = document.querySelector('.lcd-screen');
     if (lcdScreen) {
@@ -2997,8 +3044,6 @@
     document.getElementById('ind-M')?.classList.toggle('on', hasM);
     document.getElementById('ind-ANG').textContent = state.angle[0];
     document.getElementById('ind-CMPLX').classList.toggle('on', state.app === 'cmplx');
-    const appInfo = T('apps')[state.app] || T('apps').calc;
-    document.getElementById('lcd-app-name').textContent = appInfo[0];
 
     document.getElementById('k-SHIFT')?.classList.toggle('is-active-mod', state.shift);
     document.getElementById('k-ALPHA')?.classList.toggle('is-active-mod', state.alpha);
@@ -3082,9 +3127,42 @@
       }
     }
 
+    syncLcdScrollIndicator();
     renderSidePanel();
     updateDefaultButtons();
   }
+
+  function syncLcdScrollIndicator() {
+    const lcdOv = document.getElementById('lcd-overlay');
+    const bar = document.getElementById('lcd-px-scroll');
+    const thumb = document.getElementById('lcd-px-thumb');
+    const arrows = document.getElementById('ind-SCROLL');
+    if (!lcdOv || !bar || !thumb) return;
+    if (lcdOv.classList.contains('hidden')) {
+      bar.classList.add('hidden');
+      if (arrows) arrows.classList.remove('on');
+      return;
+    }
+    const sh = lcdOv.scrollHeight, ch = lcdOv.clientHeight;
+    if (sh > ch + 2 && ch > 0) {
+      bar.classList.remove('hidden');
+      const pctH = Math.max(18, Math.min(100, (ch / sh) * 100));
+      const maxScroll = Math.max(1, sh - ch);
+      const pctTop = (lcdOv.scrollTop / maxScroll) * (100 - pctH);
+      thumb.style.height = pctH.toFixed(1) + '%';
+      thumb.style.top = pctTop.toFixed(1) + '%';
+      if (arrows) {
+        const canUp = lcdOv.scrollTop > 1;
+        const canDown = lcdOv.scrollTop < maxScroll - 1;
+        arrows.textContent = (canUp && canDown) ? '▲▼' : canUp ? '▲' : '▼';
+        arrows.classList.add('on');
+      }
+    } else {
+      bar.classList.add('hidden');
+      if (arrows) arrows.classList.remove('on');
+    }
+  }
+  document.getElementById('lcd-overlay')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
 
   function buildOverlayHtml() {
     const is880 = is880Family();
