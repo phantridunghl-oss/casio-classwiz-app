@@ -1289,7 +1289,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.2.0</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.4.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1374,6 +1374,7 @@
       </div>
       <div class="topbar-right">
         <button type="button" class="tb-btn mobile-only-btn" id="btn-mobile-drawer" title="Tools &amp; History">☰</button>
+        <button type="button" class="tb-btn" id="btn-manual-round" title="Bấm để làm tròn kết quả">≈ <span class="tb-hide-sm" id="btn-manual-round-lbl">Làm tròn</span></button>
         <button type="button" class="tb-btn primary" id="btn-copy-result" title="Copy Result">📋 <span class="tb-hide-sm" data-i18n="copyRes">Sao chép</span></button>
         <button type="button" class="tb-btn" id="btn-toggle-sound" title="Sound">🔊</button>
         <button type="button" class="tb-btn" id="btn-open-prefs" title="Settings">⚙ <span class="tb-hide-sm" data-i18n="settingsShort">Cài đặt</span></button>
@@ -1537,9 +1538,24 @@
       </div>
 
       <div class="setting-row">
-        <div class="setting-label" data-i18n="autoRoundLabel">Tự động làm tròn số thập phân</div>
-        <div class="setting-desc" data-i18n="autoRoundDesc">Chọn mức làm tròn mặc định cho kết quả thập phân (giữ nguyên phân số/căn thức chính xác).</div>
+        <div class="setting-label" data-i18n="autoRoundLabel">Làm tròn số (riêng từng bộ phận)</div>
+        <div class="setting-desc" data-i18n="autoRoundDesc">Chọn cách kích hoạt (Tự động hoặc Chỉ khi bấm nút ≈) và đặt mức làm tròn riêng cho từng bộ phận.</div>
+        <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin:6px 0 4px;" data-i18n="roundTriggerLabel">Cách kích hoạt:</div>
+        <div class="seg-group" style="margin-bottom:9px;">
+          <button type="button" class="seg-btn" id="opt-rtrig-auto" data-pref-rtrig="auto" data-i18n="roundTrigAuto">Tự động làm tròn</button>
+          <button type="button" class="seg-btn" id="opt-rtrig-manual" data-pref-rtrig="manual" data-i18n="roundTrigManual">Chỉ khi bấm nút ≈</button>
+        </div>
+        <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin:6px 0 4px;" data-i18n="roundScopeLabel">Bộ phận áp dụng:</div>
+        <div class="seg-group" style="margin-bottom:9px;">
+          <button type="button" class="seg-btn" id="opt-rsec-global" data-pref-rsec="global">Chung</button>
+          <button type="button" class="seg-btn" id="opt-rsec-calc" data-pref-rsec="calc">Tính toán</button>
+          <button type="button" class="seg-btn" id="opt-rsec-chem" data-pref-rsec="chem">Bảng tuần hoàn &amp; Hóa</button>
+          <button type="button" class="seg-btn" id="opt-rsec-units" data-pref-rsec="units">Đổi đơn vị &amp; Hằng số</button>
+          <button type="button" class="seg-btn" id="opt-rsec-graph" data-pref-rsec="graph">Đồ thị &amp; Giải tích</button>
+        </div>
+        <div style="font-size:11.5px;font-weight:700;color:#94a3b8;margin:6px 0 4px;" id="pref-round-level-lbl">Mức làm tròn cho mục đang chọn:</div>
         <div class="seg-group">
+          <button type="button" class="seg-btn" id="opt-round-inherit" data-pref-round="inherit" data-i18n="roundInherit" style="display:none;">Theo chung</button>
           <button type="button" class="seg-btn" id="opt-round-off" data-pref-round="off" data-i18n="roundOff">Không</button>
           <button type="button" class="seg-btn" id="opt-round-10" data-pref-round="10" data-i18n="round10">Phần 10 (0.1)</button>
           <button type="button" class="seg-btn" id="opt-round-100" data-pref-round="100" data-i18n="round100">Phần 100 (0.01)</button>
@@ -1556,7 +1572,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.3.0</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.4.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1570,7 +1586,10 @@
     <div class="modal-card">
       <div class="modal-head">
         <h3 class="modal-title" id="ext-modal-title">Công cụ Mở rộng — CalcES Engine</h3>
-        <button type="button" class="tb-btn" id="btn-close-ext">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="tb-btn" id="btn-ext-round" title="Bấm để làm tròn mục này">≈ <span id="btn-ext-round-lbl">Làm tròn</span></button>
+          <button type="button" class="tb-btn" id="btn-close-ext">✕</button>
+        </div>
       </div>
       <div class="ext-tabs" id="ext-tabs">
         <button type="button" class="ext-tab" data-ext-tab="graph">📈 Đồ thị</button>
@@ -3964,7 +3983,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v2.3.0';
+  const APP_VERSION = 'v2.4.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -4033,8 +4052,13 @@
       fontScaleLabel: 'Cỡ chữ hiển thị (LCD & phím)',
       fontScaleDesc: 'Kéo thanh trượt để chỉnh độ lớn chữ từ 85% đến 125%.',
       uiFontLabel: 'Phông chữ (Font)',
-      autoRoundLabel: 'Tự động làm tròn số thập phân',
-      autoRoundDesc: 'Chọn mức làm tròn mặc định cho kết quả thập phân (giữ nguyên phân số/căn thức chính xác).',
+      autoRoundLabel: 'Làm tròn số (riêng từng bộ phận)',
+      autoRoundDesc: 'Chọn cách kích hoạt (Tự động hoặc Chỉ khi bấm nút ≈) và đặt mức làm tròn riêng cho từng bộ phận.',
+      roundTriggerLabel: 'Cách kích hoạt:',
+      roundTrigAuto: 'Tự động làm tròn',
+      roundTrigManual: 'Chỉ khi bấm nút ≈',
+      roundScopeLabel: 'Bộ phận áp dụng:',
+      roundInherit: 'Theo chung',
       roundOff: 'Không',
       round10: 'Phần 10 (0.1)',
       round100: 'Phần 100 (0.01)',
@@ -4223,8 +4247,13 @@
       fontScaleLabel: 'Text Size (LCD & Keys)',
       fontScaleDesc: 'Drag the slider to adjust text size from 85% to 125%.',
       uiFontLabel: 'Font Family',
-      autoRoundLabel: 'Auto-Round Decimals',
-      autoRoundDesc: 'Choose default rounding for decimal results (preserves exact fractions & radicals).',
+      autoRoundLabel: 'Number Rounding (Per Section)',
+      autoRoundDesc: 'Choose trigger mode (Auto or Manual ≈ button) and set rounding per section.',
+      roundTriggerLabel: 'Trigger mode:',
+      roundTrigAuto: 'Auto-round',
+      roundTrigManual: 'Only on ≈ button press',
+      roundScopeLabel: 'Target section:',
+      roundInherit: 'Use Global',
       roundOff: 'Off',
       round10: 'Tenths (0.1)',
       round100: 'Hundredths (0.01)',
@@ -4488,19 +4517,97 @@
       const v = parseInt(storage.get('casio_suite_font_scale') || '105', 10);
       return Number.isFinite(v) && v >= 85 && v <= 125 ? v : 105;
     })(),
-    roundMode: ['off', '10', '100', '1000', 'custom'].includes(storage.get('casio_suite_round_mode')) ? storage.get('casio_suite_round_mode') : 'off',
-    roundCustom: (() => {
-      const v = parseInt(storage.get('casio_suite_round_custom') || '4', 10);
-      return Number.isFinite(v) && v >= 0 && v <= 10 ? v : 4;
+    roundTrigger: storage.get('casio_suite_round_trigger') === 'manual' ? 'manual' : 'auto',
+    roundEditSec: 'global',
+    roundSections: (() => {
+      const legacyMode = ['off', '10', '100', '1000', 'custom'].includes(storage.get('casio_suite_round_mode')) ? storage.get('casio_suite_round_mode') : 'off';
+      const legacyCustom = (() => {
+        const v = parseInt(storage.get('casio_suite_round_custom') || '4', 10);
+        return Number.isFinite(v) && v >= 0 && v <= 10 ? v : 4;
+      })();
+      const def = {
+        global: { mode: legacyMode, custom: legacyCustom },
+        calc: { mode: 'inherit', custom: 4 },
+        chem: { mode: 'inherit', custom: 2 },
+        units: { mode: 'inherit', custom: 3 },
+        graph: { mode: 'inherit', custom: 3 }
+      };
+      try {
+        const raw = storage.get('casio_suite_round_cfg');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          ['global', 'calc', 'chem', 'units', 'graph'].forEach(k => {
+            if (parsed && parsed[k]) {
+              const allowed = k === 'global' ? ['off', '10', '100', '1000', 'custom'] : ['inherit', 'off', '10', '100', '1000', 'custom'];
+              if (allowed.includes(parsed[k].mode)) def[k].mode = parsed[k].mode;
+              const cv = parseInt(parsed[k].custom, 10);
+              if (Number.isFinite(cv) && cv >= 0 && cv <= 10) def[k].custom = cv;
+            }
+          });
+        }
+      } catch (_) {}
+      return def;
     })()
   };
 
-  function getAutoRoundDigits() {
-    if (prefs.roundMode === '10') return 1;
-    if (prefs.roundMode === '100') return 2;
-    if (prefs.roundMode === '1000') return 3;
-    if (prefs.roundMode === 'custom') return prefs.roundCustom;
+  const manualRoundOn = { calc: false, chem: false, units: false, graph: false };
+  const autoRoundBypass = { calc: false, chem: false, units: false, graph: false };
+
+  function saveRoundCfg() {
+    storage.set('casio_suite_round_trigger', prefs.roundTrigger);
+    storage.set('casio_suite_round_cfg', JSON.stringify(prefs.roundSections));
+    storage.set('casio_suite_round_mode', prefs.roundSections.global.mode);
+    storage.set('casio_suite_round_custom', String(prefs.roundSections.global.custom));
+  }
+
+  function getConfiguredRoundDigits(sec = 'calc') {
+    const entry = prefs.roundSections[sec] || prefs.roundSections.global;
+    const eff = (sec !== 'global' && entry.mode === 'inherit') ? prefs.roundSections.global : entry;
+    if (eff.mode === '10') return 1;
+    if (eff.mode === '100') return 2;
+    if (eff.mode === '1000') return 3;
+    if (eff.mode === 'custom') return eff.custom;
     return null;
+  }
+
+  function getEffectiveRoundDigits(sec = 'calc') {
+    const target = ['calc', 'chem', 'units', 'graph'].includes(sec) ? sec : 'calc';
+    const cfg = getConfiguredRoundDigits(target);
+    if (prefs.roundTrigger === 'manual') {
+      if (!manualRoundOn[target]) return null;
+      return cfg !== null ? cfg : 2;
+    }
+    if (autoRoundBypass[target]) return null;
+    if (cfg !== null) return cfg;
+    return manualRoundOn[target] ? 2 : null;
+  }
+
+  function getActiveLcdRoundSection() {
+    try {
+      if (state && state.overlay === 'ptable') return 'chem';
+      if (state && (state.overlay === 'consts' || state.overlay === 'conv')) return 'units';
+    } catch (_) {}
+    return 'calc';
+  }
+
+  function getActiveExtRoundSection() {
+    try {
+      if (extState && extState.tab === 'chem') return 'chem';
+      if (extState && (extState.tab === 'unit' || extState.tab === 'const')) return 'units';
+      if (extState && (extState.tab === 'graph' || extState.tab === 'calcx')) return 'graph';
+    } catch (_) {}
+    return 'calc';
+  }
+
+  function shortRoundTag(sec) {
+    const entry = prefs.roundSections[sec] || prefs.roundSections.global;
+    if (sec !== 'global' && entry.mode === 'inherit') return '';
+    if (entry.mode === 'off') return prefs.lang === 'en' ? ' (Off)' : ' (Tắt)';
+    if (entry.mode === '10') return ' (0.1)';
+    if (entry.mode === '100') return ' (0.01)';
+    if (entry.mode === '1000') return ' (0.001)';
+    if (entry.mode === 'custom') return entry.custom === 0 ? ' (Int)' : ` (10⁻${entry.custom})`;
+    return '';
   }
 
   function formatCustomRoundLabel(d) {
@@ -4510,6 +4617,27 @@
     }
     if (d === 0) return '0 chữ số (Hàng đơn vị)';
     return `${d} chữ số (Phần ${Math.pow(10, d).toLocaleString('vi-VN')})`;
+  }
+
+  function updateManualRoundButtons() {
+    const paint = (btnId, lblId, sec) => {
+      const btn = document.getElementById(btnId);
+      const lbl = document.getElementById(lblId);
+      if (!btn) return;
+      const rd = getEffectiveRoundDigits(sec);
+      const active = rd !== null;
+      btn.classList.toggle('primary', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (lbl) {
+        if (active) {
+          lbl.textContent = rd === 0 ? (prefs.lang === 'en' ? 'Int' : 'Nguyên') : `0.${'0'.repeat(Math.max(0, rd - 1))}1`;
+        } else {
+          lbl.textContent = prefs.lang === 'en' ? 'Round' : 'Làm tròn';
+        }
+      }
+    };
+    paint('btn-manual-round', 'btn-manual-round-lbl', getActiveLcdRoundSection());
+    paint('btn-ext-round', 'btn-ext-round-lbl', getActiveExtRoundSection());
   }
 
   function applyDisplayPrefs() {
@@ -4527,14 +4655,40 @@
     if (rng && rng.value !== String(prefs.fontScale)) rng.value = String(prefs.fontScale);
     if (lbl) lbl.textContent = prefs.fontScale + '%';
 
-    window.__casioRoundDigits = getAutoRoundDigits();
-    ['off', '10', '100', '1000', 'custom'].forEach(r => {
-      document.getElementById('opt-round-' + r)?.classList.toggle('active', prefs.roundMode === r);
+    window.__casioRoundDigits = getEffectiveRoundDigits('calc');
+
+    document.getElementById('opt-rtrig-auto')?.classList.toggle('active', prefs.roundTrigger === 'auto');
+    document.getElementById('opt-rtrig-manual')?.classList.toggle('active', prefs.roundTrigger === 'manual');
+
+    const secNames = prefs.lang === 'en'
+      ? { global: 'Global', calc: 'Calculate', chem: 'Periodic & Chem', units: 'Units & Consts', graph: 'Graph & Calc' }
+      : { global: 'Chung', calc: 'Tính toán', chem: 'Bảng tuần hoàn & Hóa', units: 'Đổi đơn vị & Hằng số', graph: 'Đồ thị & Giải tích' };
+    ['global', 'calc', 'chem', 'units', 'graph'].forEach(sec => {
+      const el = document.getElementById('opt-rsec-' + sec);
+      if (el) {
+        el.classList.toggle('active', prefs.roundEditSec === sec);
+        el.textContent = secNames[sec] + shortRoundTag(sec);
+      }
     });
+
+    const curSec = prefs.roundEditSec || 'global';
+    const curCfg = prefs.roundSections[curSec] || prefs.roundSections.global;
+    const inhBtn = document.getElementById('opt-round-inherit');
+    if (inhBtn) inhBtn.style.display = curSec === 'global' ? 'none' : '';
+    ['inherit', 'off', '10', '100', '1000', 'custom'].forEach(r => {
+      document.getElementById('opt-round-' + r)?.classList.toggle('active', curCfg.mode === r);
+    });
+    const lvlLbl = document.getElementById('pref-round-level-lbl');
+    if (lvlLbl) {
+      lvlLbl.textContent = prefs.lang === 'en'
+        ? `Rounding level for ${secNames[curSec]}:`
+        : `Mức làm tròn cho ${secNames[curSec]}:`;
+    }
     const customRow = document.getElementById('pref-round-custom-row');
     const customVal = document.getElementById('pref-round-custom-val');
-    if (customRow) customRow.style.display = prefs.roundMode === 'custom' ? 'flex' : 'none';
-    if (customVal) customVal.textContent = formatCustomRoundLabel(prefs.roundCustom);
+    if (customRow) customRow.style.display = curCfg.mode === 'custom' ? 'flex' : 'none';
+    if (customVal) customVal.textContent = formatCustomRoundLabel(curCfg.custom);
+    updateManualRoundButtons();
   }
 
   function T(k) { return I18N[prefs.lang][k]; }
@@ -4588,18 +4742,52 @@
     showToast._t = setTimeout(() => { el.style.opacity = '0'; }, 2000);
   }
 
-  function formatNum(n, fmt = 'NORM') {
+  function roundToDigits(n, rd) {
+    if (typeof n !== 'number' || !Number.isFinite(n) || rd === null || rd === undefined) return n;
+    const abs = Math.abs(n);
+    if (abs >= 1e12) return n;
+    const f = Math.pow(10, rd);
+    const r = (n < 0 ? -1 : 1) * Math.round(abs * f + 1e-12) / f;
+    return Math.abs(r) < 1e-13 ? 0 : Number(r.toFixed(rd));
+  }
+
+  function roundSecVal(n, sec = 'calc') {
+    const rd = getEffectiveRoundDigits(sec);
+    return rd !== null ? roundToDigits(n, rd) : n;
+  }
+
+  function formatSecNum(n, sec = 'calc', fallbackDecimals = null) {
+    if (n === null || n === undefined) return '0';
+    if (typeof n !== 'number' || !Number.isFinite(n)) return 'Math ERROR';
+    if (Object.is(n, -0) || n === 0) return '0';
+    const rd = getEffectiveRoundDigits(sec);
+    const abs = Math.abs(n);
+    if (rd !== null) {
+      if (abs >= 1e9 || (abs > 0 && abs < Math.pow(10, -Math.max(4, rd)))) {
+        const [m, e] = n.toExponential(Math.max(1, Math.min(9, rd))).split('e');
+        return `${parseFloat(m)}×10^${parseInt(e, 10)}`.replace(/-/g, '−');
+      }
+      return String(roundToDigits(n, rd)).replace('-', '−');
+    }
+    if (fallbackDecimals !== null && abs < 1e9 && abs >= 1e-4) {
+      return Number(n.toFixed(fallbackDecimals)).toString().replace('-', '−');
+    }
+    if (abs >= 1e10 || abs < 1e-4) {
+      const [m, e] = n.toExponential(7).split('e');
+      return `${parseFloat(m)}×10^${parseInt(e, 10)}`.replace(/-/g, '−');
+    }
+    return String(Number(n.toPrecision(10))).replace(/-/g, '−');
+  }
+
+  function formatNum(n, fmt = 'NORM', sec = 'calc') {
     if (n === null || n === undefined) return '0';
     if (typeof n !== 'number' || !Number.isFinite(n)) return 'Math ERROR';
     if (Object.is(n, -0) || n === 0) return '0';
     const abs = Math.abs(n);
     if (fmt === 'FIX2') return n.toFixed(2).replace('-', '−');
-    const rd = (typeof window !== 'undefined' && typeof window.__casioRoundDigits === 'number') ? window.__casioRoundDigits : null;
+    const rd = getEffectiveRoundDigits(sec);
     if (rd !== null && fmt !== 'SCI' && abs < 1e12) {
-      const f = Math.pow(10, rd);
-      const r = (n < 0 ? -1 : 1) * Math.round(abs * f + 1e-12) / f;
-      const clean = Math.abs(r) < 1e-13 ? 0 : r;
-      return String(Number(clean.toFixed(rd))).replace('-', '−');
+      return String(roundToDigits(n, rd)).replace('-', '−');
     }
     if (fmt === 'SCI' || abs >= 1e10 || abs < 1e-4) {
       const [m, e] = n.toExponential(9).split('e');
@@ -5106,7 +5294,7 @@
             const z = Math.round(toR(args[0]));
             const el = ELEMENTS_118[z - 1];
             if (!el) throw new Error('Math ERROR');
-            return el.w;
+            return roundSecVal(el.w, 'chem');
           }
           const x = args[0];
           if (low === 'sqrt') { if (!isComplex && !(x instanceof Complex) && x < 0) throw new Error('Math ERROR'); return (isComplex || x instanceof Complex) ? toC(x).pow(new Complex(0.5, 0)) : Math.sqrt(x); }
@@ -6842,7 +7030,7 @@
         for (let c = 0; c < 18; c++) {
           const item = gridMap.get(`${r},${c}`);
           if (item) {
-            cells += `<button type="button" class="pt-cell ${item.z === el.z ? 'focus' : ''}" data-ov="pt_sel:${item.z}" title="${item.z} ${item.sym} (${item.w})"></button>`;
+            cells += `<button type="button" class="pt-cell ${item.z === el.z ? 'focus' : ''}" data-ov="pt_sel:${item.z}" title="${item.z} ${item.sym} (${formatSecNum(item.w, 'chem')})"></button>`;
           } else {
             cells += `<span class="pt-gap"></span>`;
           }
@@ -6850,7 +7038,7 @@
       }
       return `
         <div class="pt-info">
-          <span>${el.z} ${el.sym} &nbsp;AtWt=${el.w}</span>
+          <span>${el.z} ${el.sym} &nbsp;AtWt=${formatSecNum(el.w, 'chem')}</span>
           <button type="button" class="ov-btn active" data-ov="pt_ins:${el.z}">${L.insert}</button>
         </div>
         <div class="pt-grid">${cells}</div>`;
@@ -6858,7 +7046,7 @@
     if (state.overlay === 'consts') {
       return `
         <div class="ov-title"><span>${L.consts}</span><button type="button" class="ov-btn" data-ov="open_cat">${L.back}</button></div>
-        <div class="ov-list">${CONST_LIST.map(([l, v], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="ins:${v}"><span>${i + 1}: ${l}</span><span>${v}</span></button>`).join('')}</div>`;
+        <div class="ov-list">${CONST_LIST.map(([l, v], i) => { const d = formatSecNum(Number(v), 'units'); const raw = getEffectiveRoundDigits('units') !== null ? String(roundSecVal(Number(v), 'units')) : String(v); return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="ins:${raw}"><span>${i + 1}: ${l}</span><span>${d}</span></button>`; }).join('')}</div>`;
     }
     if (state.overlay === 'conv') {
       return `
@@ -7895,7 +8083,7 @@
       const z = parseInt(act.slice(7), 10) || state.ptZ;
       const el = ELEMENTS_118[Math.max(0, Math.min(117, z - 1))];
       state.overlay = 'none';
-      if (el) { insertStr(String(el.w)); state.hint = `${el.z} ${el.sym} = ${el.w}`; }
+      if (el) { const wDisp = formatSecNum(el.w, 'chem'); const wRaw = wDisp.replace('−', '-'); insertStr(wRaw); state.hint = `${el.z} ${el.sym} = ${wDisp}`; }
       render();
     }
     else if (act === 'open_solver') { state.overlay = 'solver'; state.eqResults = []; render(); }
@@ -7914,7 +8102,7 @@
       const [lbl, fn, unit] = CONV_LIST[parseInt(act.slice(5), 10)];
       const base = typeof state.lastRaw === 'number' ? state.lastRaw : 0;
       const out = fn(base);
-      state.overlay = 'none'; state.lastRaw = out; state.lastDisp = `${formatNum(out, state.fmt)} ${unit}`; state.lastHtml = null; state.hint = lbl;
+      state.overlay = 'none'; state.lastRaw = out; state.lastDisp = `${formatNum(out, state.fmt, 'units')} ${unit}`; state.lastHtml = null; state.hint = lbl;
       saveSession(); render();
     }
     else if (act.startsWith('eq_cat:')) { state.eqCat = act.slice(7); state.overlay = 'eq_sub'; state.ovIdx = 0; render(); }
@@ -9044,13 +9232,13 @@
       showToast(T('toastDisplaySaved'));
       return;
     }
-    const refreshAfterRoundChange = () => {
+    const refreshAfterRoundChange = (customToastMsg = null) => {
       applyDisplayPrefs();
       if (state.justEval && state.cycles && state.cycles.length && typeof state.lastRaw === 'number' && Number.isFinite(state.lastRaw)) {
         const curLabel = state.cycles[state.cycleIdx] ? state.cycles[state.cycleIdx].label : 'Dec';
         state.cycles.forEach(c => {
           if (c.label === 'Dec') {
-            c.text = formatNum(state.lastRaw, state.fmt);
+            c.text = formatNum(state.lastRaw, state.fmt, 'calc');
             c.html = null;
           }
         });
@@ -9060,24 +9248,97 @@
           state.lastHtml = cur.html;
         }
       }
-      if (typeof extState !== 'undefined' && extState.open && extState.tab === 'units' && typeof updateExtUnitResultInPlace === 'function') {
-        updateExtUnitResultInPlace();
+      const extOpen = !document.getElementById('ext-modal')?.classList.contains('hidden');
+      if (extOpen) {
+        if (extState.tab === 'unit' && typeof updateExtUnitResultInPlace === 'function') {
+          updateExtUnitResultInPlace();
+        } else if (extState.tab === 'const' && typeof updateExtConstListInPlace === 'function') {
+          updateExtConstListInPlace();
+        } else if (extState.tab === 'chem') {
+          if (typeof updateExtChemResultInPlace === 'function') updateExtChemResultInPlace();
+          const ptEl = document.getElementById('ext-pt-mini');
+          if (ptEl) {
+            ptEl.innerHTML = ELEMENTS_118.map(el => {
+              const wTxt = formatSecNum(el.w, 'chem');
+              return `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.sym} (Z=${el.z}, ${wTxt})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${wTxt}</div></button>`;
+            }).join('');
+          }
+        } else if (extState.tab === 'graph' || extState.tab === 'calcx') {
+          if (typeof renderExtTab === 'function') renderExtTab();
+        }
       }
       render();
-      showToast(T('toastDisplaySaved'));
+      updateManualRoundButtons();
+      showToast(customToastMsg || T('toastDisplaySaved'));
     };
+    const toggleManualRoundForSection = (sec) => {
+      const target = ['calc', 'chem', 'units', 'graph'].includes(sec) ? sec : 'calc';
+      const secLbl = {
+        calc: prefs.lang === 'en' ? 'Calculate' : 'Tính toán',
+        chem: prefs.lang === 'en' ? 'Periodic & Chem' : 'Bảng tuần hoàn & Hóa',
+        units: prefs.lang === 'en' ? 'Units & Consts' : 'Đổi đơn vị & Hằng số',
+        graph: prefs.lang === 'en' ? 'Graph & Calculus' : 'Đồ thị & Giải tích'
+      }[target];
+      const wasActive = getEffectiveRoundDigits(target) !== null;
+      if (prefs.roundTrigger === 'manual') {
+        manualRoundOn[target] = !wasActive;
+      } else {
+        const cfg = getConfiguredRoundDigits(target);
+        if (cfg !== null) {
+          autoRoundBypass[target] = wasActive;
+        } else {
+          manualRoundOn[target] = !wasActive;
+        }
+      }
+      const nowRd = getEffectiveRoundDigits(target);
+      const msg = nowRd !== null
+        ? (prefs.lang === 'en' ? `Rounded ${secLbl} (${nowRd} dec)` : `Đã làm tròn ${secLbl} (${nowRd === 0 ? 'hàng đơn vị' : 'phần ' + Math.pow(10, nowRd).toLocaleString('vi-VN')})`)
+        : (prefs.lang === 'en' ? `Exact/unrounded ${secLbl}` : `Hiển thị số gốc (${secLbl})`);
+      refreshAfterRoundChange(msg);
+    };
+    if (e.target.closest('#btn-manual-round')) {
+      toggleManualRoundForSection(getActiveLcdRoundSection());
+      return;
+    }
+    if (e.target.closest('#btn-ext-round')) {
+      toggleManualRoundForSection(getActiveExtRoundSection());
+      return;
+    }
+    const prefRTrig = e.target.closest('[data-pref-rtrig]');
+    if (prefRTrig) {
+      prefs.roundTrigger = prefRTrig.getAttribute('data-pref-rtrig') === 'manual' ? 'manual' : 'auto';
+      if (prefs.roundTrigger === 'manual') {
+        ['calc', 'chem', 'units', 'graph'].forEach(k => { manualRoundOn[k] = false; autoRoundBypass[k] = false; });
+      } else {
+        ['calc', 'chem', 'units', 'graph'].forEach(k => { autoRoundBypass[k] = false; });
+      }
+      saveRoundCfg();
+      refreshAfterRoundChange();
+      return;
+    }
+    const prefRSec = e.target.closest('[data-pref-rsec]');
+    if (prefRSec) {
+      prefs.roundEditSec = prefRSec.getAttribute('data-pref-rsec');
+      applyDisplayPrefs();
+      return;
+    }
     const prefRound = e.target.closest('[data-pref-round]');
     if (prefRound) {
-      prefs.roundMode = prefRound.getAttribute('data-pref-round');
-      storage.set('casio_suite_round_mode', prefs.roundMode);
+      const sec = prefs.roundEditSec || 'global';
+      const mode = prefRound.getAttribute('data-pref-round');
+      prefs.roundSections[sec].mode = mode;
+      if (sec !== 'global') autoRoundBypass[sec] = false;
+      else ['calc', 'chem', 'units', 'graph'].forEach(k => { autoRoundBypass[k] = false; });
+      saveRoundCfg();
       refreshAfterRoundChange();
       return;
     }
     const prefRoundStep = e.target.closest('[data-pref-round-step]');
     if (prefRoundStep) {
+      const sec = prefs.roundEditSec || 'global';
       const delta = parseInt(prefRoundStep.getAttribute('data-pref-round-step'), 10) || 0;
-      prefs.roundCustom = Math.max(0, Math.min(10, prefs.roundCustom + delta));
-      storage.set('casio_suite_round_custom', String(prefs.roundCustom));
+      prefs.roundSections[sec].custom = Math.max(0, Math.min(10, prefs.roundSections[sec].custom + delta));
+      saveRoundCfg();
       refreshAfterRoundChange();
       return;
     }
@@ -9283,7 +9544,7 @@
         if (py >= -10 && py <= H + 10) {
           ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#f8fafc'; ctx.font = '10px monospace';
-          ctx.fillText(`(${p.x}, ${p.y})`, Math.min(W - 75, px + 6), Math.max(12, py - 6));
+          ctx.fillText(`(${formatSecNum(p.x, 'graph')}, ${formatSecNum(p.y, 'graph')})`, Math.min(W - 75, px + 6), Math.max(12, py - 6));
           ctx.fillStyle = '#34d399';
         }
       }
@@ -9291,7 +9552,7 @@
         const asymNote = pts.asymptoteSkipped > 0
           ? ` <span style="color:#fcd34d;font-size:11px;">(Đã loại ${pts.asymptoteSkipped} điểm gián đoạn/tiệm cận)</span>` : '';
         outEl.innerHTML = pts.length
-          ? `<strong>Giao điểm f(x) = g(x):</strong> ` + pts.map(p => `<span class="${p.type === 'tangent' ? 'ext-badge-approx' : 'ext-badge-exact'}">(${p.x}; ${p.y})${p.type === 'tangent' ? ' tiếp xúc' : ''}</span>`).join(' ') + asymNote
+          ? `<strong>Giao điểm f(x) = g(x):</strong> ` + pts.map(p => `<span class="${p.type === 'tangent' ? 'ext-badge-approx' : 'ext-badge-exact'}">(${formatSecNum(p.x, 'graph')}; ${formatSecNum(p.y, 'graph')})${p.type === 'tangent' ? ' tiếp xúc' : ''}</span>`).join(' ') + asymNote
           : `Không tìm thấy giao điểm tin cậy trong khoảng [${xMin}; ${xMax}].${asymNote}`;
       }
     } else if (outEl) {
@@ -9303,10 +9564,12 @@
   function formatExtUnitVal(n) {
     if (typeof n !== 'number' || !Number.isFinite(n)) return 'Giá trị không hợp lệ';
     if (Math.abs(n) === 0) return '0';
+    const rd = getEffectiveRoundDigits('units');
+    if (rd !== null) return formatSecNum(n, 'units');
     if (Math.abs(n) >= 1e9 || Math.abs(n) < 1e-4) {
       return n.toExponential(6).replace(/\.?0+e/, 'e').replace('e+', '×10^').replace('e', '×10^');
     }
-    return formatNum(n);
+    return formatNum(n, 'NORM', 'units');
   }
 
   function updateExtUnitResultInPlace() {
@@ -9336,10 +9599,15 @@
       !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.unit.toLowerCase().includes(q)
     );
     if (!list.length) return `<div style="font-size:12px;color:#94a3b8;padding:12px;text-align:center;">Không tìm thấy hằng số khớp "${escapeHtml(extState.cQuery)}".</div>`;
-    return list.map(c => `<div class="ext-const-item">
-      <div><strong style="color:#7dd3fc;">${escapeHtml(c.sym)}</strong> — ${escapeHtml(c.name)} <span style="color:#94a3b8;font-size:10.5px;">[${c.cat}]</span><div style="font-family:monospace;color:#e2e8f0;margin-top:2px;">${c.val} ${escapeHtml(c.unit)}</div></div>
-      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${c.val}">Chèn</button>
-    </div>`).join('');
+    const rdU = getEffectiveRoundDigits('units');
+    return list.map(c => {
+      const dispVal = rdU !== null ? formatSecNum(Number(c.val), 'units') : String(c.val);
+      const insVal = rdU !== null ? String(roundSecVal(Number(c.val), 'units')) : String(c.val);
+      return `<div class="ext-const-item">
+      <div><strong style="color:#7dd3fc;">${escapeHtml(c.sym)}</strong> — ${escapeHtml(c.name)} <span style="color:#94a3b8;font-size:10.5px;">[${c.cat}]</span><div style="font-family:monospace;color:#e2e8f0;margin-top:2px;">${dispVal} ${escapeHtml(c.unit)}</div></div>
+      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${insVal}">Chèn</button>
+    </div>`;
+    }).join('');
   }
 
   function updateExtConstListInPlace() {
@@ -9349,14 +9617,16 @@
 
   function buildExtChemOutHtml() {
     const elsBySym = {};
-    ELEMENTS_118.forEach(el => { elsBySym[el.sym] = { z: el.z, name: el.sym, mass: el.w }; });
+    ELEMENTS_118.forEach(el => { elsBySym[el.sym] = { z: el.z, name: el.sym, mass: roundSecVal(el.w, 'chem') }; });
     const parsed = window.CasioSolvers.parseChemicalFormula(extState.chemFormula, elsBySym);
     if (parsed.error) return `<div style="color:#fca5a5;">${escapeHtml(parsed.error)}</div>`;
+    const mDisp = formatSecNum(parsed.molarMass, 'chem', 4);
+    const mRaw = mDisp.replace('−', '-');
     return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-      <div>Khối lượng mol <strong>${escapeHtml(parsed.formula)}</strong> = <strong style="color:#34d399;font-size:15px;">${parsed.molarMass.toFixed(4)} g/mol</strong></div>
-      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${parsed.molarMass.toFixed(4)}">Chèn vào LCD</button>
+      <div>Khối lượng mol <strong>${escapeHtml(parsed.formula)}</strong> = <strong style="color:#34d399;font-size:15px;">${mDisp} g/mol</strong></div>
+      <button type="button" class="tb-btn primary" data-ext-act="ins_val:${mRaw}">Chèn vào LCD</button>
     </div>
-    <div style="font-size:11.5px;color:#cbd5e1;">${parsed.breakdown.map(b => `${b.sym} (Z=${b.z}): ${b.count} × ${b.atomicMass} = ${b.subtotal.toFixed(3)} g/mol (${b.percent.toFixed(2)}%)`).join('<br>')}</div>`;
+    <div style="font-size:11.5px;color:#cbd5e1;">${parsed.breakdown.map(b => `${b.sym} (Z=${b.z}): ${b.count} × ${formatSecNum(b.atomicMass, 'chem')} = ${formatSecNum(b.subtotal, 'chem', 3)} g/mol (${formatSecNum(b.percent, 'chem', 2)}%)`).join('<br>')}</div>`;
   }
 
   function updateExtChemResultInPlace() {
@@ -9368,6 +9638,7 @@
     const body = document.getElementById('ext-tab-body');
     if (!body) return;
     document.querySelectorAll('#ext-tabs .ext-tab').forEach(b => b.classList.toggle('active', b.dataset.extTab === extState.tab));
+    if (typeof updateManualRoundButtons === 'function') updateManualRoundButtons();
 
     if (extState.tab === 'graph') {
       let tblHtml = '';
@@ -9377,8 +9648,8 @@
         for (let i = 0; i <= 12; i++) {
           const x = Number((Number(extState.gXMin) + i * step).toFixed(4));
           let y1 = '—', y2 = '—';
-          try { const v = safeEvalX(extState.gF, x); if (Number.isFinite(v)) y1 = formatNum(v); } catch (_) {}
-          try { const v = safeEvalX(extState.gG, x); if (Number.isFinite(v)) y2 = formatNum(v); } catch (_) {}
+          try { const v = safeEvalX(extState.gF, x); if (Number.isFinite(v)) y1 = formatSecNum(v, 'graph'); } catch (_) {}
+          try { const v = safeEvalX(extState.gG, x); if (Number.isFinite(v)) y2 = formatSecNum(v, 'graph'); } catch (_) {}
           rows.push(`<tr><td>${x}</td><td style="color:#7dd3fc;">${y1}</td><td style="color:#fcd34d;">${y2}</td></tr>`);
         }
         tblHtml = `<table class="ov-table" style="width:100%;margin-top:8px;color:#e2e8f0;"><thead><tr><th>x</th><th>f(x)</th><th>g(x)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
@@ -9446,7 +9717,7 @@
         </div>
         <div class="ext-out" id="ext-chem-out">${buildExtChemOutHtml()}</div>
         <div style="font-size:11.5px;color:#94a3b8;margin-top:10px;font-weight:700;">Bảng tuần hoàn 118 nguyên tố (bấm để thêm ký hiệu vào công thức):</div>
-        <div class="ext-pt-mini">${ELEMENTS_118.map(el => `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.sym} (Z=${el.z}, ${el.w})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${el.w}</div></button>`).join('')}</div>
+        <div class="ext-pt-mini" id="ext-pt-mini">${ELEMENTS_118.map(el => { const wTxt = formatSecNum(el.w, 'chem'); return `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.sym} (Z=${el.z}, ${wTxt})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${wTxt}</div></button>`; }).join('')}</div>
       </div>`;
       return;
     }
@@ -9464,25 +9735,25 @@
           const ast = window.CasioMathParser.parseToAST(exprFull);
           const ev = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
           if (ev && ev.exactOrigin) {
-            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> f'(${escapeHtml(extState.cxX0)}) = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatNum(ev.toNumber())})`;
+            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> f'(${escapeHtml(extState.cxX0)}) = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatSecNum(ev.toNumber(), 'graph')})`;
           } else {
             const val = window.CasioSolvers.computeNumericDerivative((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxX0));
-            outHtml = `<span class="ext-badge-approx">Gần đúng (Số)</span> f'(${escapeHtml(extState.cxX0)}) ≈ <strong style="color:#fcd34d;">${formatNum(val)}</strong>`;
+            outHtml = `<span class="ext-badge-approx">Gần đúng (Số)</span> f'(${escapeHtml(extState.cxX0)}) ≈ <strong style="color:#fcd34d;">${formatSecNum(val, 'graph')}</strong>`;
           }
         } else if (extState.cxOp === 'int_def') {
           const exprFull = `int(${extState.cxExpr},${extState.cxA},${extState.cxB})`;
           const ast = window.CasioMathParser.parseToAST(exprFull);
           const ev = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
           if (ev && ev.exactOrigin) {
-            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> ∫[${extState.cxA}→${extState.cxB}] = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatNum(ev.toNumber())})`;
+            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> ∫[${extState.cxA}→${extState.cxB}] = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatSecNum(ev.toNumber(), 'graph')})`;
           } else {
             const val = window.CasioSolvers.computeNumericIntegral((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxA), Number(extState.cxB));
-            outHtml = `<span class="ext-badge-approx">Gần đúng (Simpson)</span> ∫[${extState.cxA}→${extState.cxB}] ≈ <strong style="color:#fcd34d;">${formatNum(val)}</strong>`;
+            outHtml = `<span class="ext-badge-approx">Gần đúng (Simpson)</span> ∫[${extState.cxA}→${extState.cxB}] ≈ <strong style="color:#fcd34d;">${formatSecNum(val, 'graph')}</strong>`;
           }
         } else if (extState.cxOp === 'lim') {
           const res = window.CasioSolvers.computeLimit((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxX0));
           outHtml = res.status === 'finite'
-            ? `<span class="ext-badge-approx">Gần đúng (2 phía)</span> lim(x→${extState.cxX0}) = <strong style="color:#38bdf8;">${formatNum(res.value)}</strong>`
+            ? `<span class="ext-badge-approx">Gần đúng (2 phía)</span> lim(x→${extState.cxX0}) = <strong style="color:#38bdf8;">${formatSecNum(res.value, 'graph')}</strong>`
             : (res.status === 'pos_inf' ? '+∞' : res.status === 'neg_inf' ? '−∞' : 'Không tồn tại giới hạn (2 phía không khớp)');
         } else if (extState.cxOp === 'sum' || extState.cxOp === 'prod') {
           const exprFull = `${extState.cxOp}(${extState.cxExpr},${extState.cxA},${extState.cxB})`;
@@ -9492,7 +9763,7 @@
             outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> ${extState.cxOp === 'sum' ? 'Σ' : 'Π'} = <strong style="color:#34d399;">${ev.toDisplay().text}</strong>`;
           } else {
             const val = evalExpression(exprFull, {}, false, state.angle, state.vars);
-            outHtml = `<span class="ext-badge-approx">Gần đúng</span> = <strong>${formatNum(val)}</strong>`;
+            outHtml = `<span class="ext-badge-approx">Gần đúng</span> = <strong>${formatSecNum(val, 'graph')}</strong>`;
           }
         }
       } catch (err) {
