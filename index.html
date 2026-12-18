@@ -292,17 +292,18 @@
     .kbtn.k-880-on { width: 32px; height: 30px; }
     .nav-880-dpad-slot { grid-column: 3 / 6; display: flex; justify-content: center; align-items: center; }
     .nav-880-pg-slot { grid-column: 6; display: flex; justify-content: center; align-items: center; }
-    .ico-svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .k-svg { width: 24px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .k-svg-sm { width: 16px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; }
-    .k-svg-fmt { width: 42px; height: 26px; stroke: currentColor; fill: none; display: block; }
-    .k-svg-del { width: 26px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .k-svg-chev { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .k-svg-pg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
-    .k-math-x { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.18em; line-height: 1; }
-    .k-math-fx { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.02em; letter-spacing: -0.02em; line-height: 1; }
-    .k-exp-sym { display: inline-flex; align-items: baseline; font-weight: 800; line-height: 1; }
-    .k-exp-box { display: inline-block; width: 5.5px; height: 5.5px; background: currentColor; border-radius: 1px; transform: translateY(-6px); margin-left: 1px; }
+    .ico-svg { width: 15px; height: 15px; max-width: 72%; max-height: 72%; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg { width: 25px; height: 18px; max-width: 80%; max-height: 74%; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg-wide { width: 32px; height: 18px; max-width: 86%; max-height: 74%; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg-sm { width: 16px; height: 12px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; overflow: visible; flex-shrink: 0; }
+    .k-svg-fmt { width: 44px; height: 28px; max-width: 86%; max-height: 82%; stroke: currentColor; fill: none; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg-del { width: 26px; height: 18px; max-width: 76%; max-height: 68%; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg-chev { width: 12px; height: 12px; max-width: 68%; max-height: 68%; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-svg-pg { width: 14px; height: 14px; max-width: 70%; max-height: 70%; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .k-math-x { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.15em; line-height: 1; }
+    .k-math-fx { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1em; letter-spacing: -0.02em; line-height: 1; }
+    .k-exp-sym { display: inline-flex; align-items: baseline; font-weight: 800; line-height: 1; font-size: 0.92em; }
+    .k-exp-box { display: inline-block; width: 5px; height: 5px; background: currentColor; border-radius: 1px; transform: translateY(-4.5px); margin-left: 1px; }
     .lbl-off-pill {
       display: inline-flex; align-items: center; justify-content: center;
       background: #2563eb; color: #ffffff; border-radius: 999px;
@@ -406,6 +407,7 @@
     .theme-580 #brand-model-label { display: block !important; }
     .theme-580 #brand-right-580 { display: none !important; }
     .theme-580 .solar-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+    .theme-580 .solar-cell { display: none; }
     .theme-580 .classwiz-top-580 {
       display: block; text-align: left; font-size: 9px; font-weight: 800;
       letter-spacing: 0.22em; color: #f472b6; margin: 0 0 4px 4px; line-height: 1;
@@ -553,16 +555,51 @@
     .var-cell.focus { background: var(--lcd-3); color: var(--lcd-0); }
     .var-edit-box { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; height: 100%; padding: calc(2 * var(--px)) calc(2 * var(--px)) calc(1 * var(--px)); }
     .var-edit-line { font-size: calc(8.5 * var(--px)); font-weight: 800; color: var(--lcd-3); word-break: break-all; }
+    /* Subtle background LCD crystal matrix BEHIND strokes (never obscures glyphs) */
     .lcd-screen::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(color-mix(in srgb, var(--lcd-3) 6%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--lcd-3) 6%, transparent) 1px, transparent 1px);
+        linear-gradient(color-mix(in srgb, var(--lcd-3) 4%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--lcd-3) 4%, transparent) 1px, transparent 1px);
       background-size: var(--px) var(--px);
-      z-index: 4;
+      z-index: 0;
+    }
+    /* True Casio ClassWiz Dot-Matrix Glyph Engine */
+    .dm-g {
+      display: inline-block;
+      height: 0.94em;
+      width: auto;
+      vertical-align: -0.08em;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+      flex-shrink: 0;
+      margin-right: 0.06em;
+    }
+    .dm-g-tall {
+      display: inline-block;
+      height: 1.48em;
+      width: auto;
+      vertical-align: middle;
+      fill: currentColor;
+      shape-rendering: crispEdges;
+      flex-shrink: 0;
+    }
+    .dm-sp { display: inline-block; width: 0.34em; height: 1px; flex-shrink: 0; }
+    .theme-580 .lcd-screen {
+      box-shadow: inset 0 2px 6px color-mix(in srgb, var(--lcd-3) 32%, transparent);
+    }
+    .theme-580 .lcd-status {
+      border-bottom: 1px solid var(--lcd-3);
+    }
+    .theme-580 .lcd-ind.on {
+      border-radius: 0;
+      letter-spacing: 0.02em;
+    }
+    .theme-880 .lcd-ind.on, .theme-880.is-plus .lcd-ind.on {
+      border-radius: 1.5px;
     }
     .lcd-status {
       display: flex; align-items: center; justify-content: space-between;
@@ -645,7 +682,22 @@
     .mp-bigop-sym { font-size: 1.2em; line-height: 0.9; font-weight: 400; }
     .mp-bigop-lim { font-size: 0.56em; line-height: 1; }
     .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: 1px solid var(--lcd-3); padding-left: calc(1 * var(--px)); margin-left: calc(0.6 * var(--px)); font-size: 0.62em; }
-    .mp-mat { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(1 * var(--px)); border-left: 1.5px solid var(--lcd-3); border-right: 1.5px solid var(--lcd-3); border-radius: 2px; padding: calc(0.6 * var(--px)) calc(1.5 * var(--px)); font-size: 0.7em; }
+    .mp-mat {
+      display: inline-flex; align-items: stretch; vertical-align: middle; position: relative;
+      margin: 0 calc(1.2 * var(--px));
+      border-left: max(1.5px, var(--px)) solid var(--lcd-3);
+      border-right: max(1.5px, var(--px)) solid var(--lcd-3);
+      border-radius: 0;
+      padding: calc(1 * var(--px)) calc(2.2 * var(--px));
+      font-size: 0.72em;
+    }
+    .mp-mat::before, .mp-mat::after {
+      content: ""; position: absolute; left: 0; right: 0; height: max(1.5px, var(--px));
+      background: linear-gradient(90deg, var(--lcd-3) 0, var(--lcd-3) calc(2.5 * var(--px)), transparent calc(2.5 * var(--px)), transparent calc(100% - 2.5 * var(--px)), var(--lcd-3) calc(100% - 2.5 * var(--px)));
+      pointer-events: none;
+    }
+    .mp-mat::before { top: 0; }
+    .mp-mat::after { bottom: 0; }
     .mp-mat-grid { display: grid; gap: calc(0.6 * var(--px)) calc(2.5 * var(--px)); text-align: center; }
     .home-880-grid, .menu-580-grid, .ov-list { padding-bottom: calc(2 * var(--px)); }
     /* Periodic Table 118-element monochrome grid */
@@ -848,9 +900,11 @@
     .key-wrap { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
     .key-labels {
       display: flex; justify-content: space-between; align-items: flex-end;
-      height: 12px; padding: 0 2px 1.5px; font-size: 7.8px; font-weight: 800; line-height: 1;
-      pointer-events: none; overflow: hidden; white-space: nowrap;
+      min-height: 14px; padding: 0 1px 2px; font-size: 7.5px; font-weight: 800; line-height: 1.05;
+      pointer-events: none; overflow: visible; white-space: nowrap;
     }
+    .theme-880 .key-labels { font-size: 7.2px; letter-spacing: -0.02em; }
+    .theme-880 .kbtn { padding: 2px; }
     .lbl-s { color: #facc15; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
     .lbl-a { color: #f472b6; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
     .lbl-b { color: #38bdf8; text-shadow: 0 1px 1px rgba(0,0,0,0.45); }
@@ -955,7 +1009,8 @@
       .pg-rocker { width: 34px; height: 60px; }
       .nav-580 { margin-bottom: 5px; }
 
-      .key-labels { height: 10px; font-size: 7px; }
+      .key-labels { min-height: 13px; height: auto; font-size: 6.8px; overflow: visible; }
+      .k-svg-sm { width: 14px; height: 11px; }
       .key-grid-6 { gap: 3px 4px; margin-bottom: 4px; }
       .key-grid-5 { gap: 4px 5px; }
 
@@ -1119,7 +1174,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.20</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.23</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1354,7 +1409,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.20</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.23</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -1369,7 +1424,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.20';
+  const APP_VERSION = 'v1.2.23';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -1385,17 +1440,17 @@
       chooseCalc: 'Chọn máy tính của bạn',
       chooseSub: 'Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.',
       sub880: 'Bản Thường (Tiêu Chuẩn)',
-      sub880Plus: 'Bản Plus (Full Features)',
+      sub880Plus: 'Bản mở rộng tùy biến',
       tagStd: 'Tiêu chuẩn',
-      look880Plus: '14 ứng dụng • Hình học • Hộp Toán • Cực trị bậc 3 • FACT',
-      desc880Plus: 'Bản nâng cấp đủ 14 ứng dụng: thêm Hình học (Tam giác & Đường tròn), Hộp Toán 4 chế độ, cực trị hàm bậc 3, FACT trong FORMAT (ẩn Bảng tuần hoàn).',
+      look880Plus: '13 ứng dụng gốc + Hình học (Mở rộng) • Cực trị bậc 3 • FACT',
+      desc880Plus: 'Giữ nguyên toàn bộ 13 ứng dụng & Bảng tuần hoàn gốc của fx-880BTG, bổ sung tính năng mở rộng của dự án: Hình học, cực trị bậc 3, FACT trong FORMAT và Solver.',
       open880Plus: 'Mở 880 Plus',
       sub580: 'ClassWiz Phổ Thông',
       tagNewest: 'Mới nhất',
       tagClassic: 'Quen thuộc',
-      look880: 'Vỏ xám nhám • 12 ứng dụng • Bảng tuần hoàn 118 nguyên tố',
+      look880: 'Vỏ xám nhám • 13 ứng dụng (có Hộp Toán) • Bảng tuần hoàn 118',
       look580: 'Vỏ đen carbon vân caro • Phím chữ nhật • D-pad bạc • Phím =',
-      desc880: 'Giao diện fx-880BTG xám chuẩn đủ 12 ứng dụng + Bảng tuần hoàn 118 nguyên tố & hàm AtWt() trong CATALOG (ẩn Hộp Toán).',
+      desc880: 'Đủ 13 ứng dụng chuẩn tài liệu Casio fx-880BTG (gồm Hộp Toán 4 chế độ) cùng Bảng tuần hoàn 118 nguyên tố & AtWt() trong CATALOG.',
       desc580: 'Đầy đủ 12 chế độ MENU (1–9, A–C) chuẩn Casio fx-580VN X ngoài đời với phím OPTN, CALC, S⇔D, ENG, M+/M−, FACT, 42 hằng số vật lý và 16 cặp đổi đơn vị CONV.',
       open880: 'Mở fx-880BTG',
       open580: 'Mở fx-580VN X',
@@ -1460,10 +1515,11 @@
         table: ['Bảng f, g', 'f(x), g(x) theo bước'],
         eq: ['PT / Hệ PT', 'Hệ 2–4 ẩn, PT 2–4, Solver'],
         ineq: ['Bất PT', 'Bậc 2–4 (>, ≥, <, ≤)'],
+        verify: ['Kiểm chứng', 'TRUE / FALSE (=, ≠, <, ≤, >, ≥)'],
         ratio: ['Tỉ lệ thức', 'a:b = x:d | c:x'],
         sheet: ['Bảng tính', 'Ô A1..C4, SUM/AVG'],
         mathbox: ['Hộp Toán', 'Xúc xắc, Đồng xu, Trục số, Tròn'],
-        geometry: ['Hình học', 'Tam giác, Đường tròn']
+        geometry: ['Hình học (MR)', 'Mở rộng: Tam giác, Đường tròn']
       },
       lcd: {
         simulEq: 'Hệ phương trình',
@@ -1542,7 +1598,9 @@
         mbRel: 'Tỉ lệ',
         mbTotal: 'Tổng',
         mbTypeLbl: 'Dạng',
-        geoTitle: 'Hình học',
+        verifyTitle: 'KIỂM CHỨNG (VERIFY)',
+        verifyBtn: 'Kiểm tra',
+        geoTitle: 'Hình học (Mở rộng)',
         geoTri: 'Tam giác',
         geoCircle: 'Đường tròn',
         geoTriSSS: '3 cạnh (SSS)',
@@ -1565,10 +1623,10 @@
       chooseCalc: 'Choose Your Calculator',
       chooseSub: 'Pick a model to start. Next time the app opens, it will launch your selected or default calculator automatically.',
       sub880: 'Standard Edition',
-      sub880Plus: 'Plus Edition (Full Features)',
+      sub880Plus: 'Custom Extended Edition',
       tagStd: 'Standard',
-      look880Plus: '14 apps • Geometry • Math Box • Cubic Extrema • FACT',
-      desc880Plus: 'Full 14-app edition: adds Geometry (Triangle & Circle), 4-mode Math Box, Cubic Extrema, Prime Factor (FACT) in FORMAT & Solver (Periodic Table hidden per real Plus).',
+      look880Plus: '13 original apps + Geometry (Extended) • Cubic Extrema • FACT',
+      desc880Plus: 'Keeps all 13 original fx-880BTG apps & Periodic Table, adding custom project extensions: Geometry, Cubic Extrema, FACT in FORMAT & Solver.',
       open880Plus: 'Open 880 Plus',
       sub580: 'Classic ClassWiz',
       tagNewest: 'Latest',
@@ -1640,10 +1698,11 @@
         table: ['Table', 'f(x), g(x) by step'],
         eq: ['Equation', '2–4 sys, Deg 2–4, Solver'],
         ineq: ['Inequality', 'Deg 2–4 (>, ≥, <, ≤)'],
+        verify: ['Verify', 'TRUE / FALSE (=, ≠, <, ≤, >, ≥)'],
         ratio: ['Ratio', 'a:b = x:d | c:x'],
         sheet: ['Spreadsheet', 'A1..C4, SUM/AVG'],
         mathbox: ['Math Box', 'Dice, Coin, Line, Circle'],
-        geometry: ['Geometry', 'Triangle, Circle']
+        geometry: ['Geometry (Ext)', 'Extended: Triangle, Circle']
       },
       lcd: {
         simulEq: 'Simul Equation',
@@ -1722,7 +1781,9 @@
         mbRel: 'Rel',
         mbTotal: 'Total',
         mbTypeLbl: 'Type',
-        geoTitle: 'Geometry',
+        verifyTitle: 'VERIFY (TRUE / FALSE)',
+        verifyBtn: 'Check',
+        geoTitle: 'Geometry (Extended)',
         geoTri: 'Triangle',
         geoCircle: 'Circle',
         geoTriSSS: '3 Sides (SSS)',
@@ -1755,26 +1816,25 @@
     matrix:  '<svg class="lcd-svg" viewBox="0 0 24 24"><path d="M7 4H4v16h3M17 4h3v16h-3"/><circle cx="9.5" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="9" r="1.25" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.5" cy="15" r="1.25" fill="currentColor" stroke="none"/></svg>',
     vector:  '<svg class="lcd-svg" viewBox="0 0 24 24"><path d="M5 19L18 6M11 6h7v7"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>',
     base:    '<svg class="lcd-svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6.5" y="8.5" width="4" height="7" rx="1.5"/><path d="M14.5 9.5l1.5-1v7M14 15.5h4"/></svg>',
-    geometry:'<svg class="lcd-svg" viewBox="0 0 24 24"><polygon points="12,4 3.5,19 20.5,19"/><path d="M12,4 L12,19" stroke-dasharray="2 2"/><path d="M9.5,19 A2.5,2.5 0 0 1 12,16.5"/></svg>'
+    geometry:'<svg class="lcd-svg" viewBox="0 0 24 24"><polygon points="12,4 3.5,19 20.5,19"/><path d="M12,4 L12,19" stroke-dasharray="2 2"/><path d="M9.5,19 A2.5,2.5 0 0 1 12,16.5"/></svg>',
+    verify:  '<svg class="lcd-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.8L16.5 9.5"/></svg>'
   };
 
   // Authentic mode orders per hardware model
+  // Official Casio fx-880BTG: exact 13 apps per Casio manual (including Math Box)
   const APPS_880_STD = [
-    { id: 'calc', ico: APP_ICONS.calc }, { id: 'cmplx', ico: APP_ICONS.cmplx },
-    { id: 'stat', ico: APP_ICONS.stat }, { id: 'dist', ico: APP_ICONS.dist },
-    { id: 'sheet', ico: APP_ICONS.sheet }, { id: 'table', ico: APP_ICONS.table },
-    { id: 'eq', ico: APP_ICONS.eq }, { id: 'ineq', ico: APP_ICONS.ineq },
-    { id: 'ratio', ico: APP_ICONS.ratio }, { id: 'matrix', ico: APP_ICONS.matrix },
-    { id: 'vector', ico: APP_ICONS.vector }, { id: 'base', ico: APP_ICONS.base }
+    { id: 'calc', ico: APP_ICONS.calc }, { id: 'stat', ico: APP_ICONS.stat },
+    { id: 'dist', ico: APP_ICONS.dist }, { id: 'sheet', ico: APP_ICONS.sheet },
+    { id: 'table', ico: APP_ICONS.table }, { id: 'eq', ico: APP_ICONS.eq },
+    { id: 'ineq', ico: APP_ICONS.ineq }, { id: 'cmplx', ico: APP_ICONS.cmplx },
+    { id: 'base', ico: APP_ICONS.base }, { id: 'matrix', ico: APP_ICONS.matrix },
+    { id: 'vector', ico: APP_ICONS.vector }, { id: 'ratio', ico: APP_ICONS.ratio },
+    { id: 'mathbox', ico: APP_ICONS.mathbox }
   ];
+  // Custom Extended fx-880BTG Plus: all 13 original apps + Geometry (extended)
   const APPS_880_PLUS = [
-    { id: 'calc', ico: APP_ICONS.calc }, { id: 'cmplx', ico: APP_ICONS.cmplx },
-    { id: 'stat', ico: APP_ICONS.stat }, { id: 'dist', ico: APP_ICONS.dist },
-    { id: 'sheet', ico: APP_ICONS.sheet }, { id: 'table', ico: APP_ICONS.table },
-    { id: 'eq', ico: APP_ICONS.eq }, { id: 'ineq', ico: APP_ICONS.ineq },
-    { id: 'ratio', ico: APP_ICONS.ratio }, { id: 'mathbox', ico: APP_ICONS.mathbox },
-    { id: 'matrix', ico: APP_ICONS.matrix }, { id: 'vector', ico: APP_ICONS.vector },
-    { id: 'base', ico: APP_ICONS.base }, { id: 'geometry', ico: APP_ICONS.geometry }
+    ...APPS_880_STD,
+    { id: 'geometry', ico: APP_ICONS.geometry, ext: true }
   ];
   const APPS_880 = APPS_880_PLUS;
   function getActiveApps() {
@@ -1805,7 +1865,35 @@
         ['Chia có dư ÷R', '÷R']
       ];
     }
-    // 880 Plus & 580VN X: no Periodic Table in CATALOG
+    if (state.model === 'fx880plus') {
+      return isEn ? [
+        ['Periodic Table (118)', '__ACT__:open_ptable'],
+        ['Atomic Weight AtWt(Z)', 'AtWt('],
+        ...CATALOG_ITEMS
+      ] : [
+        ['Bảng tuần hoàn (118)', '__ACT__:open_ptable'],
+        ['Nguyên tử khối AtWt(Z)', 'AtWt('],
+        ['Tích phân ∫(f,a,b)', 'int('],
+        ['Đạo hàm d/dx(f,x₀)', 'ddx('],
+        ['Tổng Σ(f,a,b)', 'sum('],
+        ['Tích Π(f,a,b)', 'prod('],
+        ['Môđun / Trị tuyệt đối Abs', 'abs('],
+        ['Acgumen Arg(z)', 'arg('],
+        ['Số phức liên hợp Conjg', 'conj('],
+        ['Số phức ▶r∠θ', '__ACT__:cmplx_toggle'],
+        ['Ma trận (Det/Nghịch đảo/Chuyển vị)', '__ACT__:app:matrix'],
+        ['Vectơ (Vô hướng/Có hướng/Góc)', '__ACT__:app:vector'],
+        ['Giải PT (Solver)', '__ACT__:open_solver'],
+        ['Thừa số nguyên tố FACT', '__ACT__:run_fact'],
+        ['Ước chung lớn nhất GCD', 'gcd('],
+        ['Bội chung nhỏ nhất LCM', 'lcm('],
+        ['Tọa độ cực Pol(x,y)', 'pol('],
+        ['Tọa độ vuông góc Rec(r,θ)', 'rec('],
+        ['Căn bậc n: nroot(n,x)', 'nroot('],
+        ['Chia có dư ÷R', '÷R']
+      ];
+    }
+    // fx-580VN X: OPTN / Catalog items (no Periodic Table)
     return isEn ? CATALOG_ITEMS : [
       ['Tích phân ∫(f,a,b)', 'int('],
       ['Đạo hàm d/dx(f,x₀)', 'ddx('],
@@ -1827,13 +1915,14 @@
       ['Chia có dư ÷R', '÷R']
     ];
   }
+  // Official Casio fx-580VN X: exact 12 modes (1-9, A-C) — Verify at B, Ratio at C, no Spreadsheet
   const APPS_580 = [
     { id: 'calc', key: '1', ico: APP_ICONS.calc }, { id: 'cmplx', key: '2', ico: APP_ICONS.cmplx },
     { id: 'base', key: '3', ico: APP_ICONS.base }, { id: 'matrix', key: '4', ico: APP_ICONS.matrix },
     { id: 'vector', key: '5', ico: APP_ICONS.vector }, { id: 'stat', key: '6', ico: APP_ICONS.stat },
     { id: 'dist', key: '7', ico: APP_ICONS.dist }, { id: 'table', key: '8', ico: APP_ICONS.table },
     { id: 'eq', key: '9', ico: APP_ICONS.eq }, { id: 'ineq', key: 'A', ico: APP_ICONS.ineq },
-    { id: 'ratio', key: 'B', ico: APP_ICONS.ratio }, { id: 'sheet', key: 'C', ico: APP_ICONS.sheet }
+    { id: 'verify', key: 'B', ico: APP_ICONS.verify }, { id: 'ratio', key: 'C', ico: APP_ICONS.ratio }
   ];
 
   const prefs = {
@@ -2249,6 +2338,13 @@
       }
       if (ch === 'π') { tokens.push({ t: 'id', v: 'pi' }); i++; continue; }
       if (ch === '∠') { tokens.push({ t: 'op', v: '∠' }); i++; continue; }
+      if ((ch === 'P' || ch === 'C') && !(i + 1 < expr.length && /[a-zA-Z_]/.test(expr[i + 1]))) {
+        const prevTk = tokens[tokens.length - 1];
+        const nextCh = expr[i + 1] || '';
+        if (prevTk && (prevTk.t === 'num' || prevTk.t === ')' || prevTk.t === 'id') && (/[0-9(+-π\s]/.test(nextCh))) {
+          tokens.push({ t: 'op', v: ch }); i++; continue;
+        }
+      }
       if (/[a-zA-Z_]/.test(ch)) {
         let id = ''; while (i < expr.length && /[a-zA-Z0-9_]/.test(expr[i])) id += expr[i++];
         if (id === 'P' || id === 'C') tokens.push({ t: 'op', v: id }); else tokens.push({ t: 'id', v: id });
@@ -2717,7 +2813,148 @@
     try { return evalExpression(formula, {}, false, 'DEG', {}); } catch (_) { return NaN; }
   }
 
-  const RAD_SVG = '<svg class="mp-rad-svg" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M1 12 L4 18 L9 2"/></svg>';
+  // =========================================================================
+  // AUTHENTIC CASIO CLASSWIZ DOT-MATRIX GLYPH ENGINE (6x9 / 7x10 PIXEL ROM)
+  // =========================================================================
+  const RAD_SVG = '<svg class="mp-rad-svg" viewBox="0 0 7 12" preserveAspectRatio="none" shape-rendering="crispEdges"><rect x="0" y="6" width="1" height="1" fill="currentColor"/><rect x="1" y="6" width="1" height="2" fill="currentColor"/><rect x="2" y="8" width="1" height="3" fill="currentColor"/><rect x="3" y="9" width="1" height="3" fill="currentColor"/><rect x="4" y="6" width="1" height="4" fill="currentColor"/><rect x="5" y="3" width="1" height="4" fill="currentColor"/><rect x="6" y="0" width="1" height="4" fill="currentColor"/></svg>';
+  const INT_SVG = '<svg class="dm-g-tall" viewBox="0 0 6 14" shape-rendering="crispEdges"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="2"/><rect x="2" y="3" width="1" height="8"/><rect x="1" y="11" width="1" height="2"/><rect x="0" y="13" width="2" height="1"/></svg>';
+  const SUM_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="0" y="10" width="7" height="1"/></svg>';
+  const PROD_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="1" y="1" width="1" height="10"/><rect x="5" y="1" width="1" height="10"/></svg>';
+
+  const CASIO_DOT_GLYPHS = {
+    '0': ['.####.','##..##','##..##','##..##','##..##','##..##','##..##','##..##','.####.'],
+    '1': ['..##..','.###..','..##..','..##..','..##..','..##..','..##..','..##..','.####.'],
+    '2': ['.####.','##..##','....##','...##.','..##..','.##...','##....','##....','######'],
+    '3': ['.####.','##..##','....##','..###.','....##','....##','....##','##..##','.####.'],
+    '4': ['...##.','..###.','.##.##','##..##','##..##','######','....##','....##','....##'],
+    '5': ['######','##....','##....','#####.','....##','....##','....##','##..##','.####.'],
+    '6': ['.####.','##..##','##....','#####.','##..##','##..##','##..##','##..##','.####.'],
+    '7': ['######','##..##','....##','...##.','..##..','..##..','.##...','.##...','.##...'],
+    '8': ['.####.','##..##','##..##','.####.','##..##','##..##','##..##','##..##','.####.'],
+    '9': ['.####.','##..##','##..##','##..##','.#####','....##','....##','##..##','.####.'],
+    '+': ['......','......','..##..','..##..','######','..##..','..##..','......','......'],
+    '-': ['......','......','......','......','######','......','......','......','......'],
+    '−': ['......','......','......','......','######','......','......','......','......'],
+    '×': ['......','......','##..##','.##.##','..##..','.##.##','##..##','......','......'],
+    '*': ['......','......','##..##','.##.##','..##..','.##.##','##..##','......','......'],
+    '÷': ['......','..##..','..##..','......','######','......','..##..','..##..','......'],
+    '=': ['......','......','......','######','......','######','......','......','......'],
+    '≠': ['......','....#.','...#..','######','..#...','######','.#....','......','......'],
+    '<': ['......','....#.','...#..','..#...','.#....','..#...','...#..','....#.','......'],
+    '>': ['......','.#....','..#...','...#..','....#.','...#..','..#...','.#....','......'],
+    '≤': ['....#.','...#..','..#...','.#....','..#...','...#..','....#.','######','......'],
+    '≥': ['.#....','..#...','...#..','....#.','...#..','..#...','.#....','######','......'],
+    '(': ['..#','.#.','#..','#..','#..','#..','#..','.#.','..#'],
+    ')': ['#..','.#.','..#','..#','..#','..#','..#','.#.','#..'],
+    '[': ['###','#..','#..','#..','#..','#..','#..','#..','###'],
+    ']': ['###','..#','..#','..#','..#','..#','..#','..#','###'],
+    '.': ['..','..','..','..','..','..','..','##','##'],
+    ',': ['..','..','..','..','..','..','.#','.#','#.'],
+    ':': ['..','..','##','##','..','..','##','##','..'],
+    '!': ['##','##','##','##','##','##','..','##','##'],
+    '%': ['##...#','##..#.','...#..','..#...','.#....','#..##.','...##.','......','......'],
+    '/': ['....#','....#','...#.','..#..','..#..','.#...','.#...','#....','#....'],
+    '^': ['..#..','.#.#.','#...#','.....','.....','.....','.....','.....','.....'],
+    '°': ['.###.','#...#','#...#','.###.','.....','.....','.....','.....','.....'],
+    '′': ['.#','.#','#.','..','..','..','..','..','..'],
+    '″': ['.#.#','.#.#','#.#.','....','....','....','....','....','....'],
+    'π': ['......','......','######','.#..#.','.#..#.','.#..#.','.#..#.','.#..#.','#...##'],
+    '∠': ['.....','....#','...#.','..#..','.#...','#....','#####','.....','.....'],
+    '∞': ['.......','.......','.###.##','#..#..#','#..#..#','##.###.','.......','.......','.......'],
+    '⌟': ['.....','.....','.....','....#','....#','....#','....#','#####','.....'],
+    'x': ['......','......','......','.#..#.','..##..','..##..','.##.#.','#...#.','......'],
+    'y': ['......','......','......','#...#.','#...#.','.#.#..','..#...','.#....','#.....'],
+    'z': ['......','......','......','#####.','...#..','..#...','.#....','#####.','......'],
+    'i': ['..#.','....','.##.','..#.','..#.','..#.','..#.','.###','....'],
+    'e': ['.....','.....','.....','.###.','#...#','#####','#....','.####','.....'],
+    'a': ['.....','.....','.....','.###.','....#','.####','#...#','.####','.....'],
+    'b': ['#....','#....','#....','####.','#...#','#...#','#...#','####.','.....'],
+    'c': ['.....','.....','.....','.####','#....','#....','#....','.####','.....'],
+    'd': ['....#','....#','....#','.####','#...#','#...#','#...#','.####','.....'],
+    'f': ['..###','.#...','.#...','####.','.#...','.#...','.#...','.#...','.....'],
+    'g': ['.....','.....','.....','.####','#...#','#...#','.####','....#','.###.'],
+    'h': ['#....','#....','#....','####.','#...#','#...#','#...#','#...#','.....'],
+    'j': ['...#.','.....','...#.','...#.','...#.','...#.','#..#.','.##..','.....'],
+    'k': ['#....','#....','#..#.','#.#..','##...','#.#..','#..#.','#...#','.....'],
+    'l': ['##.','.#.','.#.','.#.','.#.','.#.','.#.','###','...'],
+    'm': ['.......','.......','.......','##.#.#.','#..#..#','#..#..#','#..#..#','#..#..#','.......'],
+    'n': ['.....','.....','.....','####.','#...#','#...#','#...#','#...#','.....'],
+    'o': ['.....','.....','.....','.###.','#...#','#...#','#...#','.###.','.....'],
+    'p': ['.....','.....','.....','####.','#...#','#...#','####.','#....','#....'],
+    'q': ['.....','.....','.....','.####','#...#','#...#','.####','....#','....#'],
+    'r': ['.....','.....','.....','#.##.','##..#','#....','#....','#....','.....'],
+    's': ['.....','.....','.....','.####','#....','.###.','....#','####.','.....'],
+    't': ['.#...','.#...','####.','.#...','.#...','.#...','.#..#','..##.','.....'],
+    'u': ['.....','.....','.....','#...#','#...#','#...#','#...#','.####','.....'],
+    'v': ['.....','.....','.....','#...#','#...#','.#.#.','.#.#.','..#..','.....'],
+    'w': ['.......','.......','.......','#.....#','#..#..#','#..#..#','.#.#.#.','..#.#..','.......'],
+    'A': ['..##..','.#..#.','#....#','#....#','######','#....#','#....#','#....#','......'],
+    'B': ['#####.','#....#','#....#','#####.','#....#','#....#','#....#','#####.','......'],
+    'C': ['.####.','#....#','#.....','#.....','#.....','#.....','#....#','.####.','......'],
+    'D': ['####..','#...#.','#....#','#....#','#....#','#....#','#...#.','####..','......'],
+    'E': ['######','#.....','#.....','#####.','#.....','#.....','#.....','######','......'],
+    'F': ['######','#.....','#.....','#####.','#.....','#.....','#.....','#.....','......'],
+    'G': ['.####.','#....#','#.....','#..###','#....#','#....#','#....#','.####.','......'],
+    'H': ['#....#','#....#','#....#','######','#....#','#....#','#....#','#....#','......'],
+    'I': ['###','.#.','.#.','.#.','.#.','.#.','.#.','###','...'],
+    'J': ['..####','....#.','....#.','....#.','....#.','#...#.','#...#.','.###..','......'],
+    'K': ['#...#.','#..#..','#.#...','##....','#.#...','#..#..','#...#.','#....#','......'],
+    'L': ['#.....','#.....','#.....','#.....','#.....','#.....','#.....','######','......'],
+    'M': ['#.....#','##...##','#.#.#.#','#..#..#','#.....#','#.....#','#.....#','#.....#','.......'],
+    'N': ['#....#','##...#','#.#..#','#..#.#','#...##','#....#','#....#','#....#','......'],
+    'O': ['.####.','#....#','#....#','#....#','#....#','#....#','#....#','.####.','......'],
+    'P': ['#####.','#....#','#....#','#####.','#.....','#.....','#.....','#.....','......'],
+    'Q': ['.####.','#....#','#....#','#....#','#....#','#.#..#','#..#.#','.###.#','......'],
+    'R': ['#####.','#....#','#....#','#####.','#..#..','#...#.','#....#','#....#','......'],
+    'S': ['.####.','#....#','#.....','.####.','.....#','.....#','#....#','.####.','......'],
+    'T': ['######','..##..','..##..','..##..','..##..','..##..','..##..','..##..','......'],
+    'U': ['#....#','#....#','#....#','#....#','#....#','#....#','#....#','.####.','......'],
+    'V': ['#....#','#....#','#....#','#....#','.#..#.','.#..#.','..##..','..##..','......'],
+    'W': ['#.....#','#.....#','#.....#','#..#..#','#..#..#','#.#.#.#','##...##','#.....#','.......'],
+    'X': ['#....#','.#..#.','..##..','..##..','..##..','.#..#.','#....#','#....#','......'],
+    'Y': ['#....#','.#..#.','..##..','..##..','..##..','..##..','..##..','..##..','......'],
+    'Z': ['######','....#.','...#..','..#...','.#....','#.....','#.....','######','......']
+  };
+
+  const _dmGlyphCache = Object.create(null);
+  function isDotMatrixMode() { return !prefs || prefs.uiFont === 'pixel'; }
+
+  function dmChar(ch) {
+    if (ch === ' ') return '<span class="dm-sp"></span>';
+    if (!isDotMatrixMode()) return escapeHtml(ch);
+    const map = CASIO_DOT_GLYPHS[ch];
+    if (!map) return escapeHtml(ch);
+    if (_dmGlyphCache[ch]) return _dmGlyphCache[ch];
+    const h = map.length, w = map[0].length;
+    let rects = '';
+    for (let r = 0; r < h; r++) {
+      const row = map[r];
+      for (let c = 0; c < w; c++) {
+        if (row[c] === '#') rects += `<rect x="${c}" y="${r}" width="0.88" height="0.88"/>`;
+      }
+    }
+    const svg = `<svg class="dm-g" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+    _dmGlyphCache[ch] = svg;
+    return svg;
+  }
+
+  function dmText(str) {
+    const s = String(str ?? '');
+    if (!isDotMatrixMode()) return escapeHtml(s);
+    let out = '';
+    for (let i = 0; i < s.length; i++) out += dmChar(s[i]);
+    return out;
+  }
+
+  function dmHtml(html) {
+    const s = String(html ?? '');
+    if (!isDotMatrixMode()) return s;
+    // Convert text nodes outside HTML tags/entities into crisp Casio dot-matrix SVG glyphs
+    return s.replace(/(<[^>]+>|&[a-zA-Z0-9#]+;)|([^<&]+)/g, (m, tagOrEnt, txt) => {
+      if (tagOrEnt) return tagOrEnt;
+      return dmText(txt);
+    });
+  }
   const CURSOR_MARK = '\uE000';
   const BOX_HTML = '<span class="mp-box" aria-hidden="true">▭</span>';
 
@@ -2790,17 +3027,17 @@
           out += `<span class="mp-sqrt"><span class="mp-rad-idx">${renderSlot(idxS)}</span>${RAD_SVG}<span class="mp-rad-body">${renderSlot(bodyS)}</span></span>`;
         } else if (fn === 'logb') {
           const [baseS = '', argS = ''] = splitTopArgs(inner);
-          out += `log<sub class="mp-sub">${renderSlot(baseS)}</sub>(${renderSlot(argS)})`;
+          out += `${dmText('log')}<sub class="mp-sub">${renderSlot(baseS)}</sub>${dmChar('(')}${renderSlot(argS)}${dmChar(')')}`;
         } else if (fn === 'int') {
           const [bodyS = '', loS = '', hiS = ''] = splitTopArgs(inner);
-          out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">∫</span><span class="mp-bigop-lim">${renderSlot(loS)}</span></span><span>(${renderSlot(bodyS)})dx</span></span>`;
+          out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${isDotMatrixMode() ? INT_SVG : '∫'}</span><span class="mp-bigop-lim">${renderSlot(loS)}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmText(')dx')}</span></span>`;
         } else if (fn === 'ddx') {
           const [bodyS = '', ptS = ''] = splitTopArgs(inner);
-          out += `<span class="mp-bigop"><span class="mp-frac"><span class="mp-num">d</span><span class="mp-den">dx</span></span><span>(${renderSlot(bodyS)})</span><span class="mp-ddx-bar">x=${renderSlot(ptS)}</span></span>`;
+          out += `<span class="mp-bigop"><span class="mp-frac"><span class="mp-num">${dmChar('d')}</span><span class="mp-den">${dmText('dx')}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmChar(')')}</span><span class="mp-ddx-bar">${dmText('x=')}${renderSlot(ptS)}</span></span>`;
         } else if (fn === 'sum' || fn === 'prod') {
-          const sym = fn === 'sum' ? 'Σ' : 'Π';
+          const sym = fn === 'sum' ? (isDotMatrixMode() ? SUM_SVG : 'Σ') : (isDotMatrixMode() ? PROD_SVG : 'Π');
           const [bodyS = '', loS = '', hiS = ''] = splitTopArgs(inner);
-          out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${sym}</span><span class="mp-bigop-lim">x=${renderSlot(loS)}</span></span><span>(${renderSlot(bodyS)})</span></span>`;
+          out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${sym}</span><span class="mp-bigop-lim">${dmText('x=')}${renderSlot(loS)}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmChar(')')}</span></span>`;
         }
         i = nextI;
         continue;
@@ -2856,21 +3093,33 @@
         }
       }
 
-      // Regular character
+      // Regular character rendered via Casio Dot-Matrix Glyph Engine
       const ch = src[i];
-      if (ch === '*') out += '×';
-      else if (ch === '-') out += '−';
-      else out += escapeHtml(ch);
+      if (ch === '*') out += dmChar('×');
+      else if (ch === '-') out += dmChar('−');
+      else out += dmChar(ch);
       i++;
     }
     return out;
   }
 
+  function renderLineMode(str) {
+    let out = '';
+    const norm = str.replace(/sqrt\(/g, '√(').replace(/\*/g, '×').replace(/-/g, '−').replace(/\//g, '⌟');
+    for (let i = 0; i < norm.length; i++) {
+      if (norm[i] === CURSOR_MARK) out += '<span class="lcd-cursor"></span>';
+      else out += dmChar(norm[i]);
+    }
+    return out;
+  }
+
   function renderMathPrint(raw, cursorPos = null) {
-    if (cursorPos === null || cursorPos === undefined) return renderMathNode(String(raw || ''));
     const str = String(raw || '');
-    const c = Math.max(0, Math.min(cursorPos, str.length));
-    return renderMathNode(str.slice(0, c) + CURSOR_MARK + str.slice(c));
+    const withCur = (cursorPos === null || cursorPos === undefined)
+      ? str
+      : (str.slice(0, Math.max(0, Math.min(cursorPos, str.length))) + CURSOR_MARK + str.slice(Math.max(0, Math.min(cursorPos, str.length))));
+    if (state && state.ioMode && state.ioMode.startsWith('line')) return renderLineMode(withCur);
+    return renderMathNode(withCur);
   }
 
   /* =========================================================================
@@ -2920,6 +3169,7 @@
     eqCat: 'sim', eqType: 'poly2', eqFields: [], eqStep: 0, eqResults: [], eqResDec: false, solverExpr: 'x^2-5*x+6=0',
     ineqDeg: 2, ineqOp: '>', ineqCoeffs: ['1', '-5', '6', '0', '0'], ineqCur: 0, ineqOut: '',
     ratioMode: 'x_num', ratioVals: ['3', '4', '20'], ratioOut: '',
+    verifyLhs: '2+3×4', verifyOp: '=', verifyRhs: '14', verifyOut: '',
     tblF: 'x^2-2*x-3', tblG: '2*x+1', tblStart: '-2', tblEnd: '4', tblStep: '1', tblCur: 0, tblRows: [], tblPage: 0,
     matSize: 2, matA: [[1, 2], [3, 4]], matB: [[2, 0], [1, 2]], matOut: '',
     vecDim: 3, vecA: [1, 2, 3], vecB: [4, -5, 6], vecOut: '',
@@ -2942,7 +3192,8 @@
       Object.entries(state.vars).forEach(([k, v]) => { plainVars[k] = v instanceof Complex ? { _re: v.re, _im: v.im } : v; });
       storage.set(sessionKey(), JSON.stringify({
         expr: state.expr, lastDisp: state.lastDisp, lastRaw: state.lastRaw instanceof Complex ? { _re: state.lastRaw.re, _im: state.lastRaw.im } : state.lastRaw,
-        history: state.history.slice(0, 20), vars: plainVars, angle: state.angle, fmt: state.fmt
+        preAns: state.preAns instanceof Complex ? { _re: state.preAns.re, _im: state.preAns.im } : state.preAns,
+        history: state.history.slice(0, 20), vars: plainVars, angle: state.angle, fmt: state.fmt, ioMode: state.ioMode
       }));
     } catch (_) {}
   }
@@ -2963,8 +3214,11 @@
         if (v && typeof v === 'object' && '_re' in v) state.vars[k] = new Complex(v._re, v._im);
         else if (typeof v === 'number') state.vars[k] = v;
       });
+      if (d.preAns && typeof d.preAns === 'object' && '_re' in d.preAns) state.preAns = new Complex(d.preAns._re, d.preAns._im);
+      else if (typeof d.preAns === 'number') state.preAns = d.preAns;
       if (d.angle) state.angle = d.angle;
       if (d.fmt) state.fmt = d.fmt;
+      if (d.ioMode === 'math' || d.ioMode === 'line') state.ioMode = d.ioMode;
     } catch (_) {}
   }
 
@@ -3007,16 +3261,16 @@
       const svgPgUp = '<svg class="k-svg-pg" viewBox="0 0 24 24"><path d="M6 12.5l6-5.5 6 5.5"/><path d="M6 18.5l6-5.5 6 5.5"/></svg>';
       const svgPgDn = '<svg class="k-svg-pg" viewBox="0 0 24 24"><path d="M6 6.5l6 5.5 6-5.5"/><path d="M6 12.5l6 5.5 6-5.5"/></svg>';
       const svgShift = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 4.5 5.5 11.5h4.2V19.5h4.6v-8h4.2z" fill="currentColor" stroke="none"/></svg>';
-      const svgVar = '<svg class="k-svg" viewBox="0 0 32 20"><path d="M3 7.5h6M6.8 5.2L9.2 7.5 6.8 9.8" stroke-width="1.5"/><path d="M9.2 13h-6M5.4 10.7L3 13l2.4 2.3" stroke-width="1.5"/><rect x="13" y="4" width="15" height="12" rx="1.5" stroke-width="1.5"/><text x="20.5" y="13.5" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11.5" fill="currentColor" stroke="none">x</text></svg>';
-      const svgCat = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2.5 6.5A2.5 2.5 0 0 1 5 4h7v15.5H5a2.5 2.5 0 0 0-2.5 2z"/><path d="M21.5 6.5A2.5 2.5 0 0 0 19 4h-7v15.5h7a2.5 2.5 0 0 1 2.5 2z"/></svg>';
-      const svgTools = '<svg class="k-svg" viewBox="0 0 30 16"><circle cx="7" cy="8" r="2.7" stroke-width="1.8"/><circle cx="15" cy="8" r="2.7" stroke-width="1.8"/><circle cx="23" cy="8" r="2.7" stroke-width="1.8"/></svg>';
-      const svgFrac = '<svg class="k-svg" viewBox="0 0 24 20"><rect x="8.5" y="1.5" width="7" height="5.5" rx="0.6" fill="currentColor" stroke="none"/><line x1="5" y1="10" x2="19" y2="10" stroke-width="1.8"/><rect x="8.5" y="12.8" width="7" height="5.5" rx="0.6" stroke-width="1.4"/></svg>';
-      const svgSqrt = '<svg class="k-svg" viewBox="0 0 26 20"><path d="M3 11.5h2.5l2.5 5.5 3.5-12.5h11.5" stroke-width="1.7"/><rect x="13" y="8" width="7.5" height="7.5" rx="0.6" fill="currentColor" stroke="none"/></svg>';
-      const svgPow = '<svg class="k-svg" viewBox="0 0 26 20"><rect x="5" y="8.5" width="8.5" height="8.5" rx="0.6" fill="currentColor" stroke="none"/><rect x="15.2" y="2.8" width="5.6" height="5.6" rx="0.5" stroke-width="1.4"/></svg>';
-      const svgSq = '<svg class="k-svg" viewBox="0 0 26 20"><rect x="5" y="8.5" width="8.5" height="8.5" rx="0.6" fill="currentColor" stroke="none"/><text x="15.5" y="9" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">2</text></svg>';
-      const svgLogB = '<svg class="k-svg" viewBox="0 0 36 20"><text x="1" y="13.5" font-size="10.5" font-weight="800" fill="currentColor" stroke="none">log</text><rect x="18" y="11" width="4.8" height="4.8" rx="0.4" fill="currentColor" stroke="none"/><rect x="24.5" y="5.5" width="7.2" height="9" rx="0.6" stroke-width="1.4"/></svg>';
-      const svgDel = '<svg class="k-svg-del" viewBox="0 0 28 18"><path d="M9.5 2.5h15a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-15L3 9z" fill="currentColor" stroke="none"/><path d="M14 6.2l5.6 5.6M19.6 6.2L14 11.8" stroke="#f8fafc" stroke-width="2.1"/></svg>';
-      const svgFmt = '<svg class="k-svg-fmt" viewBox="0 0 54 30"><path d="M12 8.5A17 17 0 0 1 41 7.5" stroke-width="1.6"/><path d="M38.5 4.8l3.5 2.8-3.8 1.6" stroke-width="1.5"/><text x="27" y="18.2" text-anchor="middle" font-size="9.4" font-weight="900" letter-spacing="-0.2" fill="currentColor" stroke="none">FORMAT</text><path d="M42 21.5A17 17 0 0 1 13 22.5" stroke-width="1.6"/><path d="M15.5 25.2L12 22.4l3.8-1.6" stroke-width="1.5"/></svg>';
+      const svgVar = '<svg class="k-svg-wide" viewBox="0 0 36 22" preserveAspectRatio="xMidYMid meet"><path d="M3.5 8h6.5M7.6 5.6 10.2 8 7.6 10.4" stroke-width="1.5"/><path d="M10.2 14h-6.5M6.1 11.6 3.5 14l2.6 2.4" stroke-width="1.5"/><rect x="14" y="4.5" width="18" height="13" rx="1.6" stroke-width="1.5"/><text x="23" y="14.5" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11.5" fill="currentColor" stroke="none">x</text></svg>';
+      const svgCat = '<svg class="ico-svg" viewBox="0 0 26 26" preserveAspectRatio="xMidYMid meet"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H13v15.5H5.5A2.5 2.5 0 0 0 3 22.5z"/><path d="M23 7.5A2.5 2.5 0 0 0 20.5 5H13v15.5h7.5a2.5 2.5 0 0 1 2.5 2z"/></svg>';
+      const svgTools = '<svg class="k-svg-wide" viewBox="0 0 34 18" preserveAspectRatio="xMidYMid meet"><circle cx="8" cy="9" r="2.7" stroke-width="1.8"/><circle cx="17" cy="9" r="2.7" stroke-width="1.8"/><circle cx="26" cy="9" r="2.7" stroke-width="1.8"/></svg>';
+      const svgFrac = '<svg class="k-svg" viewBox="0 0 26 22" preserveAspectRatio="xMidYMid meet"><rect x="9.5" y="2" width="7" height="5.5" rx="0.6" fill="currentColor" stroke="none"/><line x1="5.5" y1="11" x2="20.5" y2="11" stroke-width="1.8"/><rect x="9.5" y="14" width="7" height="5.5" rx="0.6" stroke-width="1.5"/></svg>';
+      const svgSqrt = '<svg class="k-svg" viewBox="0 0 28 22" preserveAspectRatio="xMidYMid meet"><path d="M3.5 12.5h2.8l2.6 5.5 3.6-13h12" stroke-width="1.7"/><rect x="14" y="8.8" width="7.5" height="7.5" rx="0.6" fill="currentColor" stroke="none"/></svg>';
+      const svgPow = '<svg class="k-svg" viewBox="0 0 28 22" preserveAspectRatio="xMidYMid meet"><rect x="5.5" y="9.5" width="8.5" height="8.5" rx="0.6" fill="currentColor" stroke="none"/><rect x="16" y="3.2" width="5.8" height="5.8" rx="0.5" stroke-width="1.5"/></svg>';
+      const svgSq = '<svg class="k-svg" viewBox="0 0 28 22" preserveAspectRatio="xMidYMid meet"><rect x="5.5" y="9.5" width="8.5" height="8.5" rx="0.6" fill="currentColor" stroke="none"/><text x="16.2" y="10" font-size="9.5" font-weight="800" fill="currentColor" stroke="none">2</text></svg>';
+      const svgLogB = '<svg class="k-svg-wide" viewBox="0 0 40 22" preserveAspectRatio="xMidYMid meet"><text x="1.5" y="14.5" font-size="10.8" font-weight="800" fill="currentColor" stroke="none">log</text><rect x="20" y="12" width="5" height="5" rx="0.4" fill="currentColor" stroke="none"/><rect x="27" y="6" width="7.5" height="9.5" rx="0.6" stroke-width="1.5"/></svg>';
+      const svgDel = '<svg class="k-svg-del" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid meet"><path d="M10 3h15.5A1.5 1.5 0 0 1 27 4.5v11a1.5 1.5 0 0 1-1.5 1.5H10L3.5 10z" fill="currentColor" stroke="none"/><path d="M14.8 7l5.6 6M20.4 7l-5.6 6" stroke="#f8fafc" stroke-width="2.1"/></svg>';
+      const svgFmt = '<svg class="k-svg-fmt" viewBox="0 0 60 36" preserveAspectRatio="xMidYMid meet"><path d="M14 10A18 18 0 0 1 45 9" stroke-width="1.65"/><path d="M42.2 6.2 46 9.2l-4 1.6" stroke-width="1.5"/><text x="30" y="21.4" text-anchor="middle" font-size="9.6" font-weight="900" letter-spacing="-0.2" fill="currentColor" stroke="none">FORMAT</text><path d="M46 26A18 18 0 0 1 15 27" stroke-width="1.65"/><path d="M17.8 29.8 14 26.8l4-1.6" stroke-width="1.5"/></svg>';
       const lblMixFrac = '<svg class="k-svg-sm" viewBox="0 0 20 14"><rect x="1" y="4.5" width="4.5" height="5" fill="currentColor" stroke="none"/><rect x="9.5" y="1" width="4.5" height="4" fill="currentColor" stroke="none"/><line x1="8" y1="6.8" x2="15.5" y2="6.8" stroke-width="1.3"/><rect x="9.5" y="8.5" width="4.5" height="4" stroke-width="1.2"/></svg>';
       const lblNRoot = '<svg class="k-svg-sm" viewBox="0 0 20 14"><rect x="1" y="1.5" width="4" height="4" fill="currentColor" stroke="none"/><path d="M3 8h2l1.8 4.2L9.5 2.5H18" stroke-width="1.4"/><rect x="11" y="5.5" width="5.5" height="5.5" stroke-width="1.2"/></svg>';
       const lblInv = '<svg class="k-svg-sm" viewBox="0 0 20 14"><rect x="1" y="5" width="5.5" height="5.5" fill="currentColor" stroke="none"/><text x="7.5" y="7" font-size="7.5" font-weight="800" fill="currentColor" stroke="none">-1</text></svg>';
@@ -3221,7 +3475,10 @@
     const lcdOv = document.getElementById('lcd-overlay');
     if (state.overlay === 'none') {
       lcdMain.classList.remove('hidden'); lcdOv.classList.add('hidden');
-      document.getElementById('lcd-expr').innerHTML = renderMathPrint(state.expr, state.cursor);
+      const exprEl = document.getElementById('lcd-expr');
+      exprEl.innerHTML = renderMathPrint(state.expr, state.cursor);
+      const curEl = exprEl.querySelector('.lcd-cursor');
+      if (curEl && typeof curEl.scrollIntoView === 'function') curEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       const resEl = document.getElementById('lcd-result');
       let liveHint = '';
       if (!state.justEval && state.expr.trim() && !state.expr.includes('=') && !state.expr.includes('()')) {
@@ -3255,7 +3512,8 @@
           state.lastDisp = cur.text;
           state.lastHtml = cur.html;
           resEl.classList.add('is-preview');
-          if (cur.html) resEl.innerHTML = cur.html; else resEl.textContent = cur.text;
+          const isLineOut = state.ioMode && state.ioMode.startsWith('line');
+          if (cur.html && !isLineOut) resEl.innerHTML = dmHtml(cur.html); else resEl.innerHTML = dmText(isLineOut ? String(cur.text || '').replace(/\//g, '⌟') : cur.text);
           liveHint = prefs.lang === 'vi' ? `${is880Now ? 'EXE' : '='}: Lưu` : `${is880Now ? 'EXE' : '='}: Save`;
         } else {
           state.previewExpr = null;
@@ -3265,7 +3523,8 @@
       } else {
         state.previewExpr = null;
         resEl.classList.remove('is-preview');
-        if (state.lastHtml) resEl.innerHTML = state.lastHtml; else resEl.textContent = state.lastDisp;
+        const isLineOut = state.ioMode && state.ioMode.startsWith('line');
+        if (state.lastHtml && !isLineOut) resEl.innerHTML = dmHtml(state.lastHtml); else resEl.innerHTML = dmText(isLineOut ? String(state.lastDisp || '').replace(/\//g, '⌟') : state.lastDisp);
       }
       document.getElementById('lcd-hint').textContent = state.stoPending ? 'STO → A–F, x, y, z, M' : state.rclPending ? 'RCL → A–F, x, y, z, M' : state.hypMode ? 'hyp → sin/cos/tan' : (liveHint || state.hint);
     } else {
@@ -3822,11 +4081,22 @@
         <div style="font-weight:800;">${escapeHtml(state.distOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'base') {
-      const v = parseInt(state.baseVal, state.baseFrom), ok = Number.isFinite(v);
+      const bc = formatBaseConversions(state.baseVal, state.baseFrom);
       return `<div class="ov-title"><span>${L.baseTitle}</span><span>${[[10,'DEC'],[16,'HEX'],[2,'BIN'],[8,'OCT']].map(([b,l])=>`<button type="button" class="ov-btn ${state.baseFrom===b?'active':''}" data-ov="base_b:${b}">${l}</button>`).join('')}</span></div>
         <div style="display:flex;gap:4px;margin-bottom:3px;"><input id="ov-base-v1" class="ov-input focus" style="flex:1;" value="${escapeHtml(state.baseVal)}" /><input id="ov-base-v2" class="ov-input" style="width:52px;" value="${escapeHtml(state.baseVal2)}" /></div>
-        <div class="ov-grid-2" style="font-weight:800;margin-bottom:3px;"><div>DEC:${ok?v.toString(10):'ERR'}</div><div>HEX:${ok?(v>>>0).toString(16).toUpperCase():'ERR'}</div><div>BIN:${ok?(v>>>0).toString(2):'ERR'}</div><div>OCT:${ok?(v>>>0).toString(8):'ERR'}</div></div>
-        <div style="display:flex;gap:3px;align-items:center;">${['AND','OR','XOR','NOT'].map(o=>`<button type="button" class="ov-btn" data-ov="base_op:${o}">${o}</button>`).join('')}<strong style="margin-left:4px;">${escapeHtml(state.baseOut)}</strong></div>`;
+        <div class="ov-grid-2" style="font-weight:800;margin-bottom:3px;"><div id="base-out-dec">DEC:${bc.dec}</div><div id="base-out-hex">HEX:${bc.hex}</div><div id="base-out-bin">BIN:${bc.bin}</div><div id="base-out-oct">OCT:${bc.oct}</div></div>
+        <div style="display:flex;gap:3px;align-items:center;">${['AND','OR','XOR','NOT'].map(o=>`<button type="button" class="ov-btn" data-ov="base_op:${o}">${o}</button>`).join('')}<strong id="base-out-op" style="margin-left:4px;">${escapeHtml(state.baseOut)}</strong></div>`;
+    }
+    if (state.overlay === 'verify') {
+      const ops = ['=', '≠', '<', '≤', '>', '≥'];
+      return `<div class="ov-title"><span>${L.verifyTitle || 'VERIFY'}</span><button type="button" class="ov-btn active" data-ov="run_verify">${L.verifyBtn || 'Check'}</button></div>
+        <div style="display:flex;gap:2px;margin-bottom:3px;flex-wrap:wrap;">${ops.map(op => `<button type="button" class="ov-btn ${state.verifyOp === op ? 'active' : ''}" data-ov="ver_op:${op}">${op}</button>`).join('')}</div>
+        <div style="display:flex;align-items:center;gap:3px;margin-bottom:3px;">
+          <input id="ov-ver-lhs" class="ov-input focus" style="flex:1;min-width:0;" value="${escapeHtml(state.verifyLhs)}" />
+          <strong style="padding:0 2px;">${escapeHtml(state.verifyOp)}</strong>
+          <input id="ov-ver-rhs" class="ov-input" style="flex:1;min-width:0;" value="${escapeHtml(state.verifyRhs)}" />
+        </div>
+        <div style="font-weight:900;">${escapeHtml(state.verifyOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'sheet') {
       return `<div class="ov-title"><span>${L.sheetTitle} (A1..C4)</span><button type="button" class="ov-btn active" data-ov="run_sheet">${L.recalc}</button></div>
@@ -4020,9 +4290,34 @@
   }
 
   function openApp(id) {
+    if (!getActiveApps().some(a => a.id === id)) return;
     state.app = id; clearMods(); state.stoPending = false; state.rclPending = false; state.ovIdx = 0;
-    const map = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
+    const map = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
     state.overlay = map[id] || 'none';
+    render();
+  }
+
+  function runVerifyCalc() {
+    try {
+      const lv = evalExpression(state.verifyLhs || '0', {}, false, state.angle, state.vars);
+      const rv = evalExpression(state.verifyRhs || '0', {}, false, state.angle, state.vars);
+      if (typeof lv !== 'number' || typeof rv !== 'number' || !Number.isFinite(lv) || !Number.isFinite(rv)) {
+        state.verifyOut = 'Math ERROR';
+      } else {
+        const eps = 1e-10 * Math.max(1, Math.abs(lv), Math.abs(rv));
+        const op = state.verifyOp || '=';
+        let ok = false;
+        if (op === '=') ok = Math.abs(lv - rv) <= eps;
+        else if (op === '≠') ok = Math.abs(lv - rv) > eps;
+        else if (op === '<') ok = lv < rv - eps;
+        else if (op === '≤') ok = lv <= rv + eps;
+        else if (op === '>') ok = lv > rv + eps;
+        else if (op === '≥') ok = lv >= rv - eps;
+        state.verifyOut = `${ok ? 'TRUE' : 'FALSE'}  (${formatNum(lv)} ${op} ${formatNum(rv)})`;
+      }
+    } catch (e) {
+      state.verifyOut = (e && e.message) ? e.message : 'Syntax ERROR';
+    }
     render();
   }
 
@@ -4039,40 +4334,108 @@
     state.eqFields = fields; state.eqStep = 0; state.freshField = true; state.editingField = false; state.fieldBackup = null; state.overlay = 'eq_in'; render();
   }
 
+  function parseBaseStrict(raw, radix) {
+    const s = String(raw ?? '').trim();
+    if (!s) return NaN;
+    const re = radix === 16 ? /^[+-]?[0-9a-fA-F]+$/ : radix === 2 ? /^[+-]?[01]+$/ : radix === 8 ? /^[+-]?[0-7]+$/ : /^[+-]?[0-9]+$/;
+    if (!re.test(s)) return NaN;
+    const v = parseInt(s, radix);
+    if (!Number.isSafeInteger(v) || v < -2147483648 || v > 4294967295) return NaN;
+    return v;
+  }
+
+  function formatBaseConversions(raw, radix) {
+    const v = parseBaseStrict(raw, radix);
+    if (!Number.isFinite(v)) return { ok: false, dec: 'ERR', hex: 'ERR', bin: 'ERR', oct: 'ERR' };
+    const u = v < 0 ? (v >>> 0) : v;
+    return {
+      ok: true,
+      dec: v.toString(10),
+      hex: u.toString(16).toUpperCase(),
+      bin: u.toString(2),
+      oct: u.toString(8)
+    };
+  }
+
+  function updateBaseReadoutInPlace() {
+    const bc = formatBaseConversions(state.baseVal, state.baseFrom);
+    const elD = document.getElementById('base-out-dec');
+    const elH = document.getElementById('base-out-hex');
+    const elB = document.getElementById('base-out-bin');
+    const elO = document.getElementById('base-out-oct');
+    if (elD) elD.textContent = 'DEC:' + bc.dec;
+    if (elH) elH.textContent = 'HEX:' + bc.hex;
+    if (elB) elB.textContent = 'BIN:' + bc.bin;
+    if (elO) elO.textContent = 'OCT:' + bc.oct;
+  }
+
+  function parseStrictNum(raw) {
+    const s = String(raw ?? '').trim();
+    if (!s || !/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s)) return NaN;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function parseStatListStrict(raw) {
+    const s = String(raw ?? '').trim();
+    if (!s) return { vals: [], error: 'Data ERROR (empty)' };
+    const tokens = s.split(/[,\s;]+/).filter(Boolean);
+    const vals = [];
+    for (const tok of tokens) {
+      const n = parseStrictNum(tok);
+      if (!Number.isFinite(n)) return { vals: [], error: `Data ERROR (${tok})` };
+      vals.push(n);
+    }
+    return { vals, error: null };
+  }
+
   function runStatCalc() {
-    const xs = state.stX.split(/[,\s;]+/).map(Number).filter(Number.isFinite);
-    if (!xs.length) { state.stOut = 'ERR'; render(); return; }
+    const px = parseStatListStrict(state.stX);
+    if (px.error) { state.stOut = px.error; render(); return; }
+    const xs = px.vals;
     if (state.stMode === '1var') {
       const n = xs.length, sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
       const pv = xs.reduce((a, b) => a + (b - mean) ** 2, 0) / n, sv = n > 1 ? xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : 0;
       const q = calcCasioQuartiles(xs);
       state.stOut = `n=${n} x̄=${formatNum(mean)} σ=${formatNum(Math.sqrt(pv))} s=${formatNum(Math.sqrt(sv))} Q1=${formatNum(q.q1)} Med=${formatNum(q.med)} Q3=${formatNum(q.q3)}`;
     } else {
-      const ys = state.stY.split(/[,\s;]+/).map(Number).filter(Number.isFinite), n = Math.min(xs.length, ys.length);
+      const py = parseStatListStrict(state.stY);
+      if (py.error) { state.stOut = py.error; render(); return; }
+      const ys = py.vals;
+      if (xs.length !== ys.length) { state.stOut = `Dim ERROR (X:${xs.length}≠Y:${ys.length})`; render(); return; }
+      const n = xs.length;
       if (n < 2) { state.stOut = 'Need ≥2 pairs'; render(); return; }
       const fitLin = (ux, uy) => {
         let sx=0,sy=0,sxx=0,syy=0,sxy=0;
         for (let i=0;i<ux.length;i++){ sx+=ux[i];sy+=uy[i];sxx+=ux[i]*ux[i];syy+=uy[i]*uy[i];sxy+=ux[i]*uy[i]; }
         const m=ux.length,mx=sx/m,my=sy/m,dx=sxx-m*mx*mx,dy=syy-m*my*my;
-        const b = Math.abs(dx)<1e-14?NaN:(sxy-m*mx*my)/dx, a = my-b*mx, r=(dx<=0||dy<=0)?NaN:(sxy-m*mx*my)/Math.sqrt(dx*dy);
-        return { a, b, r };
+        if (dx <= 1e-14) return { err: 'Math ERROR (X trùng)' };
+        const b = (sxy-m*mx*my)/dx, a = my-b*mx;
+        const r = dy <= 1e-14 ? null : (sxy-m*mx*my)/Math.sqrt(dx*dy);
+        return { a, b, r, err: null };
       };
-      const X = xs.slice(0, n), Y = ys.slice(0, n);
-      if (state.stReg === 'lin') { const { a, b, r } = fitLin(X, Y); state.stOut = `y=a+bx | a=${formatNum(a)} b=${formatNum(b)} r=${formatNum(r)}`; }
-      else if (state.stReg === 'quad') {
+      const fmtR = (r) => r === null ? 'r=—' : `r=${formatNum(r)}`;
+      if (state.stReg === 'lin') {
+        const f = fitLin(xs, ys);
+        state.stOut = f.err ? f.err : `y=a+bx | a=${formatNum(f.a)} b=${formatNum(f.b)} ${fmtR(f.r)}`;
+      } else if (state.stReg === 'quad') {
         if (n < 3) state.stOut = 'Need ≥3 pairs';
+        else if (new Set(xs.map(v => +v.toPrecision(12))).size < 3) state.stOut = 'Math ERROR (X trùng)';
         else {
           let s1=0,s2=0,s3=0,s4=0,sy=0,sxy=0,sx2y=0;
-          for (let i=0;i<n;i++){ const x=X[i],y=Y[i],x2=x*x; s1+=x;s2+=x2;s3+=x2*x;s4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y; }
+          for (let i=0;i<n;i++){ const x=xs[i],y=ys[i],x2=x*x; s1+=x;s2+=x2;s3+=x2*x;s4+=x2*x2;sy+=y;sxy+=x*y;sx2y+=x2*y; }
           const res = solveSimN([n,s1,s2,sy, s1,s2,s3,sxy, s2,s3,s4,sx2y], 3);
-          state.stOut = (res.length === 3 && !res[0].msg) ? `a=${res[0].decText} b=${res[1].decText} c=${res[2].decText}` : 'Singular';
+          state.stOut = (res.length === 3 && !res[0].msg) ? `a=${res[0].decText} b=${res[1].decText} c=${res[2].decText}` : 'Math ERROR (Singular)';
         }
       } else if (state.stReg === 'log') {
-        if (X.some(v => v <= 0)) state.stOut = 'Need x>0'; else { const { a, b, r } = fitLin(X.map(Math.log), Y); state.stOut = `a=${formatNum(a)} b=${formatNum(b)} r=${formatNum(r)}`; }
+        if (xs.some(v => v <= 0)) state.stOut = 'Math ERROR (x≤0)';
+        else { const f = fitLin(xs.map(Math.log), ys); state.stOut = f.err ? f.err : `a=${formatNum(f.a)} b=${formatNum(f.b)} ${fmtR(f.r)}`; }
       } else if (state.stReg === 'exp') {
-        if (Y.some(v => v <= 0)) state.stOut = 'Need y>0'; else { const { a, b, r } = fitLin(X, Y.map(Math.log)); state.stOut = `a=${formatNum(Math.exp(a))} b=${formatNum(b)} r=${formatNum(r)}`; }
+        if (ys.some(v => v <= 0)) state.stOut = 'Math ERROR (y≤0)';
+        else { const f = fitLin(xs, ys.map(Math.log)); state.stOut = f.err ? f.err : `a=${formatNum(Math.exp(f.a))} b=${formatNum(f.b)} ${fmtR(f.r)}`; }
       } else {
-        if (X.some(v => v <= 0) || Y.some(v => v <= 0)) state.stOut = 'Need x,y>0'; else { const { a, b, r } = fitLin(X.map(Math.log), Y.map(Math.log)); state.stOut = `a=${formatNum(Math.exp(a))} b=${formatNum(b)} r=${formatNum(r)}`; }
+        if (xs.some(v => v <= 0) || ys.some(v => v <= 0)) state.stOut = 'Math ERROR (x,y≤0)';
+        else { const f = fitLin(xs.map(Math.log), ys.map(Math.log)); state.stOut = f.err ? f.err : `a=${formatNum(Math.exp(f.a))} b=${formatNum(f.b)} ${fmtR(f.r)}`; }
       }
     }
     render();
@@ -4160,38 +4523,50 @@
 
   function solveGeoTri() {
     const L = T('lcd');
-    const [v1, v2, v3] = state.geoTriVals.map(Number);
+    const [v1, v2, v3] = state.geoTriVals.map(parseStrictNum);
     if (![v1, v2, v3].every(v => Number.isFinite(v) && v > 0)) {
       state.geoTriRes = [L.geoInvalid]; render(); return;
     }
     let a, b, c, A, B, C;
     const toD = (rad) => rad * 180 / Math.PI;
     const toR = (deg) => deg * Math.PI / 180;
+    const EPS = 1e-10;
     if (state.geoTriMode === 'SSS') {
       [a, b, c] = [v1, v2, v3];
-      if (a + b <= c || a + c <= b || b + c <= a) { state.geoTriRes = [L.geoInvalid]; render(); return; }
+      if (a + b <= c + EPS || a + c <= b + EPS || b + c <= a + EPS) { state.geoTriRes = [L.geoInvalid]; render(); return; }
       A = toD(Math.acos(Math.max(-1, Math.min(1, (b*b + c*c - a*a) / (2*b*c)))));
       B = toD(Math.acos(Math.max(-1, Math.min(1, (a*a + c*c - b*b) / (2*a*c)))));
       C = 180 - A - B;
     } else if (state.geoTriMode === 'SAS') {
       [a, b, C] = [v1, v2, v3];
-      if (C >= 180) { state.geoTriRes = [L.geoInvalid]; render(); return; }
+      if (C <= EPS || C >= 180 - 1e-9) { state.geoTriRes = [L.geoInvalid]; render(); return; }
       c = Math.sqrt(Math.max(0, a*a + b*b - 2*a*b*Math.cos(toR(C))));
-      if (c <= 1e-12) { state.geoTriRes = [L.geoInvalid]; render(); return; }
+      if (c <= EPS || a + b <= c + EPS || a + c <= b + EPS || b + c <= a + EPS) { state.geoTriRes = [L.geoInvalid]; render(); return; }
       A = toD(Math.acos(Math.max(-1, Math.min(1, (b*b + c*c - a*a) / (2*b*c)))));
       B = 180 - A - C;
     } else {
       [A, c, B] = [v1, v2, v3];
-      if (A + B >= 180) { state.geoTriRes = [L.geoInvalid]; render(); return; }
+      if (A <= EPS || B <= EPS || A + B >= 180 - 1e-9) { state.geoTriRes = [L.geoInvalid]; render(); return; }
       C = 180 - A - B;
       const sinC = Math.sin(toR(C));
+      if (sinC <= EPS) { state.geoTriRes = [L.geoInvalid]; render(); return; }
       a = c * Math.sin(toR(A)) / sinC;
       b = c * Math.sin(toR(B)) / sinC;
     }
+    if (![a, b, c, A, B, C].every(x => Number.isFinite(x) && x > EPS)) {
+      state.geoTriRes = [L.geoInvalid]; render(); return;
+    }
     const P = a + b + c, p = P / 2;
-    const S = Math.sqrt(Math.max(0, p * (p - a) * (p - b) * (p - c)));
+    const S2 = p * (p - a) * (p - b) * (p - c);
+    if (!Number.isFinite(S2) || S2 <= 1e-24 || p <= EPS) {
+      state.geoTriRes = [L.geoInvalid]; render(); return;
+    }
+    const S = Math.sqrt(S2);
     const ha = 2 * S / a, hb = 2 * S / b, hc = 2 * S / c;
     const rIn = S / p, rOut = (a * b * c) / (4 * S);
+    if (![ha, hb, hc, rIn, rOut].every(x => Number.isFinite(x) && x > 0)) {
+      state.geoTriRes = [L.geoInvalid]; render(); return;
+    }
     state.geoTriRes = [
       `a=${formatNum(a)}  b=${formatNum(b)}  c=${formatNum(c)}`,
       `A=${formatNum(A)}°  B=${formatNum(B)}°  C=${formatNum(C)}°`,
@@ -4204,9 +4579,9 @@
 
   function solveGeoCircle() {
     const L = T('lcd');
-    const R = parseFloat(state.geoCirR);
-    const ang = parseFloat(state.geoCirAng);
-    if (!Number.isFinite(R) || R <= 0 || !Number.isFinite(ang) || ang < 0) {
+    const R = parseStrictNum(state.geoCirR);
+    const ang = parseStrictNum(state.geoCirAng);
+    if (!Number.isFinite(R) || R <= 0 || !Number.isFinite(ang) || ang < 0 || ang > 360) {
       state.geoCirRes = ['Math ERROR']; render(); return;
     }
     const C = 2 * Math.PI * R;
@@ -4535,7 +4910,7 @@
     else if (act === 'run_dist') runDistCalc();
     else if (act.startsWith('base_b:')) { state.baseFrom = parseInt(act.slice(7), 10); state.baseOut = ''; render(); }
     else if (act.startsWith('base_op:')) {
-      const op = act.slice(8), a = parseInt(state.baseVal, state.baseFrom), b = parseInt(state.baseVal2, state.baseFrom);
+      const op = act.slice(8), a = parseBaseStrict(state.baseVal, state.baseFrom), b = parseBaseStrict(state.baseVal2, state.baseFrom);
       state.baseOut = (!Number.isFinite(a) || (op !== 'NOT' && !Number.isFinite(b))) ? 'ERR'
         : `${op}=${((op === 'AND' ? a & b : op === 'OR' ? a | b : op === 'XOR' ? a ^ b : ~a) >>> 0).toString(state.baseFrom).toUpperCase()}`;
       render();
@@ -4598,6 +4973,8 @@
     }
     else if (act === 'geo_solve_tri') solveGeoTri();
     else if (act === 'geo_solve_cir') solveGeoCircle();
+    else if (act.startsWith('ver_op:')) { state.verifyOp = act.slice(7); runVerifyCalc(); }
+    else if (act === 'run_verify') runVerifyCalc();
   }
 
   function handleKey(rawKey) {
@@ -4692,6 +5069,7 @@
           state.tblF = ''; state.tblG = ''; state.tblRows = []; state.tblCur = 0; state.overlay = 'table_in'; render(); return;
         }
         if (state.overlay === 'ratio') { state.ratioVals = ['0','0','0']; state.ratioOut = ''; render(); return; }
+        if (state.overlay === 'verify') { state.verifyLhs = ''; state.verifyRhs = ''; state.verifyOut = ''; render(); return; }
         if (state.overlay === 'base') { state.baseVal = '0'; state.baseVal2 = '0'; state.baseOut = ''; render(); return; }
         if (state.overlay === 'dist') { state.distOut = ''; render(); return; }
         if (state.overlay === 'mathbox') { state.mbOut = ''; render(); return; }
@@ -4701,7 +5079,7 @@
         if (state.overlay === 'func_edit') { state.funcEditBuf = ''; render(); return; }
         if (['eq_sel','eq_sub','ineq_sel','ineq_op'].includes(state.overlay)) { state.ovIdx = 0; render(); return; }
         // Popup menus (HOME/MENU, SETTINGS, CATALOG, TOOLS, CONSTS, CONV, PTABLE): close popup and stay in current app!
-        const appOvMap = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
+        const appOvMap = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
         state.overlay = appOvMap[state.app] || 'none';
         render(); return;
       }
@@ -4714,12 +5092,13 @@
         else if (key === 'UP') state.ovIdx = (state.ovIdx + list.length - cols) % list.length;
         else if (key === 'EXE') { openApp(list[state.ovIdx].id); return; }
         else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= list.length) { openApp(list[parseInt(key, 10) - 1].id); return; }
-        else if (!is880Family() && (key === 'NEG' || key === 'DMS' || key === 'INV')) {
-          const idx = key === 'NEG' ? 9 : key === 'DMS' ? 10 : 11;
+        else if (!is880Family() && (key === 'NEG' || key === 'DMS' || key === 'INV' || key === 'A' || key === 'B' || key === 'C')) {
+          const idx = (key === 'NEG' || key === 'A') ? 9 : (key === 'DMS' || key === 'B') ? 10 : 11;
           if (list[idx]) { openApp(list[idx].id); return; }
         }
         render(); return;
       }
+      if (state.overlay === 'verify' && key === 'EXE') { runVerifyCalc(); return; }
       if (state.overlay === 'tools') {
         const acts = state.model === 'fx880'
           ? ['ins:=', 'open_conv', 'open_const', 'open_cat']
@@ -5388,7 +5767,7 @@
     if (prefFont) {
       prefs.uiFont = prefFont.getAttribute('data-pref-font');
       storage.set('casio_suite_font', prefs.uiFont);
-      applyDisplayPrefs();
+      applyDisplayPrefs(); render();
       showToast(T('toastDisplaySaved'));
       return;
     }
@@ -5418,9 +5797,11 @@
       return;
     }
     if (t.id === 'ov-solver-in') state.solverExpr = t.value;
+    else if (t.id === 'ov-ver-lhs') state.verifyLhs = t.value;
+    else if (t.id === 'ov-ver-rhs') state.verifyRhs = t.value;
     else if (t.id === 'ov-st-x') state.stX = t.value;
     else if (t.id === 'ov-st-y') state.stY = t.value;
-    else if (t.id === 'ov-base-v1') { state.baseVal = t.value; render(); }
+    else if (t.id === 'ov-base-v1') { state.baseVal = t.value; updateBaseReadoutInPlace(); }
     else if (t.id === 'ov-base-v2') state.baseVal2 = t.value;
     else if (t.id === 'ov-mb-cnt') state.mbCount = parseInt(t.value, 10) || 1;
     else if (t.id === 'ov-mb-tr') state.mbTrials = parseInt(t.value, 10) || 20;
@@ -5478,7 +5859,10 @@
   window.__CASIO_SUITE__ = {
     state, prefs, handleKey, openApp, runOverlayAction, enterModel, showLauncher, toggleDefaultModel,
     setLanguage, setExitBehavior, evalExpression, formatNum, primeFactorize, evalSheetCell,
-    solveSimN, solvePolyN, solveGeneralEq, solveIneqPoly, matDet, matInv, calcCasioQuartiles, invNorm, binomPdf,
+    solveSimN, solvePolyN, solveGeneralEq, solveIneqPoly, runVerifyCalc, runStatCalc, runDistCalc,
+    solveGeoTri, solveGeoCircle, parseBaseStrict, formatBaseConversions, updateBaseReadoutInPlace,
+    parseStatListStrict, saveSession, restoreSession, CASIO_DOT_GLYPHS, dmText, dmHtml, renderMathPrint,
+    matDet, matInv, calcCasioQuartiles, invNorm, binomPdf,
     CONST_LIST, CONV_LIST, APPS_880, APPS_880_STD, APPS_880_PLUS, APPS_580, getActiveApps
   };
 
