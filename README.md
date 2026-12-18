@@ -1,11 +1,35 @@
-# Casio ClassWiz Web Suite (fx-880BTG / fx-880BTG Plus / fx-580VN X)
+# Casio ClassWiz Web Suite — V2.0.0 (CalcES Math Engine)
 
-Ứng dụng web giả lập máy tính khoa học Casio ClassWiz chạy **offline 100%** (PWA), tự động cập nhật bản mới khi có mạng trở lại.
+Bộ giả lập ngoại tuyến (Offline PWA) gồm 3 phiên bản máy tính khoa học **Casio fx-880BTG**, **Casio fx-880BTG Plus** và **Casio fx-580VN X**, được nâng cấp bộ máy tính toán theo phong cách **CalcES** với hệ thống số học chính xác `BigInt`, rút gọn căn thức, giải tích ký hiệu/số và bộ Công cụ Mở rộng.
 
-## Tính năng nổi bật
-- **3 phiên bản tách biệt hoàn toàn** (không ghi đè dữ liệu/chức năng lẫn nhau):
-  - **Casio fx-880BTG (Thường):** Vỏ xám nhám, 8 ứng dụng lõi, giao diện phím tròn chuẩn máy thật.
-  - **Casio fx-880BTG Plus:** Vỏ xám chì huy hiệu `PLUS`, 13 ứng dụng (thêm Math Box, Bảng tính `SUM`/`MEAN`, Tỉ lệ thức, BPT bậc 2–4, Base-N), `FORMAT` phân tích thừa số nguyên tố, cực trị bậc 2 & bậc 3, Solver Newton.
-  - **Casio fx-580VN X:** Vỏ đen carbon viền bạc, 12 chế độ `MENU (1–9, A–C)`, 42 hằng số CODATA & 16 cặp đổi đơn vị `CONV`.
-- **Cài đặt ứng dụng:** Chuyển đổi ngôn ngữ Tiếng Việt / English, chọn giữ nguyên (mặc định) hoặc xóa câu trả lời cũ khi thoát, đặt máy mặc định.
-- **PWA Offline + Auto-Update:** Cài đặt lên màn hình chính điện thoại Android/iOS qua trình duyệt Chrome/Safari (Add to Home Screen).
+## Cấu trúc dự án
+
+```text
+casio-classwiz-pwa/
+├── index.html                  # Bản chạy trực tiếp một tệp duy nhất (Offline PWA & Canvas)
+├── manifest.json               # Cấu hình cài đặt PWA lên điện thoại Android / Desktop
+├── sw.js                       # Service Worker lưu đệm ngoại tuyến v2.0.0
+├── icon.svg                    # Biểu tượng ứng dụng
+├── ARCHITECTURE_REPORT.md      # Báo cáo kiến trúc, danh sách hoàn thiện & giới hạn
+├── README.md                   # Tài liệu hướng dẫn này
+├── modules/
+│   ├── exact-engine.js         # Số học chính xác BigInt, phân số tối giản, căn thức, lượng giác/log chính xác
+│   ├── parser.js               # Tokenizer, AST Parser, đạo hàm ký hiệu, tích phân đa thức chính xác
+│   ├── solvers.js              # PT bậc 1-5, Hệ 2-6 ẩn, BPT 1-4, Ma trận 7×7, Thống kê 999 dòng, Mol hóa học
+│   ├── formatter.js            # Định dạng ưu tiên chính xác, MathO/LineO, không ép nhầm thập phân
+│   └── extended-tools.js       # Đổi đơn vị 9 danh mục, Hằng số CODATA, Tìm giao điểm đồ thị
+├── tests/
+│   ├── run_tests.js            # Bộ kiểm thử tự động 40 ca (Node.js)
+│   └── test_results.json       # Kết quả kiểm thử xuất tự động
+└── docs/
+    └── calces_test_results.png # Ảnh minh họa kết quả kiểm thử
+```
+
+## Cách sử dụng & kiểm thử
+
+1. **Chạy ứng dụng**: Mở trực tiếp `index.html` trên trình duyệt (Chrome/Edge/Safari trên điện thoại Android hoặc máy tính) — hoạt động 100% không cần mạng đối với mọi phép tính cục bộ.
+2. **Chạy kiểm thử tự động**:
+   ```bash
+   node tests/run_tests.js
+   ```
+3. **Mở Công cụ Mở rộng (CalcES)**: Trong giao diện máy tính, mở thanh bên (hoặc nút `☰` trên điện thoại) → mục **Công cụ Mở rộng (CalcES)** để dùng Đồ thị 2 hàm, Đổi đơn vị 9 loại, Hằng số khoa học, Hóa học & Khối lượng mol, Giải tích mở rộng và Quét biểu thức từ ảnh.

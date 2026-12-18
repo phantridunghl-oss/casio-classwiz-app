@@ -638,8 +638,8 @@
       flex: 1 1 auto;
       font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.18;
       min-height: 0; max-height: calc(29 * var(--px)); overflow: auto; word-break: break-all;
-      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: calc(1 * var(--px));
-      padding-top: calc(0.8 * var(--px));
+      display: flex; align-items: flex-end; align-content: flex-start; flex-wrap: wrap; gap: calc(1 * var(--px));
+      padding-top: calc(1.5 * var(--px)); padding-bottom: calc(1 * var(--px));
       text-align: left;
       scrollbar-width: none; -ms-overflow-style: none;
     }
@@ -661,7 +661,7 @@
     .lcd-result {
       font-size: calc(11.4 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; text-align: right; line-height: 1.08;
       margin-left: auto; max-width: 100%; overflow-x: auto; white-space: nowrap;
-      padding-bottom: calc(0.5 * var(--px)); transition: opacity 0.12s ease;
+      padding-top: calc(2.4 * var(--px)); padding-bottom: calc(0.5 * var(--px)); transition: opacity 0.12s ease;
       scrollbar-width: none; -ms-overflow-style: none;
     }
     .lcd-result.is-preview { opacity: 0.72; }
@@ -675,8 +675,32 @@
     .mp-rad-idx { font-size: 0.56em; align-self: flex-start; margin-right: calc(-1.5 * var(--px)); margin-top: calc(-1 * var(--px)); line-height: 1; }
     .mp-rad-svg { width: calc(5.5 * var(--px)); height: 1.12em; flex-shrink: 0; display: block; stroke: var(--lcd-3); fill: none; stroke-width: 1.6; }
     .mp-rad-body { border-top: max(1px, calc(0.7 * var(--px))) solid var(--lcd-3); padding: calc(0.5 * var(--px)) calc(1.5 * var(--px)) 0 calc(0.6 * var(--px)); line-height: 1.08; min-width: calc(6 * var(--px)); display: inline-flex; align-items: center; }
-    .mp-sup { font-size: 0.66em; vertical-align: super; line-height: 0.9; display: inline-block; }
-    .mp-sub { font-size: 0.62em; vertical-align: sub; line-height: 0.9; display: inline-block; margin-right: calc(0.5 * var(--px)); }
+    .mp-sup {
+      font-size: 0.68em; line-height: 0.9;
+      display: inline-flex; align-items: flex-end;
+      position: relative; top: 0; vertical-align: baseline;
+      margin-bottom: 0.58em;
+      margin-left: calc(0.25 * var(--px)); margin-right: calc(0.45 * var(--px));
+    }
+    .mp-sup .mp-sup {
+      font-size: 0.80em;
+      margin-bottom: 0.52em;
+    }
+    .lcd-result .mp-sup {
+      display: inline-block;
+      margin-bottom: 0;
+      top: -0.44em;
+    }
+    .mp-sub {
+      font-size: 0.60em; line-height: 0.85;
+      display: inline-flex; align-items: flex-end;
+      position: relative; top: 0.24em; vertical-align: baseline;
+      margin-right: calc(0.6 * var(--px));
+    }
+    .lcd-screen sup:not(.mp-sup) {
+      font-size: 0.68em; line-height: 0;
+      position: relative; top: -0.44em; vertical-align: baseline;
+    }
     .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 calc(1 * var(--px)); gap: calc(0.6 * var(--px)); }
     .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.85; }
     .mp-bigop-sym { font-size: 1.2em; line-height: 0.9; font-weight: 400; }
@@ -1160,6 +1184,96 @@
       padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 600;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
+
+    /* =========================================================================
+       CALCES EXTENDED TOOLS MODAL & ENHANCED HISTORY
+       ========================================================================= */
+    .ext-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .ext-tool-btn {
+      display: flex; align-items: center; gap: 6px; padding: 8px 10px;
+      border-radius: 10px; border: 1px solid rgba(56,189,248,0.22);
+      background: rgba(15,23,42,0.7); color: #e2e8f0; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all .15s; text-align: left;
+    }
+    .ext-tool-btn:hover { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.55); transform: translateY(-1px); }
+    .hist-item { position: relative; padding-right: 26px !important; }
+    .hist-del-btn {
+      position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+      width: 20px; height: 20px; border-radius: 6px; border: none;
+      background: rgba(239,68,68,0.16); color: #fca5a5; font-size: 11px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .hist-del-btn:hover { background: rgba(239,68,68,0.38); color: #fff; }
+    #ext-modal .modal-card { max-width: 720px; width: 96vw; max-height: 90vh; overflow-y: auto; }
+    .ext-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .ext-tab {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.65); color: #cbd5e1; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .ext-tab.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .ext-box { background: rgba(15,23,42,0.55); border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 12px; }
+    .ext-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .ext-inp, .ext-sel {
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.32);
+      border-radius: 8px; padding: 6px 9px; font-size: 12.5px; outline: none;
+    }
+    .ext-inp:focus, .ext-sel:focus { border-color: #38bdf8; }
+    .ext-out {
+      background: rgba(2,6,23,0.75); border: 1px solid rgba(56,189,248,0.25); border-radius: 9px;
+      padding: 10px; font-size: 12.5px; color: #e2e8f0; margin-top: 8px; line-height: 1.5;
+    }
+    .ext-badge-exact { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
+    .ext-badge-approx { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.4); }
+    .ext-graph-canvas { width: 100%; height: 290px; background: #0b1220; border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; display: block; }
+    .ext-const-list { max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .ext-const-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 9px; border-radius: 8px; background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.16);
+      font-size: 12px;
+    }
+    .ext-pt-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 4px; max-height: 170px; overflow-y: auto; margin-top: 8px; }
+    .ext-pt-cell {
+      padding: 4px; border-radius: 6px; background: rgba(30,41,59,0.85); border: 1px solid rgba(148,163,184,0.2);
+      text-align: center; cursor: pointer; font-size: 10px; color: #e2e8f0;
+    }
+    .ext-pt-cell:hover { border-color: #38bdf8; background: rgba(56,189,248,0.18); }
+    .casio-active-field {
+      outline: 2px solid #0284c7 !important;
+      outline-offset: 0px !important;
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.45) !important;
+      background-color: rgba(224,242,254,0.92) !important;
+      color: #0f172a !important;
+    }
+    #ext-modal .casio-active-field {
+      background-color: #172554 !important;
+      color: #f8fafc !important;
+      border-color: #38bdf8 !important;
+    }
+    .ext-mini-kp {
+      margin-top: 10px; padding: 8px; border-radius: 10px;
+      background: rgba(2,6,23,0.85); border: 1px solid rgba(56,189,248,0.28);
+    }
+    .ext-mini-kp-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: #7dd3fc; font-weight: 700; margin-bottom: 6px;
+    }
+    .ext-mini-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px;
+    }
+    .ext-mk {
+      padding: 6px 2px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.28);
+      background: #1e293b; color: #f8fafc; font-size: 12px; font-weight: 700;
+      cursor: pointer; touch-action: manipulation; user-select: none;
+    }
+    .ext-mk:active { transform: scale(0.95); background: #334155; }
+    .ext-mk.op { background: #334155; color: #7dd3fc; }
+    .ext-mk.act { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .ext-mk.del { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    .ext-mk.ac { background: #9a3412; border-color: #fb923c; color: #ffedd5; }
+    .ext-mk.nav { background: #0f172a; color: #cbd5e1; }
+    @media (max-width: 520px) {
+      .ext-mini-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -1174,7 +1288,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.23</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.1.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1330,6 +1444,21 @@
 
         <div class="panel-card">
           <div class="panel-head">
+            <h3 class="panel-title">Công cụ Mở rộng (CalcES)</h3>
+            <span class="panel-sub">Đồ thị • Đơn vị • Hóa • Quét ảnh</span>
+          </div>
+          <div class="ext-tools-grid">
+            <button type="button" class="ext-tool-btn" data-open-ext="graph">📈 Đồ thị f(x), g(x)</button>
+            <button type="button" class="ext-tool-btn" data-open-ext="unit">📏 Đổi đơn vị (9 loại)</button>
+            <button type="button" class="ext-tool-btn" data-open-ext="const">⚛ Hằng số khoa học</button>
+            <button type="button" class="ext-tool-btn" data-open-ext="chem">🧪 Hóa học &amp; Mol</button>
+            <button type="button" class="ext-tool-btn" data-open-ext="calcx">∫ Giải tích mở rộng</button>
+            <button type="button" class="ext-tool-btn" data-open-ext="scan">📷 Quét biểu thức</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-head">
             <h3 class="panel-title" data-i18n="varsTitle">Biến nhớ (STO / VARIABLE)</h3>
             <button type="button" class="tb-btn" id="btn-clear-vars" style="padding:3px 8px;font-size:10.5px;" data-i18n="resetZero">Đặt lại 0</button>
           </div>
@@ -1409,14 +1538,2325 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.23</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.1.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
     </div>
   </div>
 
+  <!-- =========================================================================
+       CALCES EXTENDED TOOLS MODAL (GRAPH, UNITS, CONSTANTS, CHEM, CALCULUS, SCAN)
+       ========================================================================= -->
+  <div id="ext-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="ext-modal-title">Công cụ Mở rộng — CalcES Engine</h3>
+        <button type="button" class="tb-btn" id="btn-close-ext">✕</button>
+      </div>
+      <div class="ext-tabs" id="ext-tabs">
+        <button type="button" class="ext-tab" data-ext-tab="graph">📈 Đồ thị</button>
+        <button type="button" class="ext-tab" data-ext-tab="unit">📏 Đổi đơn vị</button>
+        <button type="button" class="ext-tab" data-ext-tab="const">⚛ Hằng số</button>
+        <button type="button" class="ext-tab" data-ext-tab="chem">🧪 Hóa học &amp; Mol</button>
+        <button type="button" class="ext-tab" data-ext-tab="calcx">∫ Giải tích</button>
+        <button type="button" class="ext-tab" data-ext-tab="scan">📷 Quét ảnh</button>
+      </div>
+      <div id="ext-tab-body"></div>
+      <div class="ext-mini-kp" id="ext-mini-kp">
+        <div class="ext-mini-kp-head">
+          <span>⌨ Bàn phím Casio (không cần bàn phím điện thoại)</span>
+          <span id="ext-mk-status" style="color:#94a3b8;font-weight:600;">Đang chọn ô đầu tiên</span>
+        </div>
+        <div class="ext-mini-grid" id="ext-mini-grid">
+          <button type="button" class="ext-mk nav" data-mk="UP">▲</button>
+          <button type="button" class="ext-mk nav" data-mk="DOWN">▼</button>
+          <button type="button" class="ext-mk nav" data-mk="LEFT">◄</button>
+          <button type="button" class="ext-mk nav" data-mk="RIGHT">►</button>
+          <button type="button" class="ext-mk del" data-mk="DEL">DEL</button>
+          <button type="button" class="ext-mk ac" data-mk="AC">AC</button>
+          <button type="button" class="ext-mk act" data-mk="EXE">EXE</button>
+
+          <button type="button" class="ext-mk" data-mk="7">7</button>
+          <button type="button" class="ext-mk" data-mk="8">8</button>
+          <button type="button" class="ext-mk" data-mk="9">9</button>
+          <button type="button" class="ext-mk op" data-mk="ADD">+</button>
+          <button type="button" class="ext-mk op" data-mk="SUB">−</button>
+          <button type="button" class="ext-mk op" data-mk="LPAREN">(</button>
+          <button type="button" class="ext-mk op" data-mk="RPAREN">)</button>
+
+          <button type="button" class="ext-mk" data-mk="4">4</button>
+          <button type="button" class="ext-mk" data-mk="5">5</button>
+          <button type="button" class="ext-mk" data-mk="6">6</button>
+          <button type="button" class="ext-mk op" data-mk="MUL">×</button>
+          <button type="button" class="ext-mk op" data-mk="DIV">÷</button>
+          <button type="button" class="ext-mk op" data-mk="POW">^</button>
+          <button type="button" class="ext-mk op" data-mk="VAR">x</button>
+
+          <button type="button" class="ext-mk" data-mk="1">1</button>
+          <button type="button" class="ext-mk" data-mk="2">2</button>
+          <button type="button" class="ext-mk" data-mk="3">3</button>
+          <button type="button" class="ext-mk" data-mk="0">0</button>
+          <button type="button" class="ext-mk" data-mk="DOT">.</button>
+          <button type="button" class="ext-mk op" data-mk="COMMA">,</button>
+          <button type="button" class="ext-mk op" data-mk="PI">π</button>
+
+          <button type="button" class="ext-mk op" data-mk="SQRT">√(</button>
+          <button type="button" class="ext-mk op" data-mk="SIN">sin</button>
+          <button type="button" class="ext-mk op" data-mk="COS">cos</button>
+          <button type="button" class="ext-mk op" data-mk="TAN">tan</button>
+          <button type="button" class="ext-mk op" data-mk="LN">ln</button>
+          <button type="button" class="ext-mk op" data-mk="LOG10">log</button>
+          <button type="button" class="ext-mk op" data-mk="NEG">(−)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast"></div>
+  <script data-module="exact-engine.js">
+/* =============================================================================
+   MODULE: CasioExactEngine (Exact BigInt Rational + Square-Free Radical Engine)
+   Works in both Browser (globalThis.CasioExactEngine) and Node.js (module.exports)
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  function absBig(n) { return n < 0n ? -n : n; }
+
+  function gcdBig(a, b) {
+    a = absBig(a); b = absBig(b);
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function lcmBig(a, b) {
+    if (a === 0n || b === 0n) return 0n;
+    return absBig(a / gcdBig(a, b) * b);
+  }
+
+  function isqrtBig(n) {
+    if (n < 0n) throw new Error('Math ERROR');
+    if (n < 2n) return n;
+    let x = n, y = (x + 1n) >> 1n;
+    while (y < x) { x = y; y = (x + n / x) >> 1n; }
+    return x;
+  }
+
+  // Factor square part out of positive integer n: n = out^2 * inside (inside square-free)
+  function factorSquareFree(n) {
+    n = BigInt(n);
+    if (n < 0n) throw new Error('Math ERROR');
+    if (n === 0n) return { out: 0n, inside: 1n };
+    // Limit factorization for gigantic numbers to avoid UI freeze
+    if (n > 1000000000000n) {
+      const r = isqrtBig(n);
+      if (r * r === n) return { out: r, inside: 1n };
+      return { out: 1n, inside: n };
+    }
+    let out = 1n;
+    let rem = n;
+    let count = 0;
+    while (rem % 2n === 0n) { rem /= 2n; count++; }
+    if (count >= 2) out *= 2n ** BigInt(Math.floor(count / 2));
+    if (count % 2 === 1) rem *= 2n; // restore single factor 2 into inside
+    // Better: track inside directly
+    rem = n; out = 1n; let inside = 1n;
+    let p = 2n;
+    while (p * p <= rem && p <= 1000000n) {
+      let c = 0n;
+      while (rem % p === 0n) { rem /= p; c++; }
+      if (c > 0n) {
+        out *= p ** (c / 2n);
+        if (c % 2n === 1n) inside *= p;
+      }
+      p += (p === 2n ? 1n : 2n);
+    }
+    if (rem > 1n) inside *= rem;
+    return { out, inside };
+  }
+
+  class ExactFrac {
+    constructor(n, d = 1n) {
+      n = BigInt(n); d = BigInt(d);
+      if (d === 0n) throw new Error('Math ERROR: Chia cho 0');
+      if (d < 0n) { n = -n; d = -d; }
+      if (n === 0n) { this.n = 0n; this.d = 1n; return; }
+      const g = gcdBig(n, d);
+      this.n = n / g;
+      this.d = d / g;
+    }
+
+    static fromString(str) {
+      const s = String(str).trim();
+      if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+      const m = s.match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
+      if (!m) return null;
+      const sign = m[1] === '-' ? -1n : 1n;
+      const intPart = m[2] || '0';
+      const fracPart = m[3] || '';
+      const exp = m[4] ? parseInt(m[4], 10) : 0;
+      if (Math.abs(exp) > 120) return null;
+      const digits = BigInt((intPart + fracPart) || '0') * sign;
+      const shift = exp - fracPart.length;
+      if (shift >= 0) return new ExactFrac(digits * (10n ** BigInt(shift)), 1n);
+      return new ExactFrac(digits, 10n ** BigInt(-shift));
+    }
+
+    isZero() { return this.n === 0n; }
+    isOne() { return this.n === 1n && this.d === 1n; }
+    isInt() { return this.d === 1n; }
+    isNeg() { return this.n < 0n; }
+    abs() { return new ExactFrac(absBig(this.n), this.d); }
+    neg() { return new ExactFrac(-this.n, this.d); }
+    add(o) { return new ExactFrac(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { return new ExactFrac(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { return new ExactFrac(this.n * o.n, this.d * o.d); }
+    div(o) {
+      if (o.n === 0n) throw new Error('Math ERROR: Chia cho 0');
+      return new ExactFrac(this.n * o.d, this.d * o.n);
+    }
+    powInt(k) {
+      k = Number(k);
+      if (!Number.isInteger(k) || Math.abs(k) > 200) return null;
+      if (k === 0) return new ExactFrac(1n, 1n);
+      if (k < 0) {
+        if (this.n === 0n) throw new Error('Math ERROR: Chia cho 0');
+        return new ExactFrac(this.d, this.n).powInt(-k);
+      }
+      const bk = BigInt(k);
+      const res = new ExactFrac(this.n ** bk, this.d ** bk);
+      if (res.n.toString().length > 150 || res.d.toString().length > 150) return null;
+      return res;
+    }
+    equals(o) { return this.n === o.n && this.d === o.d; }
+    toNumber() {
+      if (this.d === 1n && absBig(this.n) < 9007199254740991n) return Number(this.n);
+      // High-precision scaling for large BigInt division
+      const sign = this.n < 0n ? -1 : 1;
+      const an = absBig(this.n);
+      const scale = 10n ** 18n;
+      const q = (an * scale) / this.d;
+      return sign * (Number(q) / 1e18);
+    }
+    toText() {
+      if (this.d === 1n) return this.n < 0n ? '−' + (-this.n).toString() : this.n.toString();
+      const s = this.n < 0n ? '−' : '';
+      return `${s}${absBig(this.n)}/${this.d}`;
+    }
+    toHtml() {
+      if (this.d === 1n) return this.toText();
+      const s = this.n < 0n ? '−' : '';
+      return `${s}<span class="mp-frac"><span class="mp-num">${absBig(this.n)}</span><span class="mp-den">${this.d}</span></span>`;
+    }
+  }
+
+  // ExactVal: represents sum_{r} c_r * sqrt(r) + piCoeff * pi
+  // exactOrigin: true when derived from exact integers/fractions/radicals/special functions;
+  //              false when derived from decimal literals (so we don't falsely force decimal -> fraction)
+  class ExactVal {
+    constructor(termsMap = null, piCoeff = null, exactOrigin = true) {
+      this.terms = new Map(); // key: BigInt (square-free >= 1n), val: ExactFrac (non-zero)
+      if (termsMap) {
+        for (const [k, v] of termsMap.entries()) {
+          const bk = BigInt(k);
+          if (!v.isZero()) this.terms.set(bk, v);
+        }
+      }
+      this.piCoeff = (piCoeff && !piCoeff.isZero()) ? piCoeff : null;
+      this.exactOrigin = exactOrigin;
+    }
+
+    static zero(exactOrigin = true) { return new ExactVal(null, null, exactOrigin); }
+    static fromInt(n) { return ExactVal.fromFrac(new ExactFrac(BigInt(n), 1n), true); }
+    static fromFrac(f, exactOrigin = true) {
+      const m = new Map();
+      if (!f.isZero()) m.set(1n, f);
+      return new ExactVal(m, null, exactOrigin);
+    }
+    static fromSqrt(radicand, coeff = new ExactFrac(1n, 1n)) {
+      const { out, inside } = factorSquareFree(radicand);
+      const c = coeff.mul(new ExactFrac(out, 1n));
+      const m = new Map();
+      if (!c.isZero()) m.set(inside, c);
+      return new ExactVal(m, null, true);
+    }
+    static pi(coeff = new ExactFrac(1n, 1n)) {
+      return new ExactVal(null, coeff, true);
+    }
+
+    isZero() { return this.terms.size === 0 && !this.piCoeff; }
+    isPureRational() {
+      if (this.piCoeff) return false;
+      if (this.terms.size === 0) return true;
+      return this.terms.size === 1 && this.terms.has(1n);
+    }
+    getRational() {
+      if (!this.isPureRational()) return null;
+      return this.terms.get(1n) || new ExactFrac(0n, 1n);
+    }
+    isPurePi() { return this.terms.size === 0 && !!this.piCoeff; }
+
+    neg() {
+      const m = new Map();
+      for (const [k, v] of this.terms.entries()) m.set(k, v.neg());
+      return new ExactVal(m, this.piCoeff ? this.piCoeff.neg() : null, this.exactOrigin);
+    }
+
+    add(o) {
+      const m = new Map(this.terms);
+      for (const [k, v] of o.terms.entries()) {
+        const cur = m.get(k);
+        const nxt = cur ? cur.add(v) : v;
+        if (nxt.isZero()) m.delete(k); else m.set(k, nxt);
+      }
+      if (m.size > 6) return null; // Too many distinct radicals -> fall back to numeric
+      let piC = this.piCoeff;
+      if (o.piCoeff) piC = piC ? piC.add(o.piCoeff) : o.piCoeff;
+      if (piC && piC.isZero()) piC = null;
+      return new ExactVal(m, piC, this.exactOrigin && o.exactOrigin);
+    }
+
+    sub(o) { return this.add(o.neg()); }
+
+    mul(o) {
+      // Disallow pi * pi or pi * radical (keep clean linear form)
+      if (this.piCoeff && o.piCoeff) return null;
+      if (this.piCoeff && !o.isPureRational()) return null;
+      if (o.piCoeff && !this.isPureRational()) return null;
+      const origin = this.exactOrigin && o.exactOrigin;
+      if (this.piCoeff && o.isPureRational()) {
+        const r = o.getRational();
+        const m = new Map();
+        const t1 = this.terms.get(1n);
+        if (t1) { const p = t1.mul(r); if (!p.isZero()) m.set(1n, p); }
+        const pc = this.piCoeff.mul(r);
+        return new ExactVal(m, pc.isZero() ? null : pc, origin);
+      }
+      if (o.piCoeff && this.isPureRational()) return o.mul(this);
+
+      const m = new Map();
+      for (const [k1, v1] of this.terms.entries()) {
+        for (const [k2, v2] of o.terms.entries()) {
+          const prod = k1 * k2;
+          const { out, inside } = factorSquareFree(prod);
+          const coeff = v1.mul(v2).mul(new ExactFrac(out, 1n));
+          if (!coeff.isZero()) {
+            const cur = m.get(inside);
+            const nxt = cur ? cur.add(coeff) : coeff;
+            if (nxt.isZero()) m.delete(inside); else m.set(inside, nxt);
+          }
+        }
+      }
+      if (m.size > 6) return null;
+      return new ExactVal(m, null, origin);
+    }
+
+    div(o) {
+      if (o.isZero()) throw new Error('Math ERROR: Chia cho 0');
+      const origin = this.exactOrigin && o.exactOrigin;
+      // Division by pure rational
+      if (o.isPureRational()) {
+        const r = o.getRational();
+        const inv = new ExactFrac(r.d, r.n);
+        return this.mul(ExactVal.fromFrac(inv, origin));
+      }
+      // Division of pure pi by pure pi -> rational!
+      if (this.isPurePi() && o.isPurePi()) {
+        return ExactVal.fromFrac(this.piCoeff.div(o.piCoeff), origin);
+      }
+      if (this.piCoeff || o.piCoeff) return null;
+      // Division by single radical term c * sqrt(k)
+      if (o.terms.size === 1) {
+        const [[k, c]] = o.terms.entries();
+        // 1 / (c * sqrt(k)) = sqrt(k) / (c * k)
+        const inv = ExactVal.fromSqrt(k, new ExactFrac(1n, 1n).div(c.mul(new ExactFrac(k, 1n))));
+        inv.exactOrigin = origin;
+        return this.mul(inv);
+      }
+      // Division by 2-term radical a*sqrt(k1) + b*sqrt(k2) -> multiply by conjugate
+      if (o.terms.size === 2) {
+        const entries = [...o.terms.entries()];
+        const [k1, c1] = entries[0];
+        const [k2, c2] = entries[1];
+        const conjMap = new Map([[k1, c1], [k2, c2.neg()]]);
+        const conj = new ExactVal(conjMap, null, origin);
+        // denom = c1^2 * k1 - c2^2 * k2
+        const denom = c1.mul(c1).mul(new ExactFrac(k1, 1n)).sub(c2.mul(c2).mul(new ExactFrac(k2, 1n)));
+        if (denom.isZero()) throw new Error('Math ERROR: Chia cho 0');
+        const num = this.mul(conj);
+        if (!num) return null;
+        return num.div(ExactVal.fromFrac(denom, origin));
+      }
+      return null;
+    }
+
+    powInt(k) {
+      if (!Number.isInteger(k) || Math.abs(k) > 20) return null;
+      if (this.isPureRational()) {
+        const r = this.getRational().powInt(k);
+        return r ? ExactVal.fromFrac(r, this.exactOrigin) : null;
+      }
+      if (this.piCoeff) return null;
+      if (k === 0) return ExactVal.fromInt(1);
+      if (k < 0) {
+        const pos = this.powInt(-k);
+        return pos ? ExactVal.fromInt(1).div(pos) : null;
+      }
+      let acc = ExactVal.fromInt(1);
+      acc.exactOrigin = this.exactOrigin;
+      for (let i = 0; i < k; i++) {
+        acc = acc.mul(this);
+        if (!acc) return null;
+      }
+      return acc;
+    }
+
+    sqrt() {
+      if (!this.isPureRational()) return null;
+      const r = this.getRational();
+      if (r.isNeg()) return null; // complex handled elsewhere
+      if (r.isZero()) return ExactVal.zero(this.exactOrigin);
+      // sqrt(n/d) = sqrt(n*d) / d
+      const prod = r.n * r.d;
+      const { out, inside } = factorSquareFree(prod);
+      const coeff = new ExactFrac(out, r.d);
+      const m = new Map();
+      m.set(inside, coeff);
+      return new ExactVal(m, null, this.exactOrigin);
+    }
+
+    toNumber() {
+      let s = 0;
+      for (const [k, c] of this.terms.entries()) {
+        s += c.toNumber() * (k === 1n ? 1 : Math.sqrt(Number(k)));
+      }
+      if (this.piCoeff) s += this.piCoeff.toNumber() * Math.PI;
+      return s;
+    }
+
+    // Format single term (exact text & HTML)
+    toDisplay() {
+      if (this.isZero()) return { text: '0', html: '0', isExact: true };
+      const partsT = [];
+      const partsH = [];
+
+      // Order: rational part first (if present), then radicals sorted ascending, then pi
+      const keys = [...this.terms.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+
+      const pushTerm = (coeff, symT, symH) => {
+        const neg = coeff.isNeg();
+        const absC = coeff.abs();
+        const isFirst = partsT.length === 0;
+        const sign = neg ? '−' : (isFirst ? '' : '+');
+
+        if (!symT) {
+          // Pure rational term
+          partsT.push(`${sign}${absC.toText()}`);
+          partsH.push(`${sign}${absC.toHtml()}`);
+          return;
+        }
+        // Term with symbol (sqrt(k) or pi)
+        if (absC.d === 1n) {
+          const mag = absC.n === 1n ? '' : absC.n.toString();
+          partsT.push(`${sign}${mag}${symT}`);
+          partsH.push(`${sign}${mag}${symH}`);
+        } else {
+          const numStr = absC.n === 1n ? '' : absC.n.toString();
+          partsT.push(`${sign}${numStr}${symT}/${absC.d}`);
+          partsH.push(`${sign}<span class="mp-frac"><span class="mp-num">${numStr}${symH}</span><span class="mp-den">${absC.d}</span></span>`);
+        }
+      };
+
+      for (const k of keys) {
+        const c = this.terms.get(k);
+        if (k === 1n) {
+          pushTerm(c, '', '');
+        } else {
+          pushTerm(c, `√(${k})`, `<span class="mp-sqrt"><span class="mp-rad">√</span><span class="mp-sqrt-body">${k}</span></span>`);
+        }
+      }
+      if (this.piCoeff) {
+        pushTerm(this.piCoeff, 'π', 'π');
+      }
+
+      // Clean √(3) -> √3 when single simple integer
+      const text = partsT.join('').replace(/√\((\d+)\)/g, '√$1');
+      const html = partsH.join('');
+      return { text, html, isExact: true };
+    }
+  }
+
+  // Exact trigonometric values for angles in multiples of 15 degrees
+  function exactTrigDeg(fn, degFrac) {
+    // Normalize degFrac mod 360
+    if (!degFrac) return null;
+    // Check if degFrac is multiple of 15 degrees: (degFrac / 15) must be integer
+    const q = degFrac.div(new ExactFrac(15n, 1n));
+    if (!q.isInt()) return null;
+    let m = Number(((q.n % 24n) + 24n) % 24n); // 0..23 representing m * 15 deg
+    const deg = m * 15;
+
+    const F = (n, d = 1n) => ExactVal.fromFrac(new ExactFrac(BigInt(n), BigInt(d)));
+    const S = (rad, n = 1n, d = 1n) => ExactVal.fromSqrt(BigInt(rad), new ExactFrac(BigInt(n), BigInt(d)));
+
+    // First quadrant 0, 15, 30, 45, 60, 75, 90
+    function sinQ1(a) {
+      if (a === 0) return F(0);
+      if (a === 15) return S(6, 1, 4).sub(S(2, 1, 4));
+      if (a === 30) return F(1, 2);
+      if (a === 45) return S(2, 1, 2);
+      if (a === 60) return S(3, 1, 2);
+      if (a === 75) return S(6, 1, 4).add(S(2, 1, 4));
+      if (a === 90) return F(1);
+      return null;
+    }
+
+    function sinDeg(a) {
+      if (a <= 90) return sinQ1(a);
+      if (a <= 180) return sinQ1(180 - a);
+      if (a <= 270) return sinQ1(a - 180).neg();
+      return sinQ1(360 - a).neg();
+    }
+
+    function cosDeg(a) {
+      return sinDeg((a + 90) % 360);
+    }
+
+    if (fn === 'sin') return sinDeg(deg);
+    if (fn === 'cos') return cosDeg(deg);
+    if (fn === 'tan') {
+      if (deg === 90 || deg === 270) throw new Error('Math ERROR');
+      const s = sinDeg(deg), c = cosDeg(deg);
+      return s && c ? s.div(c) : null;
+    }
+    return null;
+  }
+
+  function exactTrig(fn, argExact, angleUnit) {
+    if (!argExact) return null;
+    if (angleUnit === 'DEG') {
+      if (!argExact.isPureRational()) return null;
+      return exactTrigDeg(fn, argExact.getRational());
+    }
+    if (angleUnit === 'GRA') {
+      if (!argExact.isPureRational()) return null;
+      // 100 GRA = 90 DEG -> deg = gra * 9 / 10
+      const deg = argExact.getRational().mul(new ExactFrac(9n, 10n));
+      return exactTrigDeg(fn, deg);
+    }
+    if (angleUnit === 'RAD') {
+      if (argExact.isZero()) return exactTrigDeg(fn, new ExactFrac(0n, 1n));
+      if (argExact.isPurePi()) {
+        // piCoeff * pi rad = piCoeff * 180 deg
+        const deg = argExact.piCoeff.mul(new ExactFrac(180n, 1n));
+        return exactTrigDeg(fn, deg);
+      }
+    }
+    return null;
+  }
+
+  // Exact log_base(val) when val = base^(p/q) for small integers
+  function exactLogBase(baseFrac, valFrac) {
+    if (!baseFrac || !valFrac || !baseFrac.isInt() || baseFrac.n <= 1n) return null;
+    if (valFrac.isNeg() || valFrac.isZero()) throw new Error('Math ERROR');
+    const b = baseFrac.n;
+    // Check if n and d are exact powers of b
+    const logPow = (num) => {
+      if (num === 1n) return 0n;
+      let k = 0n, cur = num;
+      while (cur % b === 0n && k < 100n) { cur /= b; k++; }
+      return cur === 1n ? k : null;
+    };
+    const kn = logPow(valFrac.n);
+    const kd = logPow(valFrac.d);
+    if (kn !== null && kd !== null) return ExactVal.fromInt(kn - kd);
+    return null;
+  }
+
+  function factorialBig(n) {
+    if (!Number.isInteger(n) || n < 0) throw new Error('Math ERROR');
+    if (n > 500) throw new Error('Math ERROR: Tràn số giai thừa');
+    let res = 1n;
+    for (let i = 2n; i <= BigInt(n); i++) res *= i;
+    return res;
+  }
+
+  function nPrBig(n, r) {
+    if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw new Error('Math ERROR');
+    if (n > 500) throw new Error('Math ERROR');
+    let res = 1n;
+    for (let i = BigInt(n - r + 1); i <= BigInt(n); i++) res *= i;
+    return res;
+  }
+
+  function nCrBig(n, r) {
+    if (!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) throw new Error('Math ERROR');
+    if (n > 500) throw new Error('Math ERROR');
+    r = Math.min(r, n - r);
+    let num = 1n, den = 1n;
+    for (let i = 1n; i <= BigInt(r); i++) {
+      num *= BigInt(n) - i + 1n;
+      den *= i;
+    }
+    return num / den;
+  }
+
+  const CasioExactEngine = {
+    ExactFrac,
+    ExactVal,
+    absBig,
+    gcdBig,
+    lcmBig,
+    isqrtBig,
+    factorSquareFree,
+    exactTrig,
+    exactLogBase,
+    factorialBig,
+    nPrBig,
+    nCrBig
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioExactEngine;
+  if (root) root.CasioExactEngine = CasioExactEngine;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
+  <script data-module="parser.js">
+/* =============================================================================
+   MODULE: CasioMathParser (Tokenizer, AST Parser, Symbolic Diff/Int, Dual Evaluator)
+   Works in both Browser (globalThis.CasioMathParser) and Node.js (module.exports)
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  const MAX_EXPR_LENGTH = 500;
+  const MAX_DEPTH = 60;
+
+  function getExact() {
+    if (root && root.CasioExactEngine) return root.CasioExactEngine;
+    
+    return null;
+  }
+
+  function preprocessExpr(raw) {
+    let s = String(raw || '').trim();
+    if (s.length > MAX_EXPR_LENGTH) throw new Error('Length ERROR: Biểu thức quá dài (>500 ký tự)');
+    s = s
+      .replace(/×/g, '*').replace(/÷R/g, '÷R').replace(/÷(?!R)/g, '/')
+      .replace(/[−–—]/g, '-').replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+      .replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁻¹/g, '^(-1)')
+      .replace(/∠/g, '@').replace(/°/g, 'deg')
+      .replace(/log₁₀\(/g, 'log(').replace(/sin⁻¹\(/g, 'asin(')
+      .replace(/cos⁻¹\(/g, 'acos(').replace(/tan⁻¹\(/g, 'atan(')
+      .replace(/sinh⁻¹\(/g, 'asinh(').replace(/cosh⁻¹\(/g, 'acosh(').replace(/tanh⁻¹\(/g, 'atanh(')
+      .replace(/10\^\(/g, '10^(').replace(/e\^\(/g, 'exp(');
+    // Mixed fraction syntax a⌟b⌟c -> mixed(a,b,c)
+    s = s.replace(/(\d+)\s*⌟\s*(\d+)\s*⌟\s*(\d+)/g, 'mixed($1,$2,$3)');
+    return s;
+  }
+
+  function tokenize(rawExpr) {
+    const expr = preprocessExpr(rawExpr);
+    if (!expr) throw new Error('Syntax ERROR: Biểu thức rỗng');
+    const tokens = [];
+    let i = 0;
+    const n = expr.length;
+
+    while (i < n) {
+      const c = expr[i];
+      if (/\s/.test(c)) { i++; continue; }
+
+      // ÷R integer division with remainder
+      if (expr.slice(i, i + 2) === '÷R') {
+        tokens.push({ t: 'op', v: '÷R' }); i += 2; continue;
+      }
+
+      // Numbers (including decimals and scientific notation)
+      if (/[0-9.]/.test(c)) {
+        let j = i, dot = 0;
+        while (j < n && /[0-9.]/.test(expr[j])) {
+          if (expr[j] === '.') dot++;
+          j++;
+        }
+        if (dot > 1) throw new Error('Syntax ERROR: Số thập phân không hợp lệ');
+        // Scientific notation e.g. 1.5E-3 or 2e5 (only when followed by digits or +/-digits)
+        if (j < n && (expr[j] === 'E' || expr[j] === 'e')) {
+          const rest = expr.slice(j + 1);
+          const em = rest.match(/^[+-]?\d+/);
+          if (em) j += 1 + em[0].length;
+        }
+        const numStr = expr.slice(i, j);
+        if (numStr === '.') throw new Error('Syntax ERROR');
+        tokens.push({ t: 'num', v: numStr, isDec: numStr.includes('.') || /[eE]/.test(numStr) });
+        i = j; continue;
+      }
+
+      // Identifiers (functions, constants, variables, P/C combinatorics)
+      if (/[a-zA-Z_]/.test(c)) {
+        let j = i;
+        while (j < n && /[a-zA-Z_]/.test(expr[j])) j++;
+        const word = expr.slice(i, j);
+        const lower = word.toLowerCase();
+        const prev = tokens[tokens.length - 1];
+        // Handle 12P3 / 12C3 combinatorics
+        if ((word === 'P' || word === 'C') && prev && (prev.t === 'num' || prev.t === 'rp' || prev.t === 'id')) {
+          tokens.push({ t: 'comb', v: word });
+          i = j; continue;
+        }
+        const KNOWN_WORDS = new Set([
+          'sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','asinh','acosh','atanh',
+          'log','ln','logb','sqrt','cbrt','nroot','abs','arg','conj','gcd','lcm',
+          'int','ddx','lim','sum','prod','pol','rec','ran','ranint','atwt','mixed','exp',
+          'pi','ans','preans','deg','e','i'
+        ]);
+        if (KNOWN_WORDS.has(lower)) {
+          if (lower === 'deg') tokens.push({ t: 'deg', v: '°' });
+          else tokens.push({ t: 'id', v: word, low: lower });
+        } else if (word.length > 1 && /^[A-Fa-fxyzMeI]+$/.test(word)) {
+          // Split implicit variable chains like "2xy" -> x, y
+          for (const ch of word) tokens.push({ t: 'id', v: ch, low: ch.toLowerCase() });
+        } else {
+          tokens.push({ t: 'id', v: word, low: lower });
+        }
+        i = j; continue;
+      }
+
+      if (c === '(') { tokens.push({ t: 'lp', v: '(' }); i++; continue; }
+      if (c === ')') { tokens.push({ t: 'rp', v: ')' }); i++; continue; }
+      if (c === ',') { tokens.push({ t: 'comma', v: ',' }); i++; continue; }
+      if ('+-*/^!%@'.includes(c)) { tokens.push({ t: 'op', v: c }); i++; continue; }
+
+      throw new Error(`Syntax ERROR: Ký tự không hợp lệ "${c}"`);
+    }
+    return tokens;
+  }
+
+  const FUNC_NAMES = new Set([
+    'sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','asinh','acosh','atanh',
+    'log','ln','logb','sqrt','cbrt','nroot','abs','arg','conj','gcd','lcm',
+    'int','ddx','lim','sum','prod','pol','rec','ran','ranint','atwt','mixed','exp'
+  ]);
+
+  function parseToAST(rawExpr) {
+    const tokens = tokenize(rawExpr);
+    let pos = 0;
+    let depth = 0;
+
+    function peek(off = 0) { return tokens[pos + off]; }
+    function next() { return tokens[pos++]; }
+    function enter() { if (++depth > MAX_DEPTH) throw new Error('Stack ERROR: Biểu thức lồng nhau quá sâu'); }
+    function leave() { depth--; }
+
+    function parseAddSub() {
+      enter();
+      let left = parseMulDiv();
+      while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = next().v;
+        const right = parseMulDiv();
+        left = { type: 'BinOp', op, left, right };
+      }
+      leave();
+      return left;
+    }
+
+    function parseMulDiv() {
+      enter();
+      let left = parseImplicitMul();
+      while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/' || peek().v === '÷R')) {
+        const op = next().v;
+        const right = parseImplicitMul();
+        left = { type: 'BinOp', op, left, right };
+      }
+      leave();
+      return left;
+    }
+
+    function canStartImplicit(tk) {
+      if (!tk) return false;
+      return tk.t === 'lp' || tk.t === 'id' || tk.t === 'num';
+    }
+
+    function parseImplicitMul() {
+      enter();
+      let left = parseComb();
+      while (canStartImplicit(peek())) {
+        const right = parseComb();
+        left = { type: 'BinOp', op: '*', implicit: true, left, right };
+      }
+      leave();
+      return left;
+    }
+
+    function parseComb() {
+      enter();
+      let left = parseUnary();
+      while (peek() && peek().t === 'comb') {
+        const op = next().v;
+        const right = parseUnary();
+        left = { type: 'BinOp', op, left, right };
+      }
+      leave();
+      return left;
+    }
+
+    function parseUnary() {
+      enter();
+      if (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = next().v;
+        const arg = parseUnary();
+        leave();
+        return op === '-' ? { type: 'Unary', op: '-', arg } : arg;
+      }
+      const res = parsePolar();
+      leave();
+      return res;
+    }
+
+    function parsePolar() {
+      enter();
+      let left = parsePower();
+      if (peek() && peek().t === 'op' && peek().v === '@') {
+        next();
+        const right = parsePower();
+        left = { type: 'BinOp', op: '@', left, right };
+      }
+      leave();
+      return left;
+    }
+
+    function parsePower() {
+      enter();
+      let base = parsePostfix();
+      if (peek() && peek().t === 'op' && peek().v === '^') {
+        next();
+        const exp = parseUnary(); // Right-associative: 2^3^2 = 2^(3^2), 2^-3 = 2^(-3)
+        base = { type: 'BinOp', op: '^', left: base, right: exp };
+      }
+      leave();
+      return base;
+    }
+
+    function parsePostfix() {
+      enter();
+      let node = parsePrimary();
+      while (peek() && ((peek().t === 'op' && (peek().v === '!' || peek().v === '%')) || peek().t === 'deg')) {
+        const tk = next();
+        node = { type: 'Postfix', op: tk.t === 'deg' ? '°' : tk.v, arg: node };
+      }
+      leave();
+      return node;
+    }
+
+    function parsePrimary() {
+      const tk = peek();
+      if (!tk) throw new Error('Syntax ERROR: Biểu thức chưa hoàn chỉnh');
+
+      if (tk.t === 'num') {
+        next();
+        return { type: 'Num', raw: tk.v, isDec: tk.isDec };
+      }
+
+      if (tk.t === 'lp') {
+        next();
+        const expr = parseAddSub();
+        if (!peek() || peek().t !== 'rp') throw new Error('Syntax ERROR: Thiếu dấu ngoặc đóng )');
+        next();
+        return expr;
+      }
+
+      if (tk.t === 'id') {
+        next();
+        const low = tk.low;
+        if (FUNC_NAMES.has(low)) {
+          // Function call with parentheses or single-term argument (e.g. sqrt 12, sin 30)
+          if (peek() && peek().t === 'lp') {
+            next();
+            const args = [];
+            if (peek() && peek().t !== 'rp') {
+              args.push(parseAddSub());
+              while (peek() && peek().t === 'comma') {
+                next();
+                args.push(parseAddSub());
+              }
+            }
+            if (!peek() || peek().t !== 'rp') throw new Error(`Syntax ERROR: Thiếu dấu ) cho hàm ${tk.v}`);
+            next();
+            return { type: 'Call', name: low, args };
+          }
+          // Implicit single argument like "sqrt12" or "sin30"
+          if (low === 'ran') return { type: 'Call', name: 'ran', args: [] };
+          const arg = parseUnary();
+          return { type: 'Call', name: low, args: [arg] };
+        }
+        return { type: 'Var', name: tk.v, low };
+      }
+
+      throw new Error(`Syntax ERROR: Không hiểu "${tk.v}"`);
+    }
+
+    const ast = parseAddSub();
+    if (pos < tokens.length) {
+      throw new Error(`Syntax ERROR: Dư ký tự "${tokens[pos].v}"`);
+    }
+    return ast;
+  }
+
+  /* ===========================================================================
+     SYMBOLIC DIFFERENTIATION & POLYNOMIAL INTEGRATION ON AST
+     =========================================================================== */
+  function isNumNode(n, val = null) {
+    if (!n || n.type !== 'Num') return false;
+    return val === null ? true : Number(n.raw) === val;
+  }
+
+  function simplifyAST(node) {
+    if (!node) return node;
+    if (node.type === 'Unary') {
+      const a = simplifyAST(node.arg);
+      if (node.op === '-' && isNumNode(a, 0)) return { type: 'Num', raw: '0', isDec: false };
+      if (node.op === '-' && a.type === 'Unary' && a.op === '-') return a.arg;
+      return { type: 'Unary', op: node.op, arg: a };
+    }
+    if (node.type === 'Call') {
+      return { type: 'Call', name: node.name, args: node.args.map(simplifyAST) };
+    }
+    if (node.type === 'BinOp') {
+      const l = simplifyAST(node.left), r = simplifyAST(node.right);
+      if (l.type === 'Num' && r.type === 'Num' && !l.isDec && !r.isDec) {
+        const a = Number(l.raw), b = Number(r.raw);
+        if (node.op === '+') return { type: 'Num', raw: String(a + b), isDec: false };
+        if (node.op === '-') return { type: 'Num', raw: String(a - b), isDec: false };
+        if (node.op === '*') return { type: 'Num', raw: String(a * b), isDec: false };
+        if (node.op === '^' && b >= 0 && b <= 10) return { type: 'Num', raw: String(Math.pow(a, b)), isDec: false };
+      }
+      if (node.op === '+') {
+        if (isNumNode(l, 0)) return r;
+        if (isNumNode(r, 0)) return l;
+      }
+      if (node.op === '-') {
+        if (isNumNode(r, 0)) return l;
+        if (isNumNode(l, 0)) return simplifyAST({ type: 'Unary', op: '-', arg: r });
+      }
+      if (node.op === '*') {
+        if (isNumNode(l, 0) || isNumNode(r, 0)) return { type: 'Num', raw: '0', isDec: false };
+        if (isNumNode(l, 1)) return r;
+        if (isNumNode(r, 1)) return l;
+        // Fold c1 * (c2 * u) -> (c1*c2) * u
+        if (l.type === 'Num' && r.type === 'BinOp' && r.op === '*' && r.left.type === 'Num') {
+          return simplifyAST({ type: 'BinOp', op: '*', left: { type: 'Num', raw: String(Number(l.raw) * Number(r.left.raw)), isDec: l.isDec || r.left.isDec }, right: r.right });
+        }
+      }
+      if (node.op === '/') {
+        if (isNumNode(l, 0)) return { type: 'Num', raw: '0', isDec: false };
+        if (isNumNode(r, 1)) return l;
+      }
+      if (node.op === '^') {
+        if (isNumNode(r, 0)) return { type: 'Num', raw: '1', isDec: false };
+        if (isNumNode(r, 1)) return l;
+        if (isNumNode(l, 0)) return { type: 'Num', raw: '0', isDec: false };
+        if (isNumNode(l, 1)) return { type: 'Num', raw: '1', isDec: false };
+      }
+      return { type: 'BinOp', op: node.op, left: l, right: r };
+    }
+    return node;
+  }
+
+  function dependsOn(node, varName = 'x') {
+    if (!node) return false;
+    if (node.type === 'Var') return node.low === varName.toLowerCase();
+    if (node.type === 'Unary' || node.type === 'Postfix') return dependsOn(node.arg, varName);
+    if (node.type === 'BinOp') return dependsOn(node.left, varName) || dependsOn(node.right, varName);
+    if (node.type === 'Call') return node.args.some(a => dependsOn(a, varName));
+    return false;
+  }
+
+  function diffAST(node, varName = 'x') {
+    const N = (v) => ({ type: 'Num', raw: String(v), isDec: !Number.isInteger(v) });
+    const Bin = (op, left, right) => ({ type: 'BinOp', op, left, right });
+    const Call = (name, args) => ({ type: 'Call', name, args });
+
+    if (!dependsOn(node, varName)) return N(0);
+    if (node.type === 'Var') return node.low === varName.toLowerCase() ? N(1) : N(0);
+    if (node.type === 'Unary') return { type: 'Unary', op: node.op, arg: diffAST(node.arg, varName) };
+
+    if (node.type === 'BinOp') {
+      const u = node.left, v = node.right;
+      const du = diffAST(u, varName), dv = diffAST(v, varName);
+      if (node.op === '+' || node.op === '-') return Bin(node.op, du, dv);
+      if (node.op === '*') return Bin('+', Bin('*', du, v), Bin('*', u, dv));
+      if (node.op === '/') return Bin('/', Bin('-', Bin('*', du, v), Bin('*', u, dv)), Bin('^', v, N(2)));
+      if (node.op === '^') {
+        if (!dependsOn(v, varName)) {
+          // Power rule: v * u^(v-1) * du
+          return Bin('*', Bin('*', v, Bin('^', u, Bin('-', v, N(1)))), du);
+        }
+        if (!dependsOn(u, varName)) {
+          // Exponential rule: u^v * ln(u) * dv
+          return Bin('*', Bin('*', node, Call('ln', [u])), dv);
+        }
+        // General u^v = exp(v * ln(u))
+        return Bin('*', node, Bin('+', Bin('*', dv, Call('ln', [u])), Bin('*', v, Bin('/', du, u))));
+      }
+    }
+
+    if (node.type === 'Call' && node.args.length === 1) {
+      const u = node.args[0], du = diffAST(u, varName);
+      switch (node.name) {
+        case 'sin': return Bin('*', Call('cos', [u]), du);
+        case 'cos': return Bin('*', { type: 'Unary', op: '-', arg: Call('sin', [u]) }, du);
+        case 'tan': return Bin('/', du, Bin('^', Call('cos', [u]), N(2)));
+        case 'ln': return Bin('/', du, u);
+        case 'log': return Bin('/', du, Bin('*', u, Call('ln', [N(10)])));
+        case 'exp': return Bin('*', Call('exp', [u]), du);
+        case 'sqrt': return Bin('/', du, Bin('*', N(2), Call('sqrt', [u])));
+        default: return null;
+      }
+    }
+    return null;
+  }
+
+  function astToString(node, parentPrec = 0) {
+    if (!node) return '';
+    if (node.type === 'Num') return node.raw;
+    if (node.type === 'Var') return node.name;
+    if (node.type === 'Unary') {
+      const s = astToString(node.arg, 3);
+      return node.op === '-' ? `-${s}` : s;
+    }
+    if (node.type === 'Postfix') return `${astToString(node.arg, 5)}${node.op}`;
+    if (node.type === 'Call') return `${node.name}(${node.args.map(a => astToString(a, 0)).join(', ')})`;
+    if (node.type === 'BinOp') {
+      const precMap = { '+': 1, '-': 1, '*': 2, '/': 2, '^': 4 };
+      const p = precMap[node.op] || 2;
+      const l = astToString(node.left, p);
+      const r = astToString(node.right, node.op === '^' ? p : p + 1);
+      let s;
+      if (node.op === '*' && node.left.type === 'Num' && (node.right.type === 'Var' || node.right.type === 'BinOp' && node.right.op === '^' && node.right.left.type === 'Var')) {
+        s = `${l}${r}`;
+      } else if (node.op === '+' || node.op === '-') {
+        s = `${l} ${node.op} ${r}`;
+      } else {
+        s = `${l}${node.op}${r}`;
+      }
+      return p < parentPrec ? `(${s})` : s;
+    }
+    return '';
+  }
+
+  // Extract polynomial coefficients map { deg -> ExactFrac } if AST is a pure polynomial in varName
+  function extractPolynomial(node, varName = 'x') {
+    const E = getExact();
+    if (!E) return null;
+    const { ExactFrac } = E;
+
+    const addPoly = (a, b, sign = 1n) => {
+      const out = new Map(a);
+      for (const [d, c] of b.entries()) {
+        const cur = out.get(d) || new ExactFrac(0n, 1n);
+        const nxt = sign === 1n ? cur.add(c) : cur.sub(c);
+        if (nxt.isZero()) out.delete(d); else out.set(d, nxt);
+      }
+      return out;
+    };
+    const mulPoly = (a, b) => {
+      const out = new Map();
+      for (const [d1, c1] of a.entries()) {
+        for (const [d2, c2] of b.entries()) {
+          if (d1 + d2 > 12) return null;
+          const cur = out.get(d1 + d2) || new ExactFrac(0n, 1n);
+          const nxt = cur.add(c1.mul(c2));
+          if (nxt.isZero()) out.delete(d1 + d2); else out.set(d1 + d2, nxt);
+        }
+      }
+      return out;
+    };
+
+    if (node.type === 'Num') {
+      const f = ExactFrac.fromString(node.raw);
+      return f ? new Map([[0, f]]) : null;
+    }
+    if (node.type === 'Var') {
+      if (node.low === varName.toLowerCase()) return new Map([[1, new ExactFrac(1n, 1n)]]);
+      return null;
+    }
+    if (node.type === 'Unary') {
+      const p = extractPolynomial(node.arg, varName);
+      if (!p) return null;
+      return node.op === '-' ? addPoly(new Map(), p, -1n) : p;
+    }
+    if (node.type === 'BinOp') {
+      const p1 = extractPolynomial(node.left, varName);
+      const p2 = extractPolynomial(node.right, varName);
+      if (!p1 || !p2) return null;
+      if (node.op === '+') return addPoly(p1, p2, 1n);
+      if (node.op === '-') return addPoly(p1, p2, -1n);
+      if (node.op === '*') return mulPoly(p1, p2);
+      if (node.op === '/') {
+        if (p2.size === 1 && p2.has(0)) {
+          const c = p2.get(0);
+          if (c.isZero()) throw new Error('Math ERROR: Chia cho 0');
+          const inv = new Map([[0, new ExactFrac(c.d, c.n)]]);
+          return mulPoly(p1, inv);
+        }
+        return null;
+      }
+      if (node.op === '^') {
+        if (p2.size === 1 && p2.has(0)) {
+          const expF = p2.get(0);
+          if (expF.isInt() && expF.n >= 0n && expF.n <= 10n) {
+            let acc = new Map([[0, new ExactFrac(1n, 1n)]]);
+            for (let i = 0n; i < expF.n; i++) { acc = mulPoly(acc, p1); if (!acc) return null; }
+            return acc;
+          }
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  // Exact definite integral for polynomial AST on exact rational bounds [a, b]
+  function exactPolyIntegral(node, aFrac, bFrac, varName = 'x') {
+    const E = getExact();
+    if (!E || !aFrac || !bFrac) return null;
+    const { ExactFrac, ExactVal } = E;
+    const poly = extractPolynomial(node, varName);
+    if (!poly) return null;
+
+    const evalAnti = (xFrac) => {
+      let sum = new ExactFrac(0n, 1n);
+      for (const [deg, coeff] of poly.entries()) {
+        const pow = xFrac.powInt(deg + 1);
+        if (!pow) return null;
+        sum = sum.add(coeff.div(new ExactFrac(BigInt(deg + 1), 1n)).mul(pow));
+      }
+      return sum;
+    };
+    const Fb = evalAnti(bFrac), Fa = evalAnti(aFrac);
+    if (!Fb || !Fa) return null;
+    return ExactVal.fromFrac(Fb.sub(Fa), true);
+  }
+
+  // Evaluate AST in Exact Mode (returns ExactVal or null if cannot be represented exactly)
+  function evalASTExact(node, ctx) {
+    const E = getExact();
+    if (!E) return null;
+    const { ExactFrac, ExactVal, exactTrig, exactLogBase, factorialBig, nPrBig, nCrBig, gcdBig, lcmBig } = E;
+
+    if (node.type === 'Num') {
+      const f = ExactFrac.fromString(node.raw);
+      return f ? ExactVal.fromFrac(f, !node.isDec) : null;
+    }
+    if (node.type === 'Var') {
+      const low = node.low;
+      if (low === 'pi') return ExactVal.pi();
+      if (low === 'e' || low === 'i') return null; // Transcendental / Complex handled in numeric or special Call
+      // Check extraVars or varsMap
+      const vMap = ctx.extraVars || {};
+      const gMap = ctx.varsMap || {};
+      let val = undefined;
+      if (Object.prototype.hasOwnProperty.call(vMap, node.name)) val = vMap[node.name];
+      else if (Object.prototype.hasOwnProperty.call(vMap, low)) val = vMap[low];
+      else if (low === 'ans' && Object.prototype.hasOwnProperty.call(gMap, 'Ans')) val = gMap.Ans;
+      else if (low === 'preans' && Object.prototype.hasOwnProperty.call(gMap, 'PreAns')) val = gMap.PreAns;
+      else if (Object.prototype.hasOwnProperty.call(gMap, node.name)) val = gMap[node.name];
+      if (val instanceof ExactVal) return val;
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        if (Number.isInteger(val)) return ExactVal.fromInt(val);
+        return null;
+      }
+      return null;
+    }
+    if (node.type === 'Unary') {
+      const a = evalASTExact(node.arg, ctx);
+      return a ? (node.op === '-' ? a.neg() : a) : null;
+    }
+    if (node.type === 'Postfix') {
+      const a = evalASTExact(node.arg, ctx);
+      if (!a || !a.isPureRational()) return null;
+      const r = a.getRational();
+      if (node.op === '!') {
+        if (!r.isInt() || r.n < 0n || r.n > 500n) return null;
+        return ExactVal.fromFrac(new ExactFrac(factorialBig(Number(r.n)), 1n), a.exactOrigin);
+      }
+      if (node.op === '%') {
+        return ExactVal.fromFrac(r.div(new ExactFrac(100n, 1n)), a.exactOrigin);
+      }
+      if (node.op === '°') return a; // Handled by trig
+      return null;
+    }
+    if (node.type === 'BinOp') {
+      const l = evalASTExact(node.left, ctx);
+      const r = evalASTExact(node.right, ctx);
+      if (!l || !r) return null;
+      if (node.op === '+') return l.add(r);
+      if (node.op === '-') return l.sub(r);
+      if (node.op === '*') return l.mul(r);
+      if (node.op === '/') return l.div(r);
+      if (node.op === '^') {
+        if (r.isPureRational()) {
+          const rf = r.getRational();
+          if (rf.isInt()) return l.powInt(Number(rf.n));
+          // Square root via ^(1/2)
+          if (rf.n === 1n && rf.d === 2n) return l.sqrt();
+        }
+        return null;
+      }
+      if (node.op === 'P' || node.op === 'C') {
+        if (!l.isPureRational() || !r.isPureRational()) return null;
+        const lf = l.getRational(), rf = r.getRational();
+        if (!lf.isInt() || !rf.isInt()) return null;
+        const val = node.op === 'P' ? nPrBig(Number(lf.n), Number(rf.n)) : nCrBig(Number(lf.n), Number(rf.n));
+        return ExactVal.fromFrac(new ExactFrac(val, 1n), true);
+      }
+      return null;
+    }
+    if (node.type === 'Call') {
+      const nm = node.name;
+      // Special exact ln(e) = 1 and ln(e^k) = k
+      if (nm === 'ln' && node.args.length === 1) {
+        const arg = node.args[0];
+        if (arg.type === 'Var' && arg.low === 'e') return ExactVal.fromInt(1);
+        if (arg.type === 'BinOp' && arg.op === '^' && arg.left.type === 'Var' && arg.left.low === 'e') {
+          return evalASTExact(arg.right, ctx);
+        }
+        if (arg.type === 'Call' && arg.name === 'exp' && arg.args.length === 1) {
+          return evalASTExact(arg.args[0], ctx);
+        }
+        const ev = evalASTExact(arg, ctx);
+        if (ev && ev.isPureRational() && ev.getRational().isOne()) return ExactVal.fromInt(0);
+        return null;
+      }
+      if (nm === 'mixed' && node.args.length === 3) {
+        const w = evalASTExact(node.args[0], ctx);
+        const nu = evalASTExact(node.args[1], ctx);
+        const de = evalASTExact(node.args[2], ctx);
+        if (w && nu && de && w.isPureRational() && nu.isPureRational() && de.isPureRational()) {
+          return w.add(nu.div(de));
+        }
+        return null;
+      }
+      if (nm === 'sqrt' && node.args.length === 1) {
+        const a = evalASTExact(node.args[0], ctx);
+        return a ? a.sqrt() : null;
+      }
+      if (nm === 'abs' && node.args.length === 1) {
+        const a = evalASTExact(node.args[0], ctx);
+        if (a && a.isPureRational()) return ExactVal.fromFrac(a.getRational().abs(), a.exactOrigin);
+        return null;
+      }
+      if ((nm === 'sin' || nm === 'cos' || nm === 'tan') && node.args.length === 1) {
+        const rawArg = node.args[0];
+        const forcedDeg = rawArg.type === 'Postfix' && rawArg.op === '°';
+        const inner = forcedDeg ? rawArg.arg : rawArg;
+        const a = evalASTExact(inner, ctx);
+        return exactTrig(nm, a, forcedDeg ? 'DEG' : (ctx.angleUnit || 'DEG'));
+      }
+      if (nm === 'log' && node.args.length === 1) {
+        const a = evalASTExact(node.args[0], ctx);
+        if (a && a.isPureRational()) return exactLogBase(new ExactFrac(10n, 1n), a.getRational());
+        return null;
+      }
+      if (nm === 'logb' && node.args.length === 2) {
+        const b = evalASTExact(node.args[0], ctx);
+        const a = evalASTExact(node.args[1], ctx);
+        if (b && a && b.isPureRational() && a.isPureRational()) return exactLogBase(b.getRational(), a.getRational());
+        return null;
+      }
+      if ((nm === 'gcd' || nm === 'lcm') && node.args.length === 2) {
+        const a = evalASTExact(node.args[0], ctx);
+        const b = evalASTExact(node.args[1], ctx);
+        if (a && b && a.isPureRational() && b.isPureRational()) {
+          const af = a.getRational(), bf = b.getRational();
+          if (af.isInt() && bf.isInt()) {
+            const res = nm === 'gcd' ? gcdBig(af.n, bf.n) : lcmBig(af.n, bf.n);
+            return ExactVal.fromFrac(new ExactFrac(res, 1n), true);
+          }
+        }
+        return null;
+      }
+      if (nm === 'int' && node.args.length === 3) {
+        const a = evalASTExact(node.args[1], ctx);
+        const b = evalASTExact(node.args[2], ctx);
+        if (a && b && a.isPureRational() && b.isPureRational()) {
+          return exactPolyIntegral(node.args[0], a.getRational(), b.getRational(), 'x');
+        }
+        return null;
+      }
+      if (nm === 'ddx' && node.args.length === 2) {
+        const dNode = simplifyAST(diffAST(node.args[0], 'x'));
+        const x0 = evalASTExact(node.args[1], ctx);
+        if (dNode && x0) {
+          return evalASTExact(dNode, { ...ctx, extraVars: { ...(ctx.extraVars || {}), x: x0 } });
+        }
+        return null;
+      }
+      if ((nm === 'sum' || nm === 'prod') && node.args.length === 3) {
+        const a = evalASTExact(node.args[1], ctx);
+        const b = evalASTExact(node.args[2], ctx);
+        if (a && b && a.isPureRational() && b.isPureRational()) {
+          const af = a.getRational(), bf = b.getRational();
+          if (af.isInt() && bf.isInt()) {
+            const lo = Number(af.n), hi = Number(bf.n);
+            if (hi - lo >= 0 && hi - lo <= 200) {
+              let acc = nm === 'sum' ? ExactVal.fromInt(0) : ExactVal.fromInt(1);
+              for (let k = lo; k <= hi; k++) {
+                const term = evalASTExact(node.args[0], { ...ctx, extraVars: { ...(ctx.extraVars || {}), x: ExactVal.fromInt(k) } });
+                if (!term) return null;
+                acc = nm === 'sum' ? acc.add(term) : acc.mul(term);
+                if (!acc) return null;
+              }
+              return acc;
+            }
+          }
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  const CasioMathParser = {
+    MAX_EXPR_LENGTH,
+    MAX_DEPTH,
+    preprocessExpr,
+    tokenize,
+    parseToAST,
+    simplifyAST,
+    diffAST,
+    astToString,
+    extractPolynomial,
+    exactPolyIntegral,
+    evalASTExact,
+    diffExpr(rawExpr, varName = 'x') {
+      const ast = parseToAST(rawExpr);
+      const d = diffAST(ast, varName);
+      if (!d) return null;
+      return astToString(simplifyAST(d));
+    }
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioMathParser;
+  if (root) root.CasioMathParser = CasioMathParser;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
+  <script data-module="solvers.js">
+/* =============================================================================
+   MODULE: CasioSolvers (Equations deg 1-5, Systems 2-6, Inequalities deg 1-4,
+   Calculus Limit/Int/Diff, Matrix up to 7x7 + Ax=b, Vector, Stats 999 rows,
+   Distributions incl. InvBinom/InvPois, Chemical Molar Mass Parser)
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  function getExact() {
+    if (root && root.CasioExactEngine) return root.CasioExactEngine;
+    
+    return null;
+  }
+
+  function cleanZero(x, eps = 1e-10) { return Math.abs(x) < eps ? 0 : x; }
+
+  /* 1. LINEAR SYSTEM SOLVER (2..6 UNKNOWNS, EXACT RATIONAL + PIVOT FALLBACK) */
+  function solveLinearSystem(augRows, n) {
+    // augRows: array of n rows, each of length n+1 (numbers or strings)
+    const E = getExact();
+    const numRows = augRows.map(r => r.map(v => Number(v)));
+    if (numRows.some(r => r.length !== n + 1 || r.some(x => !Number.isFinite(x)))) {
+      return { status: 'error', message: 'Dữ liệu hệ số không hợp lệ' };
+    }
+
+    // Try exact BigInt ExactFrac Gaussian elimination first when all entries parse cleanly
+    let exactOk = Boolean(E);
+    let M = null;
+    if (exactOk) {
+      try {
+        M = augRows.map(r => r.map(v => {
+          const f = E.ExactFrac.fromString(String(v).trim());
+          if (!f) throw new Error('non-exact');
+          return f;
+        }));
+      } catch (_) { exactOk = false; }
+    }
+
+    if (exactOk && M) {
+      const zero = new E.ExactFrac(0n, 1n);
+      let row = 0;
+      for (let col = 0; col < n && row < n; col++) {
+        let piv = -1;
+        for (let r = row; r < n; r++) {
+          if (!M[r][col].isZero()) { piv = r; break; }
+        }
+        if (piv === -1) continue;
+        if (piv !== row) { const tmp = M[row]; M[row] = M[piv]; M[piv] = tmp; }
+        const pivVal = M[row][col];
+        for (let c = col; c <= n; c++) M[row][c] = M[row][c].div(pivVal);
+        for (let r = 0; r < n; r++) {
+          if (r !== row && !M[r][col].isZero()) {
+            const fac = M[r][col];
+            for (let c = col; c <= n; c++) M[r][c] = M[r][c].sub(fac.mul(M[row][c]));
+          }
+        }
+        row++;
+      }
+      // Check inconsistency / rank
+      let rank = 0;
+      for (let r = 0; r < n; r++) {
+        let allZero = true;
+        for (let c = 0; c < n; c++) if (!M[r][c].isZero()) { allZero = false; break; }
+        if (allZero) {
+          if (!M[r][n].isZero()) return { status: 'no_solution', message: 'Vô nghiệm (No Solution)' };
+        } else rank++;
+      }
+      if (rank < n) return { status: 'infinite', message: 'Vô số nghiệm (Infinite Solutions)' };
+      const exactSol = M.map(r => r[n]);
+      return {
+        status: 'unique',
+        isExact: true,
+        exact: exactSol,
+        values: exactSol.map(f => f.toNumber()),
+        labels: exactSol.map(f => f.toText())
+      };
+    }
+
+    // Floating-point Gaussian elimination with partial pivoting
+    const A = numRows.map(r => r.slice());
+    let row = 0;
+    for (let col = 0; col < n && row < n; col++) {
+      let piv = row;
+      for (let r = row + 1; r < n; r++) {
+        if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      }
+      if (Math.abs(A[piv][col]) < 1e-12) continue;
+      if (piv !== row) { const tmp = A[row]; A[row] = A[piv]; A[piv] = tmp; }
+      const pv = A[row][col];
+      for (let c = col; c <= n; c++) A[row][c] /= pv;
+      for (let r = 0; r < n; r++) {
+        if (r !== row && Math.abs(A[r][col]) > 1e-15) {
+          const fac = A[r][col];
+          for (let c = col; c <= n; c++) A[r][c] -= fac * A[row][c];
+        }
+      }
+      row++;
+    }
+    let rank = 0;
+    for (let r = 0; r < n; r++) {
+      let allZero = true;
+      for (let c = 0; c < n; c++) if (Math.abs(A[r][c]) > 1e-10) { allZero = false; break; }
+      if (allZero) {
+        if (Math.abs(A[r][n]) > 1e-9) return { status: 'no_solution', message: 'Vô nghiệm (No Solution)' };
+      } else rank++;
+    }
+    if (rank < n) return { status: 'infinite', message: 'Vô số nghiệm (Infinite Solutions)' };
+    const vals = A.map(r => cleanZero(r[n]));
+    return { status: 'unique', isExact: false, values: vals, labels: vals.map(v => String(Number(v.toPrecision(10)))) };
+  }
+
+  /* 2. POLYNOMIAL SOLVER DEGREE 1..5 (DURAND-KERNER + EXACT QUADRATIC/LINEAR) */
+  function solvePolynomial(rawCoeffs) {
+    // rawCoeffs: [a_n, a_{n-1}, ..., a_0]
+    let c = rawCoeffs.map(Number);
+    if (c.some(x => !Number.isFinite(x))) return { status: 'error', message: 'Hệ số không hợp lệ' };
+    while (c.length > 1 && Math.abs(c[0]) < 1e-14) c.shift();
+    const deg = c.length - 1;
+    if (deg === 0) {
+      return Math.abs(c[0]) < 1e-12
+        ? { status: 'infinite', message: 'Vô số nghiệm (∀x ∈ ℝ)', roots: [] }
+        : { status: 'no_solution', message: 'Vô nghiệm (No Solution)', roots: [] };
+    }
+    if (deg === 1) {
+      const x = cleanZero(-c[1] / c[0]);
+      return { status: 'ok', deg: 1, roots: [{ re: x, im: 0 }] };
+    }
+    if (deg === 2) {
+      const [a, b, d] = c;
+      const disc = b * b - 4 * a * d;
+      const roots = [];
+      if (disc > 1e-12) {
+        const s = Math.sqrt(disc);
+        roots.push({ re: cleanZero((-b + s) / (2 * a)), im: 0 });
+        roots.push({ re: cleanZero((-b - s) / (2 * a)), im: 0 });
+      } else if (Math.abs(disc) <= 1e-12) {
+        const r = cleanZero(-b / (2 * a));
+        roots.push({ re: r, im: 0 });
+      } else {
+        const re = cleanZero(-b / (2 * a));
+        const im = cleanZero(Math.sqrt(-disc) / Math.abs(2 * a));
+        roots.push({ re, im }, { re, im: -im });
+      }
+      return { status: 'ok', deg: 2, roots, vertex: { x: cleanZero(-b / (2 * a)), y: cleanZero(d - b * b / (4 * a)) } };
+    }
+
+    // Normalize monic polynomial p(z) = z^n + a_{n-1} z^{n-1} + ... + a_0
+    const lead = c[0];
+    const p = c.map(v => v / lead);
+
+    // Complex helpers
+    const cAdd = (u, v) => ({ re: u.re + v.re, im: u.im + v.im });
+    const cSub = (u, v) => ({ re: u.re - v.re, im: u.im - v.im });
+    const cMul = (u, v) => ({ re: u.re * v.re - u.im * v.im, im: u.re * v.im + u.im * v.re });
+    const cDiv = (u, v) => {
+      const den = v.re * v.re + v.im * v.im || 1e-30;
+      return { re: (u.re * v.re + u.im * v.im) / den, im: (u.im * v.re - u.re * v.im) / den };
+    };
+    const evalP = (z) => {
+      let acc = { re: p[0], im: 0 };
+      for (let i = 1; i < p.length; i++) acc = cAdd(cMul(acc, z), { re: p[i], im: 0 });
+      return acc;
+    };
+
+    // Cauchy radius bound for initial guesses
+    const radius = 1 + Math.max(...p.slice(1).map(Math.abs));
+    const roots = [];
+    for (let k = 0; k < deg; k++) {
+      const ang = (2 * Math.PI * k) / deg + 0.137;
+      roots.push({ re: radius * Math.cos(ang), im: radius * Math.sin(ang) });
+    }
+
+    // Durand-Kerner iterations (300 max, high precision)
+    for (let iter = 0; iter < 300; iter++) {
+      let maxDelta = 0;
+      for (let i = 0; i < deg; i++) {
+        let denom = { re: 1, im: 0 };
+        for (let j = 0; j < deg; j++) {
+          if (i !== j) denom = cMul(denom, cSub(roots[i], roots[j]));
+        }
+        const delta = cDiv(evalP(roots[i]), denom);
+        roots[i] = cSub(roots[i], delta);
+        maxDelta = Math.max(maxDelta, Math.hypot(delta.re, delta.im));
+      }
+      if (maxDelta < 1e-13) break;
+    }
+
+    const cleaned = roots.map(r => ({
+      re: cleanZero(r.re, 1e-8),
+      im: Math.abs(r.im) < 1e-7 ? 0 : cleanZero(r.im, 1e-8)
+    }));
+    // Sort real roots descending first, then complex pairs
+    cleaned.sort((a, b) => {
+      if ((a.im === 0) !== (b.im === 0)) return a.im === 0 ? -1 : 1;
+      if (Math.abs(b.re - a.re) > 1e-6) return b.re - a.re;
+      return b.im - a.im;
+    });
+    return { status: 'ok', deg, roots: cleaned };
+  }
+
+  /* 3. POLYNOMIAL INEQUALITY SOLVER DEGREE 1..4 (WITH DOUBLE-ROOT HANDLING) */
+  function solveInequality(rawCoeffs, op) {
+    let c = rawCoeffs.map(Number);
+    if (c.some(x => !Number.isFinite(x))) return 'Dữ liệu không hợp lệ';
+    while (c.length > 1 && Math.abs(c[0]) < 1e-14) c.shift();
+    const evalP = (x) => c.reduce((acc, v) => acc * x + v, 0);
+    const holds = (val) => {
+      if (op === '>') return val > 1e-10;
+      if (op === '<') return val < -1e-10;
+      if (op === '≥' || op === '>=') return val >= -1e-10;
+      return val <= 1e-10;
+    };
+    const strict = op === '>' || op === '<';
+    const fmt = (v) => {
+      const rv = cleanZero(v, 1e-8);
+      return Number.isInteger(rv) ? String(rv) : String(Number(rv.toPrecision(6)));
+    };
+
+    if (c.length === 1) return holds(c[0]) ? '∀x ∈ ℝ (Mọi số thực)' : '∅ (Vô nghiệm)';
+
+    const sol = solvePolynomial(c);
+    const realRoots = (sol.roots || []).filter(r => Math.abs(r.im) < 1e-6).map(r => r.re).sort((a, b) => a - b);
+    // Deduplicate near-equal roots (double/triple roots)
+    const uniq = [];
+    for (const r of realRoots) {
+      if (!uniq.length || Math.abs(r - uniq[uniq.length - 1]) > 1e-5) uniq.push(r);
+    }
+
+    const pts = [-Infinity, ...uniq, Infinity];
+    const openInts = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const mid = !Number.isFinite(a) && !Number.isFinite(b) ? 0
+        : !Number.isFinite(a) ? b - 1
+        : !Number.isFinite(b) ? a + 1
+        : (a + b) / 2;
+      if (holds(evalP(mid))) openInts.push([a, b]);
+    }
+
+    // Merge adjacent intervals if non-strict (<= / >=) includes boundary root
+    const merged = [];
+    for (const iv of openInts) {
+      if (!strict && merged.length && merged[merged.length - 1][1] === iv[0]) {
+        merged[merged.length - 1][1] = iv[1];
+      } else {
+        merged.push(iv.slice());
+      }
+    }
+
+    // Check isolated roots (e.g. (x-2)^2 <= 0 -> x = 2)
+    const isolated = [];
+    if (!strict) {
+      for (const r of uniq) {
+        const covered = merged.some(([a, b]) => r >= a && r <= b);
+        if (!covered) isolated.push(r);
+      }
+    }
+
+    if (merged.length === 1 && merged[0][0] === -Infinity && merged[0][1] === Infinity) {
+      return '∀x ∈ ℝ (Mọi số thực)';
+    }
+    // Check x != r case: (-Inf, r) U (r, Inf)
+    if (strict && merged.length === 2 && merged[0][0] === -Infinity && merged[1][1] === Infinity && merged[0][1] === merged[1][0]) {
+      return `x ≠ ${fmt(merged[0][1])}`;
+    }
+
+    const parts = merged.map(([a, b]) => {
+      if (a === -Infinity) return `x ${strict ? '<' : '≤'} ${fmt(b)}`;
+      if (b === Infinity) return `x ${strict ? '>' : '≥'} ${fmt(a)}`;
+      const lt = strict ? '<' : '≤';
+      return `${fmt(a)} ${lt} x ${lt} ${fmt(b)}`;
+    });
+    for (const r of isolated) parts.push(`x = ${fmt(r)}`);
+    return parts.length ? parts.join(' ∪ ') : '∅ (Vô nghiệm)';
+  }
+
+  /* 4. CALCULUS: LIMIT, ADAPTIVE SIMPSON INTEGRAL, RICHARDSON DERIVATIVE */
+  function computeLimit(evalFn, a) {
+    const hs = [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7];
+    const sample = (dir) => {
+      const vals = [];
+      for (const h of hs) {
+        try {
+          const v = evalFn(a + dir * h);
+          if (typeof v === 'number' && Number.isFinite(v)) vals.push(v);
+        } catch (_) {}
+      }
+      return vals;
+    };
+    const left = sample(-1), right = sample(1);
+    const analyze = (arr) => {
+      if (arr.length < 3) return { type: 'dne' };
+      const last = arr[arr.length - 1], prev = arr[arr.length - 2], prev2 = arr[arr.length - 3];
+      if (Math.abs(last) > 1e6 && Math.abs(last) > Math.abs(prev) * 3) {
+        return { type: last > 0 ? 'pos_inf' : 'neg_inf' };
+      }
+      if (Math.abs(last - prev) < 1e-4 * Math.max(1, Math.abs(last)) && Math.abs(prev - prev2) < 1e-2 * Math.max(1, Math.abs(prev))) {
+        return { type: 'finite', value: cleanZero(last, 1e-8) };
+      }
+      return { type: 'dne' };
+    };
+    const L = analyze(left), R = analyze(right);
+    if (L.type === 'finite' && R.type === 'finite' && Math.abs(L.value - R.value) < 1e-3 * Math.max(1, Math.abs(L.value))) {
+      const avg = cleanZero((L.value + R.value) / 2, 1e-8);
+      // Snap very close integers (like sin(x)/x -> 1)
+      const nearest = Math.round(avg);
+      const val = Math.abs(avg - nearest) < 1e-6 ? nearest : avg;
+      return { status: 'finite', value: val, left: L.value, right: R.value };
+    }
+    if (L.type === 'pos_inf' && R.type === 'pos_inf') return { status: 'pos_inf', value: Infinity };
+    if (L.type === 'neg_inf' && R.type === 'neg_inf') return { status: 'neg_inf', value: -Infinity };
+    return { status: 'dne', left: L, right: R };
+  }
+
+  function computeNumericIntegral(evalFn, a, b) {
+    if (a === b) return 0;
+    const sign = b < a ? -1 : 1;
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    const n = 200; // Composite Simpson with 200 subintervals
+    const h = (hi - lo) / n;
+    let s = evalFn(lo) + evalFn(hi);
+    for (let i = 1; i < n; i++) {
+      const y = evalFn(lo + i * h);
+      if (!Number.isFinite(y)) throw new Error('Math ERROR: Tích phân phân kỳ hoặc không xác định');
+      s += (i % 2 === 0 ? 2 : 4) * y;
+    }
+    return cleanZero(sign * (s * h) / 3, 1e-11);
+  }
+
+  function computeNumericDerivative(evalFn, x0) {
+    const h1 = 1e-4, h2 = h1 / 2;
+    const d1 = (evalFn(x0 + h1) - evalFn(x0 - h1)) / (2 * h1);
+    const d2 = (evalFn(x0 + h2) - evalFn(x0 - h2)) / (2 * h2);
+    const val = (4 * d2 - d1) / 3; // Richardson extrapolation
+    if (!Number.isFinite(val)) throw new Error('Math ERROR');
+    return cleanZero(val, 1e-9);
+  }
+
+  /* 5. MATRIX OPERATIONS UP TO 7x7 (DET, INV, ADD, SUB, MUL, TRANSPOSE, AX=B) */
+  function matDet(A) {
+    const n = A.length;
+    if (n > 7) throw new Error('Dim ERROR: Hỗ trợ tối đa ma trận 7×7');
+    const M = A.map(r => r.map(Number));
+    let det = 1;
+    for (let i = 0; i < n; i++) {
+      let piv = i;
+      for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+      if (Math.abs(M[piv][i]) < 1e-13) return 0;
+      if (piv !== i) { const t = M[i]; M[i] = M[piv]; M[piv] = t; det = -det; }
+      det *= M[i][i];
+      for (let r = i + 1; r < n; r++) {
+        const f = M[r][i] / M[i][i];
+        for (let c = i; c < n; c++) M[r][c] -= f * M[i][c];
+      }
+    }
+    return cleanZero(det, 1e-10);
+  }
+
+  function matInv(A) {
+    const n = A.length;
+    if (n > 7) throw new Error('Dim ERROR: Hỗ trợ tối đa ma trận 7×7');
+    const M = A.map((r, i) => [...r.map(Number), ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))]);
+    for (let i = 0; i < n; i++) {
+      let piv = i;
+      for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[piv][i])) piv = r;
+      if (Math.abs(M[piv][i]) < 1e-12) return null;
+      if (piv !== i) { const t = M[i]; M[i] = M[piv]; M[piv] = t; }
+      const d = M[i][i];
+      for (let c = 0; c < 2 * n; c++) M[i][c] /= d;
+      for (let r = 0; r < n; r++) {
+        if (r !== i) {
+          const f = M[r][i];
+          for (let c = 0; c < 2 * n; c++) M[r][c] -= f * M[i][c];
+        }
+      }
+    }
+    return M.map(r => r.slice(n).map(v => cleanZero(v, 1e-10)));
+  }
+
+  function matTranspose(A) {
+    return A[0].map((_, c) => A.map(r => r[c]));
+  }
+
+  function matMul(A, B) {
+    const m = A.length, k = A[0].length, n = B[0].length;
+    return Array.from({ length: m }, (_, i) =>
+      Array.from({ length: n }, (_, j) => {
+        let s = 0;
+        for (let p = 0; p < k; p++) s += A[i][p] * B[p][j];
+        return cleanZero(s, 1e-10);
+      })
+    );
+  }
+
+  function matSolveAxb(A, bVec) {
+    const n = A.length;
+    const aug = A.map((r, i) => [...r, bVec[i]]);
+    return solveLinearSystem(aug, n);
+  }
+
+  /* 6. VECTOR 2D/3D */
+  function vecDot(a, b) { return a.reduce((s, v, i) => s + v * b[i], 0); }
+  function vecMag(a) { return Math.hypot(...a); }
+  function vecCross3(a, b) {
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  }
+
+  /* 7. STATISTICS UP TO 999 ROWS */
+  function parseStatListStrict(raw, maxRows = 999) {
+    const parts = String(raw || '').split(/[,;\s\n]+/).map(s => s.trim()).filter(Boolean);
+    if (!parts.length) return { error: 'Dữ liệu trống' };
+    if (parts.length > maxRows) return { error: `Vượt quá giới hạn ${maxRows} dòng dữ liệu` };
+    const out = [];
+    for (const p of parts) {
+      const cleaned = p.replace(/−/g, '-');
+      if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned)) {
+        return { error: `Dữ liệu không hợp lệ: "${p}"` };
+      }
+      const n = Number(cleaned);
+      if (!Number.isFinite(n)) return { error: `Dữ liệu không hợp lệ: "${p}"` };
+      out.push(n);
+    }
+    return { values: out };
+  }
+
+  function calcStats1Var(xs) {
+    const n = xs.length;
+    const sum = xs.reduce((a, b) => a + b, 0);
+    const mean = sum / n;
+    const sumSq = xs.reduce((a, b) => a + b * b, 0);
+    const varPop = xs.reduce((a, b) => a + (b - mean) ** 2, 0) / n;
+    const varSamp = n > 1 ? xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : NaN;
+    const sorted = xs.slice().sort((a, b) => a - b);
+    const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    return { n, sum, mean, sumSq, varPop, stdPop: Math.sqrt(varPop), varSamp, stdSamp: Math.sqrt(varSamp), median: med, min: sorted[0], max: sorted[n - 1] };
+  }
+
+  /* 8. DISCRETE INVERSE DISTRIBUTIONS (BINOMIAL & POISSON QUANTILE) */
+  function binomPm(k, n, p) {
+    if (k < 0 || k > n || p < 0 || p > 1) return NaN;
+    // Log-gamma / stable multiplicative formula
+    let c = 1;
+    const r = Math.min(k, n - k);
+    for (let i = 1; i <= r; i++) c = c * (n - r + i) / i;
+    return c * Math.pow(p, k) * Math.pow(1 - p, n - k);
+  }
+
+  function invBinom(area, n, p) {
+    if (!(area > 0 && area <= 1) || !Number.isInteger(n) || n < 1 || p < 0 || p > 1) return NaN;
+    let cdf = 0;
+    for (let k = 0; k <= n; k++) {
+      cdf += binomPm(k, n, p);
+      if (cdf >= area - 1e-12) return k;
+    }
+    return n;
+  }
+
+  function invPois(area, lam) {
+    if (!(area > 0 && area <= 1) || !(lam > 0)) return NaN;
+    let pmf = Math.exp(-lam), cdf = pmf, k = 0;
+    while (cdf < area - 1e-12 && k < 10000) {
+      k++;
+      pmf *= lam / k;
+      cdf += pmf;
+    }
+    return k;
+  }
+
+  /* 9. CHEMICAL FORMULA MOLAR MASS PARSER (SUPPORTS NESTED (), [], HYDRATES ·) */
+  function parseChemicalFormula(formula, elementsBySym) {
+    const raw = String(formula || '').trim();
+    if (!raw) return { error: 'Vui lòng nhập công thức hóa học (VD: H2SO4, Ca(OH)2, CuSO4·5H2O)' };
+    const segments = raw.split(/[·•*]/).map(s => s.trim()).filter(Boolean);
+    const totalCounts = {};
+
+    for (const seg of segments) {
+      let mult = 1;
+      let s = seg;
+      const leadM = s.match(/^(\d+(?:\.\d+)?)\s*(.+)$/);
+      if (leadM) { mult = parseFloat(leadM[1]); s = leadM[2]; }
+
+      const stack = [{}];
+      let i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if (ch === '(' || ch === '[') {
+          stack.push({});
+          i++;
+        } else if (ch === ')' || ch === ']') {
+          if (stack.length <= 1) return { error: 'Lỗi ngoặc không cân bằng trong công thức hóa học' };
+          i++;
+          let numStr = '';
+          while (i < s.length && /[0-9.]/.test(s[i])) numStr += s[i++];
+          const factor = numStr ? parseFloat(numStr) : 1;
+          if (!Number.isFinite(factor) || factor <= 0) return { error: 'Chỉ số nguyên tử không hợp lệ' };
+          const top = stack.pop();
+          const cur = stack[stack.length - 1];
+          for (const [el, cnt] of Object.entries(top)) cur[el] = (cur[el] || 0) + cnt * factor;
+        } else if (/[A-Z]/.test(ch)) {
+          let sym = ch;
+          i++;
+          while (i < s.length && /[a-z]/.test(s[i])) sym += s[i++];
+          if (!elementsBySym[sym]) return { error: `Nguyên tố không tồn tại: "${sym}"` };
+          let numStr = '';
+          while (i < s.length && /[0-9.]/.test(s[i])) numStr += s[i++];
+          const cnt = numStr ? parseFloat(numStr) : 1;
+          if (!Number.isFinite(cnt) || cnt <= 0) return { error: `Chỉ số không hợp lệ sau ${sym}` };
+          const cur = stack[stack.length - 1];
+          cur[sym] = (cur[sym] || 0) + cnt;
+        } else if (/\s/.test(ch)) {
+          i++;
+        } else {
+          return { error: `Ký tự không hợp lệ trong công thức: "${ch}"` };
+        }
+      }
+      if (stack.length !== 1) return { error: 'Thiếu dấu ngoặc đóng trong công thức hóa học' };
+      for (const [el, cnt] of Object.entries(stack[0])) {
+        totalCounts[el] = (totalCounts[el] || 0) + cnt * mult;
+      }
+    }
+
+    let molarMass = 0;
+    const breakdown = [];
+    for (const [sym, cnt] of Object.entries(totalCounts)) {
+      const el = elementsBySym[sym];
+      const mass = el.mass * cnt;
+      molarMass += mass;
+      breakdown.push({ sym, name: el.name, z: el.z, count: cnt, atomicMass: el.mass, subtotal: mass });
+    }
+    for (const b of breakdown) b.percent = molarMass > 0 ? (b.subtotal / molarMass) * 100 : 0;
+    return { formula: raw, molarMass, breakdown };
+  }
+
+  const CasioSolvers = {
+    solveLinearSystem,
+    solvePolynomial,
+    solveInequality,
+    computeLimit,
+    computeNumericIntegral,
+    computeNumericDerivative,
+    matDet,
+    matInv,
+    matTranspose,
+    matMul,
+    matSolveAxb,
+    vecDot,
+    vecMag,
+    vecCross3,
+    parseStatListStrict,
+    calcStats1Var,
+    binomPm,
+    invBinom,
+    invPois,
+    parseChemicalFormula
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioSolvers;
+  if (root) root.CasioSolvers = CasioSolvers;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
+  <script data-module="formatter.js">
+/* =============================================================================
+   MODULE: CasioFormatter (Exact-First Display Cycles, MathO/LineO, No False Frac)
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  function getExact() {
+    if (root && root.CasioExactEngine) return root.CasioExactEngine;
+    
+    return null;
+  }
+
+  function formatNumberClean(n, fmt = 'NORM') {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return 'Math ERROR';
+    if (Math.abs(n) < 1e-13) n = 0;
+    if (fmt === 'FIX2') return n.toFixed(2);
+    if (fmt === 'SCI') return n.toExponential(6).replace('e+', '×10^').replace('e', '×10^');
+    if (Math.abs(n) > 0 && (Math.abs(n) >= 1e10 || Math.abs(n) < 1e-4)) {
+      return n.toExponential(7).replace(/\.?0+e/, 'e').replace('e+', '×10^').replace('e', '×10^');
+    }
+    const s = parseFloat(n.toPrecision(10)).toString();
+    return s.replace('-', '−');
+  }
+
+  function toRecurringDecBig(n, d) {
+    const sign = n < 0n ? '−' : '';
+    let an = n < 0n ? -n : n;
+    const intP = an / d;
+    let rem = an % d;
+    if (rem === 0n) return null;
+    const seen = new Map();
+    const digits = [];
+    while (rem !== 0n && !seen.has(rem) && digits.length < 24) {
+      seen.set(rem, digits.length);
+      rem *= 10n;
+      digits.push(String(rem / d));
+      rem %= d;
+    }
+    if (rem === 0n || !seen.has(rem)) return null;
+    const st = seen.get(rem);
+    return `${sign}${intP}.${digits.slice(0, st).join('')}(${digits.slice(st).join('')})`;
+  }
+
+  // Build format cycles from exact ExactVal (exactOrigin === true)
+  function buildExactCycles(exactVal, numFmt = 'NORM', ioMode = 'math_math') {
+    const E = getExact();
+    if (!E || !exactVal || !(exactVal instanceof E.ExactVal)) return null;
+    const numVal = exactVal.toNumber();
+    const decStr = formatNumberClean(numVal, numFmt);
+    const isLineOut = ioMode === 'line_line' || ioMode === 'math_line';
+
+    // CRITICAL RULE: If the value came from a user-typed decimal (exactOrigin === false),
+    // do NOT force it into a fraction unless the user explicitly cycles FORMAT!
+    if (!exactVal.exactOrigin) {
+      return [{ label: 'Dec', text: decStr, html: null, exact: false }];
+    }
+
+    const out = [];
+    const disp = exactVal.toDisplay();
+    if (exactVal.isPureRational()) {
+      const f = exactVal.getRational();
+      if (f.isInt()) {
+        // Pure integer (including BigInt!)
+        const txt = f.toText();
+        out.push({ label: 'Chính xác', text: txt, html: null, exact: true });
+        if (txt !== decStr) out.push({ label: 'Dec', text: decStr, html: null, exact: false });
+        return out;
+      }
+      // Exact fraction
+      out.push({ label: 'a/b', text: disp.text, html: isLineOut ? null : disp.html, exact: true });
+      out.push({ label: 'Dec', text: decStr, html: null, exact: false });
+      const an = f.n < 0n ? -f.n : f.n;
+      if (an > f.d) {
+        const sgn = f.n < 0n ? '−' : '';
+        const w = an / f.d, r = an % f.d;
+        out.push({
+          label: 'a b/c',
+          text: `${sgn}${w} ${r}/${f.d}`,
+          html: isLineOut ? null : `${sgn}${w}<span class="mp-frac"><span class="mp-num">${r}</span><span class="mp-den">${f.d}</span></span>`,
+          exact: true
+        });
+      }
+      const rec = toRecurringDecBig(f.n, f.d);
+      if (rec) out.push({ label: '0.(a)', text: rec, html: null, exact: true });
+      return out;
+    }
+
+    // Exact radical or pi expression (e.g. 2√3, 5√2, √3/2, 2π/3)
+    out.push({ label: exactVal.piCoeff ? 'π' : '√', text: disp.text, html: isLineOut ? null : disp.html, exact: true });
+    out.push({ label: 'Dec', text: decStr, html: null, exact: false });
+    return out;
+  }
+
+  const CasioFormatter = {
+    formatNumberClean,
+    toRecurringDecBig,
+    buildExactCycles
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioFormatter;
+  if (root) root.CasioFormatter = CasioFormatter;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
+  <script data-module="extended-tools.js">
+/* =============================================================================
+   MODULE: CasioExtendedTools (9-Category Unit Converter, Categorized Scientific
+   Constants, Graphing Intersection & Table Engine)
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  /* 1. 9-CATEGORY UNIT CONVERTER */
+  const UNIT_CATEGORIES = [
+    {
+      id: 'length', nameVi: 'Độ dài', nameEn: 'Length', base: 'm',
+      units: [
+        { k: 'mm', l: 'Milimét (mm)', f: 0.001 },
+        { k: 'cm', l: 'Xentimét (cm)', f: 0.01 },
+        { k: 'm', l: 'Mét (m)', f: 1 },
+        { k: 'km', l: 'Kilômét (km)', f: 1000 },
+        { k: 'in', l: 'Inch (in)', f: 0.0254 },
+        { k: 'ft', l: 'Foot (ft)', f: 0.3048 },
+        { k: 'yd', l: 'Yard (yd)', f: 0.9144 },
+        { k: 'mi', l: 'Dặm (mi)', f: 1609.344 },
+        { k: 'nmi', l: 'Hải lý (nmi)', f: 1852 }
+      ]
+    },
+    {
+      id: 'area', nameVi: 'Diện tích', nameEn: 'Area', base: 'm2',
+      units: [
+        { k: 'cm2', l: 'cm²', f: 1e-4 },
+        { k: 'm2', l: 'm²', f: 1 },
+        { k: 'a', l: 'Are (a)', f: 100 },
+        { k: 'ha', l: 'Hecta (ha)', f: 10000 },
+        { k: 'km2', l: 'km²', f: 1e6 },
+        { k: 'ft2', l: 'ft²', f: 0.09290304 },
+        { k: 'acre', l: 'Acre', f: 4046.8564224 }
+      ]
+    },
+    {
+      id: 'volume', nameVi: 'Thể tích', nameEn: 'Volume', base: 'L',
+      units: [
+        { k: 'mL', l: 'Mililít (mL / cm³)', f: 0.001 },
+        { k: 'L', l: 'Lít (L / dm³)', f: 1 },
+        { k: 'm3', l: 'Mét khối (m³)', f: 1000 },
+        { k: 'galUS', l: 'Gallon Mỹ (gal)', f: 3.785411784 },
+        { k: 'floz', l: 'Fluid oz Mỹ', f: 0.0295735295625 }
+      ]
+    },
+    {
+      id: 'mass', nameVi: 'Khối lượng', nameEn: 'Mass', base: 'kg',
+      units: [
+        { k: 'mg', l: 'Miligam (mg)', f: 1e-6 },
+        { k: 'g', l: 'Gam (g)', f: 0.001 },
+        { k: 'kg', l: 'Kilôgam (kg)', f: 1 },
+        { k: 't', l: 'Tấn (t)', f: 1000 },
+        { k: 'oz', l: 'Ounce (oz)', f: 0.028349523125 },
+        { k: 'lb', l: 'Pound (lb)', f: 0.45359237 }
+      ]
+    },
+    {
+      id: 'time', nameVi: 'Thời gian', nameEn: 'Time', base: 's',
+      units: [
+        { k: 'ms', l: 'Mili giây (ms)', f: 0.001 },
+        { k: 's', l: 'Giây (s)', f: 1 },
+        { k: 'min', l: 'Phút (min)', f: 60 },
+        { k: 'h', l: 'Giờ (h)', f: 3600 },
+        { k: 'd', l: 'Ngày (d)', f: 86400 },
+        { k: 'wk', l: 'Tuần (wk)', f: 604800 },
+        { k: 'yr', l: 'Năm (365 ngày)', f: 31536000 }
+      ]
+    },
+    {
+      id: 'speed', nameVi: 'Vận tốc', nameEn: 'Speed', base: 'm/s',
+      units: [
+        { k: 'm/s', l: 'm/s', f: 1 },
+        { k: 'km/h', l: 'km/h', f: 1 / 3.6 },
+        { k: 'mph', l: 'mph (dặm/giờ)', f: 0.44704 },
+        { k: 'kn', l: 'Hải lý/giờ (knot)', f: 1852 / 3600 },
+        { k: 'mach', l: 'Mach (20°C)', f: 343 }
+      ]
+    },
+    {
+      id: 'temp', nameVi: 'Nhiệt độ', nameEn: 'Temperature', base: 'C', isTemp: true,
+      units: [
+        { k: 'C', l: 'Độ C (°C)' },
+        { k: 'F', l: 'Độ F (°F)' },
+        { k: 'K', l: 'Kelvin (K)' }
+      ]
+    },
+    {
+      id: 'pressure', nameVi: 'Áp suất', nameEn: 'Pressure', base: 'Pa',
+      units: [
+        { k: 'Pa', l: 'Pascal (Pa)', f: 1 },
+        { k: 'kPa', l: 'Kilopascal (kPa)', f: 1000 },
+        { k: 'bar', l: 'Bar', f: 1e5 },
+        { k: 'atm', l: 'Atmosphere (atm)', f: 101325 },
+        { k: 'mmHg', l: 'mmHg (Torr)', f: 133.3223684 },
+        { k: 'psi', l: 'psi (lbf/in²)', f: 6894.757293 }
+      ]
+    },
+    {
+      id: 'energy', nameVi: 'Năng lượng', nameEn: 'Energy', base: 'J',
+      units: [
+        { k: 'J', l: 'Joule (J)', f: 1 },
+        { k: 'kJ', l: 'Kilojoule (kJ)', f: 1000 },
+        { k: 'cal', l: 'Calo (cal)', f: 4.184 },
+        { k: 'kcal', l: 'Kilocalo (kcal)', f: 4184 },
+        { k: 'Wh', l: 'Watt-giờ (Wh)', f: 3600 },
+        { k: 'kWh', l: 'kWh (số điện)', f: 3.6e6 },
+        { k: 'eV', l: 'Electron-volt (eV)', f: 1.602176634e-19 }
+      ]
+    }
+  ];
+
+  function convertUnit(catId, value, fromKey, toKey) {
+    const val = Number(value);
+    if (!Number.isFinite(val)) return NaN;
+    const cat = UNIT_CATEGORIES.find(c => c.id === catId);
+    if (!cat) return NaN;
+    if (cat.isTemp) {
+      let c = val;
+      if (fromKey === 'F') c = (val - 32) * 5 / 9;
+      else if (fromKey === 'K') c = val - 273.15;
+      if (toKey === 'C') return c;
+      if (toKey === 'F') return c * 9 / 5 + 32;
+      if (toKey === 'K') return c + 273.15;
+      return NaN;
+    }
+    const uFrom = cat.units.find(u => u.k === fromKey);
+    const uTo = cat.units.find(u => u.k === toKey);
+    if (!uFrom || !uTo) return NaN;
+    return (val * uFrom.f) / uTo.f;
+  }
+
+  /* 2. SCIENTIFIC CONSTANTS (CODATA 2018/2022) */
+  const SCI_CONSTANTS = [
+    { cat: 'Phổ quát', sym: 'c', name: 'Tốc độ ánh sáng trong chân không', val: '299792458', unit: 'm/s' },
+    { cat: 'Phổ quát', sym: 'G', name: 'Hằng số hấp dẫn Newton', val: '6.67430e-11', unit: 'm³/(kg·s²)' },
+    { cat: 'Phổ quát', sym: 'h', name: 'Hằng số Planck', val: '6.62607015e-34', unit: 'J·s' },
+    { cat: 'Phổ quát', sym: 'ħ', name: 'Hằng số Planck rút gọn (h/2π)', val: '1.054571817e-34', unit: 'J·s' },
+    { cat: 'Điện từ', sym: 'e', name: 'Điện tích nguyên tố', val: '1.602176634e-19', unit: 'C' },
+    { cat: 'Điện từ', sym: 'ε₀', name: 'Hằng số điện môi chân không', val: '8.8541878128e-12', unit: 'F/m' },
+    { cat: 'Điện từ', sym: 'μ₀', name: 'Độ từ thẩm chân không', val: '1.25663706212e-6', unit: 'N/A²' },
+    { cat: 'Điện từ', sym: 'kₑ', name: 'Hằng số Coulomb (1/4πε₀)', val: '8.9875517923e9', unit: 'N·m²/C²' },
+    { cat: 'Nguyên tử', sym: 'mₑ', name: 'Khối lượng nghỉ electron', val: '9.1093837015e-31', unit: 'kg' },
+    { cat: 'Nguyên tử', sym: 'mₚ', name: 'Khối lượng nghỉ proton', val: '1.67262192369e-27', unit: 'kg' },
+    { cat: 'Nguyên tử', sym: 'mₙ', name: 'Khối lượng nghỉ neutron', val: '1.67492749804e-27', unit: 'kg' },
+    { cat: 'Nguyên tử', sym: 'u', name: 'Đơn vị khối lượng nguyên tử (amu)', val: '1.66053906660e-27', unit: 'kg' },
+    { cat: 'Nguyên tử', sym: 'R∞', name: 'Hằng số Rydberg', val: '10973731.568160', unit: 'm⁻¹' },
+    { cat: 'Nguyên tử', sym: 'a₀', name: 'Bán kính Bohr', val: '5.29177210903e-11', unit: 'm' },
+    { cat: 'Hóa lý', sym: 'Nₐ', name: 'Hằng số Avogadro', val: '6.02214076e23', unit: 'mol⁻¹' },
+    { cat: 'Hóa lý', sym: 'R', name: 'Hằng số khí lý tưởng', val: '8.314462618', unit: 'J/(mol·K)' },
+    { cat: 'Hóa lý', sym: 'kB', name: 'Hằng số Boltzmann', val: '1.380649e-23', unit: 'J/K' },
+    { cat: 'Hóa lý', sym: 'F', name: 'Hằng số Faraday', val: '96485.33212', unit: 'C/mol' },
+    { cat: 'Hóa lý', sym: 'σ', name: 'Hằng số Stefan-Boltzmann', val: '5.670374419e-8', unit: 'W/(m²·K⁴)' },
+    { cat: 'Hóa lý', sym: 'Vₘ', name: 'Thể tích mol khí lý tưởng (STP)', val: '22.41396954', unit: 'L/mol' },
+    { cat: 'Tiêu chuẩn', sym: 'g', name: 'Gia tốc trọng trường tiêu chuẩn', val: '9.80665', unit: 'm/s²' },
+    { cat: 'Tiêu chuẩn', sym: 'atm', name: 'Áp suất khí quyển tiêu chuẩn', val: '101325', unit: 'Pa' }
+  ];
+
+  /* 3. GRAPHING INTERSECTION FINDER */
+  function findIntersections(fFn, gFn, xMin, xMax, samples = 400) {
+    const roots = [];
+    const dx = (xMax - xMin) / samples;
+    const h = (x) => {
+      try {
+        const y1 = fFn(x), y2 = gFn(x);
+        if (!Number.isFinite(y1) || !Number.isFinite(y2)) return NaN;
+        return y1 - y2;
+      } catch (_) { return NaN; }
+    };
+    let prevX = xMin, prevH = h(xMin);
+    for (let i = 1; i <= samples; i++) {
+      const curX = xMin + i * dx;
+      const curH = h(curX);
+      if (Number.isFinite(prevH) && Number.isFinite(curH)) {
+        if (Math.abs(curH) < 1e-9) {
+          roots.push(curX);
+        } else if (prevH * curH < 0) {
+          // Bisection refinement
+          let lo = prevX, hi = curX, hLo = prevH;
+          for (let it = 0; it < 36; it++) {
+            const mid = (lo + hi) / 2;
+            const hMid = h(mid);
+            if (!Number.isFinite(hMid)) break;
+            if (Math.abs(hMid) < 1e-11) { lo = hi = mid; break; }
+            if (hLo * hMid <= 0) hi = mid;
+            else { lo = mid; hLo = hMid; }
+          }
+          const xr = (lo + hi) / 2;
+          const yr = fFn(xr);
+          if (Number.isFinite(yr) && Math.abs(yr - gFn(xr)) < 1e-3) roots.push(xr);
+        }
+      }
+      prevX = curX; prevH = curH;
+    }
+    // Deduplicate close x values
+    const uniq = [];
+    for (const x of roots) {
+      if (!uniq.length || Math.abs(x - uniq[uniq.length - 1].x) > dx * 0.5) {
+        const cx = Math.abs(x) < 1e-9 ? 0 : Number(x.toPrecision(7));
+        const cyRaw = fFn(x);
+        const cy = Math.abs(cyRaw) < 1e-9 ? 0 : Number(cyRaw.toPrecision(7));
+        uniq.push({ x: cx, y: cy });
+      }
+    }
+    return uniq;
+  }
+
+  const CasioExtendedTools = {
+    UNIT_CATEGORIES,
+    convertUnit,
+    SCI_CONSTANTS,
+    findIntersections
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioExtendedTools;
+  if (root) root.CasioExtendedTools = CasioExtendedTools;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
+  <script data-module="input-manager.js">
+/* =============================================================================
+   MODULE: CasioInputManager (Unified Casio Hardware Keypad Input Manager)
+   Routes Casio keys (0-9, ops, SHIFT, ALPHA, DEL, AC, LEFT/RIGHT/UP/DOWN, EXE)
+   into the active input field across ALL apps without triggering mobile keyboard.
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  const ALPHA_MAP = {
+    TOOLS: '=', SQ: 'A', LOGB: 'B', LN: 'C', NEG: 'A', DMS: 'B', INV: 'C', HYP: 'C',
+    SIN: 'D', COS: 'E', TAN: 'F', RPAREN: 'x', FORMAT: 'y', MPLUS: 'M',
+    FRAC: '÷R', INT: ':', ENG: 'i', VAR: 'prod(', EXP: 'e', MUL: 'gcd(', DIV: 'lcm(',
+    ADD: 'SUM(', SUB: 'AVG(', LPAREN: 'MIN(', ANS: 'MAX('
+  };
+
+  const SHIFT_MAP = {
+    SQRT: 'cbrt(', POW: 'nroot(', SQ: '^3', LOGB: '10^(', LOG10: '10^(', LN: 'e^(',
+    SIN: 'asin(', COS: 'acos(', TAN: 'atan(', INT: 'ddx(', VAR: 'sum(', SUM: 'prod(',
+    NEG: 'log(', LPAREN: 'abs(', RPAREN: ',', PI: 'e', INV: '!', RECDEC: '÷R', ENG: '∠',
+    MUL: 'P', DIV: 'C', ADD: 'pol(', SUB: 'rec(', EXP: 'π', ANS: '%', '0': 'round(',
+    COMMA: ','
+  };
+
+  const PRIMARY_MAP = {
+    '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
+    '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
+    DOT: '.', ADD: '+', SUB: '-', MUL: '*', DIV: '/', FRAC: '/',
+    LPAREN: '(', RPAREN: ')', VAR: 'x', SQ: '^2', POW: '^',
+    SQRT: 'sqrt(', LN: 'ln(', LOGB: 'logb(', LOG10: 'log(',
+    SIN: 'sin(', COS: 'cos(', TAN: 'tan(', NEG: '-',
+    DMS: '°', PI: 'π', INV: '^(-1)', EXP: '*10^', ANS: 'Ans',
+    COMMA: ',', EQ: '=', COLON: ':',
+    // Direct letters for mini-keypad / formula entry
+    A: 'A', B: 'B', C: 'C', D: 'D', E: 'E', F: 'F', X: 'x', Y: 'y'
+  };
+
+  const HEX_KEYS = {
+    NEG: 'A', DMS: 'B', INV: 'C', HYP: 'C', SIN: 'D', COS: 'E', TAN: 'F',
+    SQ: 'A', LOGB: 'B', LN: 'C', A: 'A', B: 'B', C: 'C', D: 'D', E: 'E', F: 'F'
+  };
+
+  function resolveKeyText(key, { shift = false, alpha = false, baseFrom = null } = {}) {
+    // Base-N strict digit/hex filter
+    if (baseFrom !== null) {
+      let ch = null;
+      if (baseFrom === 16 && (HEX_KEYS[key] || (alpha && ALPHA_MAP[key] && /^[A-F]$/.test(ALPHA_MAP[key])))) {
+        ch = HEX_KEYS[key] || ALPHA_MAP[key];
+      } else if (/^[0-9]$/.test(key)) {
+        ch = key;
+      } else if (key === 'NEG' || key === 'SUB') {
+        ch = '-';
+      }
+      if (!ch) return { text: null, valid: false, reason: null };
+      if (ch === '-') return { text: '-', valid: true };
+      const validSet = baseFrom === 2 ? /^[01]$/ : baseFrom === 8 ? /^[0-7]$/ : baseFrom === 10 ? /^[0-9]$/ : /^[0-9A-F]$/;
+      if (!validSet.test(ch)) {
+        return { text: null, valid: false, reason: `Hệ cơ số ${baseFrom} không chấp nhận ký tự "${ch}"` };
+      }
+      return { text: ch, valid: true };
+    }
+
+    if (alpha && ALPHA_MAP[key]) return { text: ALPHA_MAP[key], valid: true };
+    if (shift && SHIFT_MAP[key]) return { text: SHIFT_MAP[key], valid: true };
+    if (PRIMARY_MAP[key]) return { text: PRIMARY_MAP[key], valid: true };
+    return { text: null, valid: false };
+  }
+
+  function applyInsert(cur, caret, txt) {
+    const s = String(cur ?? '');
+    const pos = Math.max(0, Math.min(s.length, typeof caret === 'number' ? caret : s.length));
+    const next = s.slice(0, pos) + txt + s.slice(pos);
+    return { value: next, caret: pos + txt.length };
+  }
+
+  function applyDelete(cur, caret) {
+    const s = String(cur ?? '');
+    const pos = Math.max(0, Math.min(s.length, typeof caret === 'number' ? caret : s.length));
+    if (pos === 0) return { value: s, caret: 0 };
+    return { value: s.slice(0, pos - 1) + s.slice(pos), caret: pos - 1 };
+  }
+
+  // Compute next field index for 2D grid navigation (Matrix, Spreadsheet, Table, etc.)
+  function computeGridMove(idx, total, cols, dir) {
+    if (total <= 1) return 0;
+    if (dir === 'NEXT') return (idx + 1) % total;
+    if (dir === 'PREV') return (idx + total - 1) % total;
+    if (dir === 'DOWN') return (idx + cols < total) ? idx + cols : idx % cols;
+    if (dir === 'UP') {
+      if (idx - cols >= 0) return idx - cols;
+      const col = idx % cols;
+      let last = col;
+      while (last + cols < total) last += cols;
+      return last;
+    }
+    return idx;
+  }
+
+  // Create controller bound to state & callbacks
+  function createTracker() {
+    return {
+      overlayKey: '',
+      activeIdx: 0,
+      caret: 0,
+      fresh: true,
+      extTab: '',
+      extIdx: 0,
+      extCaret: 0,
+      extFresh: false
+    };
+  }
+
+  const CasioInputManager = {
+    ALPHA_MAP,
+    SHIFT_MAP,
+    PRIMARY_MAP,
+    HEX_KEYS,
+    resolveKeyText,
+    applyInsert,
+    applyDelete,
+    computeGridMove,
+    createTracker
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioInputManager;
+  if (root) root.CasioInputManager = CasioInputManager;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+
+  </script>
   <script>
 (function () {
   'use strict';
@@ -1424,7 +3864,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v1.2.23';
+  const APP_VERSION = 'v2.1.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -2305,6 +4745,7 @@
 
   function preprocessExpr(raw) {
     let s = String(raw || '').trim();
+    if (s.length > 500) throw new Error('Length ERROR: Biểu thức quá dài (>500 ký tự)');
     if (!s) return '0';
     s = s.replace(/×/g, '*').replace(/÷R/g, '÷R').replace(/÷/g, '/').replace(/−/g, '-');
     s = s.replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁻¹/g, '^(-1)');
@@ -2574,6 +5015,20 @@
   }
 
   function solveSimN(coeffs, n) {
+    if (window.CasioSolvers) {
+      const rows = [];
+      for (let r = 0; r < n; r++) rows.push(coeffs.slice(r * (n + 1), (r + 1) * (n + 1)));
+      const res = window.CasioSolvers.solveLinearSystem(rows, n);
+      if (res.status === 'no_solution') return [{ label: 'KQ', val: NaN, text: 'Vô nghiệm (No Solution)' }];
+      if (res.status === 'infinite') return [{ label: 'KQ', val: NaN, text: 'Vô số nghiệm (Infinite)' }];
+      if (res.status === 'unique') {
+        const names = ['x', 'y', 'z', 't', 'u', 'v'];
+        return res.values.map((v, i) => ({ label: names[i] || `x${i + 1}`, val: v, text: res.labels[i] }));
+      }
+    }
+    return _legacySolveSimN(coeffs, n);
+  }
+  function _legacySolveSimN(coeffs, n) {
     const M = Array.from({ length: n }, (_, i) => coeffs.slice(i * (n + 1), (i + 1) * (n + 1)));
     let row = 0;
     for (let col = 0; col < n && row < n; col++) {
@@ -2594,6 +5049,21 @@
   }
 
   function solvePolyN(coeffs) {
+    if (window.CasioSolvers && (coeffs.length === 2 || coeffs.length === 6)) {
+      const s = window.CasioSolvers.solvePolynomial(coeffs);
+      if (s.status === 'no_solution') return [{ label: 'KQ', val: NaN, text: 'Vô nghiệm' }];
+      if (s.status === 'infinite') return [{ label: 'KQ', val: NaN, text: 'Vô số nghiệm (∀x∈ℝ)' }];
+      if (s.status === 'ok') {
+        return s.roots.map((r, i) => ({
+          label: `x${i + 1}`,
+          val: r.im === 0 ? r.re : new Complex(r.re, r.im),
+          text: r.im === 0 ? fmtEqVal(r.re) : new Complex(r.re, r.im).toRect()
+        }));
+      }
+    }
+    return _legacySolvePolyN(coeffs);
+  }
+  function _legacySolvePolyN(coeffs) {
     let c = [...coeffs]; while (c.length > 1 && Math.abs(c[0]) < 1e-12) c.shift();
     const deg = c.length - 1;
     if (deg <= 0) return [{ msg: Math.abs(c[0]) < 1e-12 ? (prefs.lang === 'en' ? 'Infinite Solutions' : 'Vô số nghiệm') : (prefs.lang === 'en' ? 'No Solution' : 'Vô nghiệm') }];
@@ -2712,6 +5182,10 @@
   }
 
   function solveIneqPoly(coeffs, op) {
+    if (window.CasioSolvers) return window.CasioSolvers.solveInequality(coeffs, op);
+    return _legacySolveIneqPoly(coeffs, op);
+  }
+  function _legacySolveIneqPoly(coeffs, op) {
     let c = [...coeffs]; while (c.length > 1 && Math.abs(c[0]) < 1e-12) c.shift();
     const evalF = (x) => c.reduce((acc, v) => acc * x + v, 0), realRoots = [];
     if (c.length - 1 >= 1) {
@@ -3069,7 +5543,19 @@
         } else if (fn === 'int') {
           const [bodyS = '', loS = '', hiS = ''] = splitTopArgs(inner);
           out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${isDotMatrixMode() ? INT_SVG : '∫'}</span><span class="mp-bigop-lim">${renderSlot(loS)}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmText(')dx')}</span></span>`;
-        } else if (fn === 'ddx') {
+        } else if (fn === 'lim') {
+            if (rawArgs.length !== 2) throw new Error('Syntax ERROR');
+            const aVal = Number(evalExpression(rawArgs[1], extraVars, false, angleUnit, varsMap));
+            const resLim = window.CasioSolvers.computeLimit(
+              (xv) => Number(evalExpression(rawArgs[0], { ...extraVars, x: xv }, false, angleUnit, varsMap)),
+              aVal
+            );
+            if (resLim.status === 'finite') return resLim.value;
+            if (resLim.status === 'pos_inf') return { _pair: '+∞', primary: Infinity };
+            if (resLim.status === 'neg_inf') return { _pair: '−∞', primary: -Infinity };
+            throw new Error('Math ERROR: Giới hạn không tồn tại');
+          }
+          if (fn === 'ddx') {
           const [bodyS = '', ptS = ''] = splitTopArgs(inner);
           out += `<span class="mp-bigop"><span class="mp-frac"><span class="mp-num">${dmChar('d')}</span><span class="mp-den">${dmText('dx')}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmChar(')')}</span><span class="mp-ddx-bar">${dmText('x=')}${renderSlot(ptS)}</span></span>`;
         } else if (fn === 'sum' || fn === 'prod') {
@@ -3477,6 +5963,330 @@
   /* =========================================================================
      MODULE 7: RENDERING LCD, AUTHENTIC MENUS & SIDE PANEL
      ========================================================================= */
+
+  /* =========================================================================
+     UNIFIED CASIO KEYPAD INPUT MANAGER (NO MOBILE SOFT KEYBOARD REQUIRED)
+     ========================================================================= */
+  const casioInp = window.CasioInputManager ? window.CasioInputManager.createTracker() : {
+    overlayKey: '', activeIdx: 0, caret: 0, fresh: true, extTab: '', extIdx: 0, extCaret: 0, extFresh: false
+  };
+
+  const INPUT_OVERLAYS = new Set([
+    'solver', 'stat', 'dist', 'matrix', 'vector', 'ratio',
+    'table_in', 'sheet', 'base', 'verify', 'geo_tri', 'geo_circle'
+  ]);
+
+  function getOverlayInputs() {
+    const ov = document.getElementById('lcd-overlay');
+    if (!ov || ov.classList.contains('hidden')) return [];
+    return Array.from(ov.querySelectorAll('input:not([type="file"])'));
+  }
+
+  function applyNoSoftKeyboard(container) {
+    if (!container) return;
+    container.querySelectorAll('input:not([type="file"])').forEach(inp => {
+      inp.setAttribute('inputmode', 'none');
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('autocorrect', 'off');
+      inp.setAttribute('spellcheck', 'false');
+    });
+  }
+
+  function syncStateFromOverlayInput(el, newVal) {
+    el.value = newVal;
+    const id = el.id;
+    if (id === 'ov-solver-in') state.solverExpr = newVal;
+    else if (id === 'ov-st-x') state.stX = newVal;
+    else if (id === 'ov-st-y') state.stY = newVal;
+    else if (id === 'ov-base-v1') { state.baseVal = newVal; updateBaseReadoutInPlace(); }
+    else if (id === 'ov-base-v2') { state.baseVal2 = newVal; }
+    else if (id === 'ov-ver-lhs') state.verifyLhs = newVal;
+    else if (id === 'ov-ver-rhs') state.verifyRhs = newVal;
+    else if (id === 'ov-geo-r') state.geoCirR = newVal;
+    else if (id === 'ov-geo-ang') state.geoCirAng = newVal;
+    else if (el.dataset.tbl !== undefined) {
+      const k = ['tblF','tblG','tblStart','tblEnd','tblStep'][parseInt(el.dataset.tbl, 10)];
+      if (k) state[k] = newVal;
+    } else if (el.dataset.rat !== undefined) {
+      state.ratioVals[parseInt(el.dataset.rat, 10)] = newVal;
+    } else if (el.dataset.mat !== undefined) {
+      const [m, r, c] = el.dataset.mat.split(':');
+      (m === 'A' ? state.matA : state.matB)[+r][+c] = newVal;
+    } else if (el.dataset.vec !== undefined) {
+      const [m, i] = el.dataset.vec.split(':');
+      (m === 'A' ? state.vecA : state.vecB)[+i] = newVal;
+    } else if (el.dataset.dist !== undefined) {
+      const idx = parseInt(el.dataset.dist, 10);
+      const map = state.distType === 'norm_cd' ? ['distP1','distP2','distP3','distP4']
+        : (state.distType === 'norm_pd' || state.distType === 'inv_norm') ? ['distP1','distP3','distP4']
+        : (state.distType === 'binom_pd' || state.distType === 'binom_cd' || state.distType === 'inv_binom') ? ['distP1','distP2','distP3']
+        : ['distP1','distP2'];
+      if (map[idx]) state[map[idx]] = newVal;
+    } else if (el.dataset.sh !== undefined) {
+      const [r, c] = el.dataset.sh.split(':').map(Number);
+      state.sheet[r][c] = newVal;
+    } else if (el.dataset.geotri !== undefined) {
+      state.geoTriVals[parseInt(el.dataset.geotri, 10)] = newVal;
+    }
+  }
+
+  function syncOverlayActiveField() {
+    const ov = document.getElementById('lcd-overlay');
+    if (!ov || ov.classList.contains('hidden')) return;
+    applyNoSoftKeyboard(ov);
+    const key = state.overlay + '|' + (state.matSize || '') + '|' + (state.vecDim || '') + '|' + (state.stMode || '') + '|' + (state.distType || '');
+    const inputs = getOverlayInputs();
+    if (!inputs.length) return;
+    if (casioInp.overlayKey !== key) {
+      casioInp.overlayKey = key;
+      casioInp.activeIdx = 0;
+      casioInp.caret = (inputs[0].value || '').length;
+      casioInp.fresh = false;
+    }
+    if (casioInp.activeIdx >= inputs.length) casioInp.activeIdx = inputs.length - 1;
+    if (casioInp.activeIdx < 0) casioInp.activeIdx = 0;
+    inputs.forEach((el, i) => el.classList.toggle('casio-active-field', i === casioInp.activeIdx));
+    const cur = inputs[casioInp.activeIdx];
+    const len = (cur.value || '').length;
+    casioInp.caret = Math.max(0, Math.min(len, casioInp.caret));
+    try {
+      cur.focus({ preventScroll: true });
+      cur.setSelectionRange(casioInp.caret, casioInp.caret);
+    } catch (_) {}
+  }
+
+  function getOverlayGridCols(total) {
+    if (state.overlay === 'matrix') return state.matSize || 2;
+    if (state.overlay === 'vector') return state.vecDim || 3;
+    if (state.overlay === 'sheet') return (state.sheet[0] || []).length || 3;
+    if (state.overlay === 'base') return 2;
+    if (state.overlay === 'verify') return 1;
+    if (state.overlay === 'ratio') return 3;
+    if (state.overlay === 'geo_tri') return 3;
+    if (state.overlay === 'dist') return total;
+    return 1;
+  }
+
+  function triggerOverlayCalc() {
+    const ov = state.overlay;
+    if (ov === 'solver') runOverlayAction('run_solver');
+    else if (ov === 'stat') runStatCalc();
+    else if (ov === 'dist') runDistCalc();
+    else if (ov === 'ratio') runOverlayAction('run_ratio');
+    else if (ov === 'table_in') runOverlayAction('run_table');
+    else if (ov === 'verify') runVerifyCalc();
+    else if (ov === 'geo_tri') solveGeoTri();
+    else if (ov === 'geo_circle') solveGeoCircle();
+    else if (ov === 'base') { updateBaseReadoutInPlace(); }
+    else if (ov === 'sheet') { render(); }
+  }
+
+  function routeCasioKeyToOverlay(key) {
+    if (!INPUT_OVERLAYS.has(state.overlay)) return false;
+    const inputs = getOverlayInputs();
+    if (!inputs.length) return false;
+
+    if (key === 'SHIFT') { state.shift = !state.shift; state.alpha = false; render(); return true; }
+    if (key === 'ALPHA') { state.alpha = !state.alpha; state.shift = false; render(); return true; }
+
+    const idx = Math.max(0, Math.min(inputs.length - 1, casioInp.activeIdx));
+    const el = inputs[idx];
+    const cols = getOverlayGridCols(inputs.length);
+    const isGridMode = ['matrix', 'vector', 'sheet'].includes(state.overlay);
+
+    if (key === 'UP' || key === 'DOWN') {
+      const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, key);
+      casioInp.activeIdx = next;
+      casioInp.caret = (inputs[next].value || '').length;
+      casioInp.fresh = false;
+      syncOverlayActiveField();
+      return true;
+    }
+
+    if (key === 'LEFT') {
+      if (isGridMode || casioInp.caret === 0) {
+        const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, 'PREV');
+        casioInp.activeIdx = next;
+        casioInp.caret = (inputs[next].value || '').length;
+      } else {
+        casioInp.caret = Math.max(0, casioInp.caret - 1);
+      }
+      casioInp.fresh = false;
+      syncOverlayActiveField();
+      return true;
+    }
+
+    if (key === 'RIGHT') {
+      const len = (el.value || '').length;
+      if (isGridMode || casioInp.caret >= len) {
+        const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, 'NEXT');
+        casioInp.activeIdx = next;
+        casioInp.caret = (inputs[next].value || '').length;
+      } else {
+        casioInp.caret = Math.min(len, casioInp.caret + 1);
+      }
+      casioInp.fresh = false;
+      syncOverlayActiveField();
+      return true;
+    }
+
+    if (key === 'EXE') {
+      clearMods();
+      if (['matrix', 'vector', 'sheet', 'dist', 'ratio', 'table_in', 'geo_tri', 'geo_circle'].includes(state.overlay) && idx < inputs.length - 1) {
+        casioInp.activeIdx = idx + 1;
+        casioInp.caret = (inputs[idx + 1].value || '').length;
+        casioInp.fresh = false;
+        syncOverlayActiveField();
+        return true;
+      }
+      triggerOverlayCalc();
+      return true;
+    }
+
+    if (key === 'DEL') {
+      const res = window.CasioInputManager.applyDelete(el.value, casioInp.caret);
+      syncStateFromOverlayInput(el, res.value);
+      casioInp.caret = res.caret;
+      casioInp.fresh = false;
+      if (state.overlay === 'sheet') { render(); return true; }
+      syncOverlayActiveField();
+      return true;
+    }
+
+    // Text insertion via Casio key mapping (including SHIFT, ALPHA, Base-N HEX filter)
+    const opts = { shift: state.shift, alpha: state.alpha };
+    if (state.overlay === 'base') opts.baseFrom = state.baseFrom;
+    // Convenience: in Statistics list, RPAREN inserts comma ',' when shifted OR let SHIFT+RPAREN insert ','
+    const mapped = window.CasioInputManager.resolveKeyText(key, opts);
+    if (mapped.reason) { showToast(mapped.reason); clearMods(); syncOverlayActiveField(); return true; }
+    if (!mapped.text) return false;
+
+    const baseVal = casioInp.fresh ? '' : el.value;
+    const baseCaret = casioInp.fresh ? 0 : casioInp.caret;
+    const res = window.CasioInputManager.applyInsert(baseVal, baseCaret, mapped.text);
+    syncStateFromOverlayInput(el, res.value);
+    casioInp.caret = res.caret;
+    casioInp.fresh = false;
+    clearMods();
+    if (state.overlay === 'sheet') { render(); return true; }
+    syncOverlayActiveField();
+    return true;
+  }
+
+  /* Extended Tools modal Casio keypad routing */
+  function getExtInputs() {
+    const body = document.getElementById('ext-tab-body');
+    if (!body) return [];
+    return Array.from(body.querySelectorAll('input:not([type="file"])'));
+  }
+
+  function syncExtActiveField() {
+    const modal = document.getElementById('ext-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    const body = document.getElementById('ext-tab-body');
+    applyNoSoftKeyboard(body);
+    const inputs = getExtInputs();
+    const stEl = document.getElementById('ext-mk-status');
+    if (!inputs.length) { if (stEl) stEl.textContent = 'Không có ô nhập'; return; }
+    if (casioInp.extTab !== extState.tab) {
+      casioInp.extTab = extState.tab;
+      casioInp.extIdx = 0;
+      casioInp.extCaret = (inputs[0].value || '').length;
+    }
+    if (casioInp.extIdx >= inputs.length) casioInp.extIdx = inputs.length - 1;
+    if (casioInp.extIdx < 0) casioInp.extIdx = 0;
+    inputs.forEach((el, i) => el.classList.toggle('casio-active-field', i === casioInp.extIdx));
+    const cur = inputs[casioInp.extIdx];
+    const len = (cur.value || '').length;
+    casioInp.extCaret = Math.max(0, Math.min(len, casioInp.extCaret));
+    if (stEl) stEl.textContent = `Đang nhập: ${cur.id || ('Ô ' + (casioInp.extIdx + 1))}`;
+    try { cur.focus({ preventScroll: true }); cur.setSelectionRange(casioInp.extCaret, casioInp.extCaret); } catch (_) {}
+  }
+
+  function syncExtStateFromInput(el, val) {
+    el.value = val;
+    if (el.id === 'ext-gf') extState.gF = val;
+    else if (el.id === 'ext-gg') extState.gG = val;
+    else if (el.id === 'ext-xmin') extState.gXMin = val;
+    else if (el.id === 'ext-xmax') extState.gXMax = val;
+    else if (el.id === 'ext-ymin') extState.gYMin = val;
+    else if (el.id === 'ext-ymax') extState.gYMax = val;
+    else if (el.id === 'ext-u-val') extState.uVal = val;
+    else if (el.id === 'ext-c-q') extState.cQuery = val;
+    else if (el.id === 'ext-chem-f') extState.chemFormula = val;
+    else if (el.id === 'ext-cx-expr') extState.cxExpr = val;
+    else if (el.id === 'ext-cx-x0') extState.cxX0 = val;
+    else if (el.id === 'ext-cx-a') extState.cxA = val;
+    else if (el.id === 'ext-cx-b') extState.cxB = val;
+    else if (el.id === 'ext-scan-text') extState.scanText = val;
+  }
+
+  function routeCasioKeyToExt(key) {
+    const modal = document.getElementById('ext-modal');
+    if (!modal || modal.classList.contains('hidden')) return false;
+    const inputs = getExtInputs();
+    if (!inputs.length) return false;
+    const idx = Math.max(0, Math.min(inputs.length - 1, casioInp.extIdx));
+    const el = inputs[idx];
+
+    if (key === 'UP' || key === 'LEFT') {
+      if (key === 'LEFT' && casioInp.extCaret > 0) casioInp.extCaret--;
+      else {
+        casioInp.extIdx = (idx + inputs.length - 1) % inputs.length;
+        casioInp.extCaret = (inputs[casioInp.extIdx].value || '').length;
+      }
+      syncExtActiveField(); return true;
+    }
+    if (key === 'DOWN' || key === 'RIGHT') {
+      if (key === 'RIGHT' && casioInp.extCaret < (el.value || '').length) casioInp.extCaret++;
+      else {
+        casioInp.extIdx = (idx + 1) % inputs.length;
+        casioInp.extCaret = (inputs[casioInp.extIdx].value || '').length;
+      }
+      syncExtActiveField(); return true;
+    }
+    if (key === 'DEL') {
+      const res = window.CasioInputManager.applyDelete(el.value, casioInp.extCaret);
+      syncExtStateFromInput(el, res.value);
+      casioInp.extCaret = res.caret;
+      if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
+      else syncExtActiveField();
+      return true;
+    }
+    if (key === 'AC') {
+      syncExtStateFromInput(el, '');
+      casioInp.extCaret = 0;
+      if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
+      else syncExtActiveField();
+      return true;
+    }
+    if (key === 'EXE') {
+      if (extState.tab === 'graph') renderExtTab();
+      else if (extState.tab === 'chem') renderExtTab();
+      else if (extState.tab === 'calcx') renderExtTab();
+      else if (extState.tab === 'unit') renderExtTab();
+      else if (extState.tab === 'scan') {
+        const t = (extState.scanText || '').trim();
+        if (t) {
+          state.overlay = 'none'; state.app = 'calc';
+          state.expr = t; state.cursor = t.length; state.justEval = false;
+          modal.classList.add('hidden');
+          handleKey('EXE');
+        }
+      }
+      return true;
+    }
+    const mapped = window.CasioInputManager.resolveKeyText(key, { shift: state.shift, alpha: state.alpha });
+    if (!mapped.text) return false;
+    const res = window.CasioInputManager.applyInsert(el.value, casioInp.extCaret, mapped.text);
+    syncExtStateFromInput(el, res.value);
+    casioInp.extCaret = res.caret;
+    clearMods();
+    if (el.id === 'ext-u-val' || el.id === 'ext-c-q') renderExtTab();
+    else syncExtActiveField();
+    return true;
+  }
+
   function render() {
     applyStaticI18n();
     const is880Now = is880Family();
@@ -3607,6 +6417,7 @@
     syncLcdScrollIndicator();
     renderSidePanel();
     updateDefaultButtons();
+    if (state.overlay !== 'none') syncOverlayActiveField();
   }
 
   function syncLcdScrollIndicator() {
@@ -3934,13 +6745,14 @@
     }
     if (state.overlay === 'eq_sub') {
       const isSim = state.eqCat === 'sim';
-      const polyLabels = { 2: 'ax²+bx+c=0', 3: 'ax³+bx²+cx+d=0', 4: 'ax⁴+bx³+cx²+dx+e=0' };
-      const items = [2, 3, 4].map(n => [
+      const polyLabels = { 1: 'ax+b=0', 2: 'ax²+bx+c=0', 3: 'ax³+bx²+cx+d=0', 4: 'ax⁴+bx³+cx²+dx+e=0', 5: 'ax⁵+...+f=0' };
+      const listNums = isSim ? [2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+      const items = listNums.map(n => [
         `eq:${isSim ? 'sim' : 'poly'}${n}`,
         isSim ? L.unknownItem(n) : polyLabels[n]
       ]);
       return `
-        <div class="ov-title"><span>${isSim ? L.simulEq : L.polyEq}</span><span>2~4</span></div>
+        <div class="ov-title"><span>${isSim ? L.simulEq : L.polyEq}</span><span>${isSim ? '2~6' : '1~5'}</span></div>
         <div class="ov-list">${items.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'eq_in') {
@@ -3982,8 +6794,14 @@
         const d = parseInt(state.eqType.slice(4), 10);
         const formTxt = d === 2 ? 'ax²+bx+c=0' : d === 3 ? 'ax³+bx²+cx+d=0' : 'ax⁴+bx³+cx²+dx+e=0';
         let polyLines = '';
-        if (d === 2) {
+        if (d === 1) {
+          polyLines = `<div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-op">= 0</span></div>`;
+        } else if (d === 2) {
           polyLines = `<div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x²</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-op">= 0</span></div>`;
+        } else if (d === 5) {
+          polyLines = `
+            <div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x⁵</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x⁴</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-var">x³</span></div>
+            <div class="eq-poly-line indent"><span class="eq-op">+</span>${coefSpan(3)}<span class="eq-var">x²</span><span class="eq-op">+</span>${coefSpan(4)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(5)}<span class="eq-op">= 0</span></div>`;
         } else if (d === 3) {
           polyLines = `
             <div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x³</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-var">x²</span><span class="eq-op">+</span>${coefSpan(2)}<span class="eq-var">x</span></div>
@@ -4090,19 +6908,20 @@
     if (state.overlay === 'table_res') {
       const maxP = Math.max(0, Math.ceil(state.tblRows.length / 4) - 1), p = Math.min(state.tblPage, maxP);
       const sl = state.tblRows.slice(p * 4, p * 4 + 4);
-      return `<div class="ov-title"><span>${L.tblShort} (${p + 1}/${maxP + 1}) PG▲▼</span><button type="button" class="ov-btn" data-ov="open_table">${L.edit}</button></div>
+      return `<div class="ov-title"><span>${L.tblShort} (${p + 1}/${maxP + 1}) PG▲▼</span><span><button type="button" class="ov-btn active" data-ov="table_to_graph">📈 Đồ thị</button> <button type="button" class="ov-btn" data-ov="open_table">${L.edit}</button></span></div>
         <table class="ov-table"><thead><tr><th>x</th><th>f(x)</th><th>g(x)</th></tr></thead>
         <tbody>${sl.map(r => `<tr><td>${r.x}</td><td>${r.fx}</td><td>${r.gx}</td></tr>`).join('')}</tbody></table>`;
     }
     if (state.overlay === 'matrix') {
       const n = state.matSize;
-      return `<div class="ov-title"><span>${L.matrixTitle} ${n}×${n}</span><span>${[2,3,4].map(sz => `<button type="button" class="ov-btn ${n===sz?'active':''}" data-ov="mat_sz:${sz}">${sz}×${sz}</button>`).join('')}</span></div>
-        <div style="display:flex;gap:6px;margin-bottom:3px;">
-          <div><strong>A:</strong>${state.matA.map((r,ri)=>`<div style="display:flex;gap:2px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="A:${ri}:${ci}" class="ov-input" style="width:${n===4?24:30}px;" value="${v}" />`).join('')}</div>`).join('')}</div>
-          <div><strong>B:</strong>${state.matB.map((r,ri)=>`<div style="display:flex;gap:2px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="B:${ri}:${ci}" class="ov-input" style="width:${n===4?24:30}px;" value="${v}" />`).join('')}</div>`).join('')}</div>
+      const w = n >= 6 ? 18 : (n >= 4 ? 22 : 30);
+      return `<div class="ov-title"><span>${L.matrixTitle} ${n}×${n}</span><span>${[2,3,4,5,6,7].map(sz => `<button type="button" class="ov-btn ${n===sz?'active':''}" data-ov="mat_sz:${sz}">${sz}</button>`).join('')}</span></div>
+        <div style="display:flex;gap:5px;margin-bottom:3px;overflow-x:auto;">
+          <div><strong>A:</strong>${state.matA.map((r,ri)=>`<div style="display:flex;gap:1px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="A:${ri}:${ci}" class="ov-input" style="width:${w}px;padding:1px 2px;font-size:10px;" value="${v}" />`).join('')}</div>`).join('')}</div>
+          <div><strong>B:</strong>${state.matB.map((r,ri)=>`<div style="display:flex;gap:1px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="B:${ri}:${ci}" class="ov-input" style="width:${w}px;padding:1px 2px;font-size:10px;" value="${v}" />`).join('')}</div>`).join('')}</div>
         </div>
-        <div style="display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;">${[['add','A+B'],['sub','A−B'],['mul','A×B'],['det','det(A)'],['inv','A⁻¹'],['tr','Aᵀ']].map(([o,l])=>`<button type="button" class="ov-btn" data-ov="mat_op:${o}">${l}</button>`).join('')}</div>
-        <div style="font-weight:800;">${escapeHtml(state.matOut)}</div>`;
+        <div style="display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;">${[['add','A+B'],['sub','A−B'],['mul','A×B'],['det','det(A)'],['inv','A⁻¹'],['tr','Aᵀ'],['axb','Ax=B₁']].map(([o,l])=>`<button type="button" class="ov-btn" data-ov="mat_op:${o}">${l}</button>`).join('')}</div>
+        <div style="font-weight:800;word-break:break-word;">${escapeHtml(state.matOut)}</div>`;
     }
     if (state.overlay === 'vector') {
       return `<div class="ov-title"><span>${L.vectorTitle} ${state.vecDim}D</span><span>${[2,3].map(d=>`<button type="button" class="ov-btn ${state.vecDim===d?'active':''}" data-ov="vec_dim:${d}">${d}D</button>`).join('')}</span></div>
@@ -4121,9 +6940,17 @@
         <div style="font-weight:800;">${escapeHtml(state.stOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'dist') {
-      const types = [['norm_cd','NormCD'],['norm_pd','NormPD'],['inv_norm','InvN'],['binom_pd','Binom'],['pois_pd','Pois']];
-      const lbls = state.distType === 'norm_cd' ? ['Lo','Hi','μ','σ'] : (state.distType === 'norm_pd' ? ['x','μ','σ'] : state.distType === 'inv_norm' ? ['Area','μ','σ'] : state.distType === 'binom_pd' ? ['k','n','p'] : ['k','λ']);
-      const vals = state.distType === 'norm_cd' ? [state.distP1, state.distP2, state.distP3, state.distP4] : (state.distType === 'norm_pd' || state.distType === 'inv_norm') ? [state.distP1, state.distP3, state.distP4] : state.distType === 'binom_pd' ? [state.distP1, state.distP2, state.distP3] : [state.distP1, state.distP2];
+      const types = [['norm_cd','NormCD'],['norm_pd','NormPD'],['inv_norm','InvN'],['binom_pd','BinPD'],['binom_cd','BinCD'],['inv_binom','InvB'],['pois_pd','PoiPD'],['pois_cd','PoiCD'],['inv_pois','InvP']];
+      const lbls = state.distType === 'norm_cd' ? ['Lo','Hi','μ','σ']
+        : (state.distType === 'norm_pd' ? ['x','μ','σ']
+        : state.distType === 'inv_norm' ? ['Area','μ','σ']
+        : (state.distType === 'binom_pd' || state.distType === 'binom_cd') ? ['k','n','p']
+        : state.distType === 'inv_binom' ? ['Area','n','p']
+        : state.distType === 'inv_pois' ? ['Area','λ'] : ['k','λ']);
+      const vals = state.distType === 'norm_cd' ? [state.distP1, state.distP2, state.distP3, state.distP4]
+        : (state.distType === 'norm_pd' || state.distType === 'inv_norm') ? [state.distP1, state.distP3, state.distP4]
+        : (state.distType === 'binom_pd' || state.distType === 'binom_cd' || state.distType === 'inv_binom') ? [state.distP1, state.distP2, state.distP3]
+        : [state.distP1, state.distP2];
       return `<div class="ov-title"><span>${L.distTitle}</span><button type="button" class="ov-btn active" data-ov="run_dist">${L.calcBtn}</button></div>
         <div style="display:flex;gap:2px;margin-bottom:3px;flex-wrap:wrap;">${types.map(([k,l])=>`<button type="button" class="ov-btn ${state.distType===k?'active':''}" data-ov="dist_t:${k}">${l}</button>`).join('')}</div>
         <div style="display:flex;gap:3px;margin-bottom:3px;flex-wrap:wrap;">${lbls.map((l,i)=>`<span>${l}:<input data-dist="${i}" class="ov-input" style="width:38px;" value="${vals[i]}" /></span>`).join('')}</div>
@@ -4346,7 +7173,7 @@
 
     const hList = document.getElementById('hist-list');
     hList.innerHTML = state.history.length
-      ? state.history.slice(0, 12).map((h, i) => `<div class="hist-item" data-hist-i="${i}"><span class="hist-expr">${escapeHtml(h.expr)}</span><span class="hist-res">= ${escapeHtml(h.disp)}</span></div>`).join('')
+      ? state.history.slice(0, 100).map((h, i) => `<div class="hist-item" data-hist-i="${i}"><span class="hist-expr">${escapeHtml(h.expr)}</span><span class="hist-res">= ${escapeHtml(h.disp)}</span><button type="button" class="hist-del-btn" data-hist-del="${i}" title="Xóa mục này">×</button></div>`).join('')
       : `<div style="font-size:11.5px;color:#94a3b8;">${T('noHistory')}</div>`;
   }
 
@@ -4399,11 +7226,11 @@
     if (type === 'solver') { state.overlay = 'solver'; state.eqResults = []; render(); return; }
     state.eqType = type; const fields = [];
     if (type.startsWith('sim')) {
-      const n = parseInt(type.slice(3), 10), cols = ['a','b','c','d','e'];
+      const n = parseInt(type.slice(3), 10), cols = ['a','b','c','d','e','f','g'];
       for (let r = 1; r <= n; r++) for (let c = 0; c <= n; c++) fields.push({ label: `${cols[c]}${r}`, val: '0' });
     } else {
       const d = parseInt(type.slice(4), 10);
-      ['a','b','c','d','e'].slice(0, d + 1).forEach((l) => fields.push({ label: l, val: '0' }));
+      ['a','b','c','d','e','f'].slice(0, d + 1).forEach((l) => fields.push({ label: l, val: '0' }));
     }
     state.eqFields = fields; state.eqStep = 0; state.freshField = true; state.editingField = false; state.fieldBackup = null; state.overlay = 'eq_in'; render();
   }
@@ -4520,9 +7347,20 @@
     if (state.distType === 'norm_cd') r = normCdf(state.distP2, state.distP3, state.distP4) - normCdf(state.distP1, state.distP3, state.distP4);
     else if (state.distType === 'norm_pd') r = normPdf(state.distP1, state.distP3, state.distP4);
     else if (state.distType === 'inv_norm') r = invNorm(state.distP1, state.distP3, state.distP4);
-    else if (state.distType === 'binom_pd') r = binomPdf(Math.round(state.distP1), Math.round(state.distP2), state.distP3);
+    else if (state.distType === 'binom_pd') r = window.CasioSolvers ? window.CasioSolvers.binomPm(Math.round(state.distP1), Math.round(state.distP2), state.distP3) : binomPdf(Math.round(state.distP1), Math.round(state.distP2), state.distP3);
+    else if (state.distType === 'binom_cd') {
+      let s = 0; const kMax = Math.round(state.distP1), n = Math.round(state.distP2), p = state.distP3;
+      if (kMax >= 0 && n >= 0 && p >= 0 && p <= 1) { for (let k = 0; k <= Math.min(kMax, n); k++) s += window.CasioSolvers.binomPm(k, n, p); r = s; }
+    }
+    else if (state.distType === 'inv_binom') r = window.CasioSolvers ? window.CasioSolvers.invBinom(state.distP1, Math.round(state.distP2), state.distP3) : NaN;
     else if (state.distType === 'pois_pd') r = poisPdf(Math.round(state.distP1), state.distP2);
-    state.distOut = Number.isFinite(r) ? `${state.distType === 'inv_norm' ? 'x' : 'P'} = ${formatNum(r)}` : 'Math ERROR';
+    else if (state.distType === 'pois_cd') {
+      let s = 0; const kMax = Math.round(state.distP1), lam = state.distP2;
+      if (kMax >= 0 && lam > 0) { for (let k = 0; k <= kMax; k++) s += poisPdf(k, lam); r = s; }
+    }
+    else if (state.distType === 'inv_pois') r = window.CasioSolvers ? window.CasioSolvers.invPois(state.distP1, state.distP2) : NaN;
+    const isInv = state.distType.startsWith('inv_');
+    state.distOut = Number.isFinite(r) ? `${isInv ? 'x' : 'P'} = ${formatNum(r)}` : 'Math ERROR';
     render();
   }
 
@@ -4906,6 +7744,7 @@
     else if (act === 'eq_back_in') { state.overlay = 'eq_in'; state.eqStep = 0; state.freshField = true; state.editingField = false; render(); }
     else if (act === 'eq_res_fmt') { state.eqResDec = !state.eqResDec; render(); }
     else if (act === 'open_table') { state.overlay = 'table_in'; render(); }
+    else if (act === 'table_to_graph') { openExtModal('graph', { f: state.tblF, g: state.tblG, xMin: Number(state.tblStart) || -5, xMax: Number(state.tblEnd) || 5 }); }
     else if (act === 'run_fact') {
       const f = primeFactorize(typeof state.lastRaw === 'number' ? state.lastRaw : NaN);
       state.overlay = 'none';
@@ -4984,6 +7823,11 @@
       else if (op === 'add') state.matOut = `A+B = ${fm(A.map((r,i)=>r.map((v,j)=>v+B[i][j])))}`;
       else if (op === 'sub') state.matOut = `A−B = ${fm(A.map((r,i)=>r.map((v,j)=>v-B[i][j])))}`;
       else if (op === 'mul') state.matOut = `A×B = ${fm(matMul(A, B))}`;
+      else if (op === 'axb' && window.CasioSolvers) {
+        const bVec = B.map(r => r[0]);
+        const s = window.CasioSolvers.matSolveAxb(A, bVec);
+        state.matOut = s.status === 'unique' ? `x = [${s.labels.join(', ')}]` : (s.message || 'ERR');
+      }
       render();
     }
     else if (act.startsWith('vec_dim:')) { const d = parseInt(act.slice(8), 10); state.vecDim = d; state.vecA = d === 2 ? [3, 4] : [1, 2, 3]; state.vecB = d === 2 ? [1, 2] : [4, -5, 6]; state.vecOut = ''; render(); }
@@ -5157,6 +8001,8 @@
   function handleKey(rawKey) {
     playClick(rawKey === 'EXE' || rawKey === 'OK' ? 520 : (rawKey === 'AC' || rawKey === 'DEL' ? 580 : 710));
     const key = rawKey === 'OK' ? 'EXE' : rawKey;
+    const extModalEl = document.getElementById('ext-modal');
+    if (extModalEl && !extModalEl.classList.contains('hidden')) { if (routeCasioKeyToExt(key)) return; }
 
     if (key === 'ON') {
       if (window.__casioOffTimer) { clearTimeout(window.__casioOffTimer); window.__casioOffTimer = null; }
@@ -5581,12 +8427,7 @@
       if (state.overlay === 'stat' && key === 'EXE') { runStatCalc(); return; }
       if (state.overlay === 'dist' && key === 'EXE') { runDistCalc(); return; }
       if (state.overlay === 'mathbox' && key === 'EXE') { runMathBox(); return; }
-      if (state.overlay === 'base') {
-        const hexMap = { NEG:'A', DMS:'B', INV:'C', HYP:'C', SIN:'D', COS:'E', TAN:'F', SQ:'A', LOGB:'B', LN:'C' };
-        if (state.baseFrom === 16 && hexMap[key]) { state.baseVal += hexMap[key]; render(); return; }
-        if (/^[0-9]$/.test(key)) { state.baseVal += key; render(); return; }
-        if (key === 'DEL') { state.baseVal = state.baseVal.slice(0, -1); render(); return; }
-      }
+      if (routeCasioKeyToOverlay(key)) return;
       return;
     }
 
@@ -5697,7 +8538,66 @@
       return;
     }
     if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.hint = ''; clearMods(); render(); return; }
-    if (key === 'DEL') { if (state.cursor > 0) { state.expr = state.expr.slice(0, state.cursor - 1) + state.expr.slice(state.cursor); state.cursor--; state.justEval = false; } clearMods(); render(); return; }
+    if (key === 'DEL') {
+      if (state.cursor > 0) {
+        const findCloseIdx = (s, startIdx) => {
+          let depth = 0;
+          for (let i = startIdx; i < s.length; i++) {
+            if (s[i] === '(') depth++;
+            else if (s[i] === ')') {
+              if (depth === 0) return i;
+              depth--;
+            }
+          }
+          return -1;
+        };
+        let before = state.expr.slice(0, state.cursor);
+        let after = state.expr.slice(state.cursor);
+        // Case 1: Deleting right after '^(' or 'fn(' -> remove opening token AND its paired ')'
+        const mOpen = before.match(/(?:\^|[a-zA-Z_]+)\($/);
+        if (mOpen) {
+          const rmLen = mOpen[0].length;
+          const closePos = findCloseIdx(after, 0);
+          if (closePos !== -1) after = after.slice(0, closePos) + after.slice(closePos + 1);
+          before = before.slice(0, before.length - rmLen);
+          state.expr = before + after;
+          state.cursor = before.length;
+        } else if (before.endsWith('(') && after.startsWith(')')) {
+          // Case 2: Empty '()' pair
+          state.expr = before.slice(0, -1) + after.slice(1);
+          state.cursor--;
+        } else if (before.endsWith(')')) {
+          // Case 3: Deleting right after ')' -> step inside template or remove empty template
+          let depth = 0, openIdx = -1;
+          for (let i = before.length - 1; i >= 0; i--) {
+            if (before[i] === ')') depth++;
+            else if (before[i] === '(') { depth--; if (depth === 0) { openIdx = i; break; } }
+          }
+          const prefix = openIdx > 0 ? before.slice(0, openIdx).match(/(?:\^|[a-zA-Z_]+)$/) : null;
+          if (openIdx !== -1 && prefix) {
+            const inner = before.slice(openIdx + 1, -1);
+            if (!inner.length) {
+              // Empty template like '^()' or 'sqrt()' -> delete whole template
+              const startRm = openIdx - prefix[0].length;
+              state.expr = before.slice(0, startRm) + after;
+              state.cursor = startRm;
+            } else {
+              // Non-empty template like '8^(2)|' -> delete last char inside parens so ')' is never orphaned
+              state.expr = before.slice(0, -2) + ')' + after;
+              state.cursor = before.length - 2;
+            }
+          } else {
+            state.expr = before.slice(0, -1) + after;
+            state.cursor--;
+          }
+        } else {
+          state.expr = before.slice(0, -1) + after;
+          state.cursor--;
+        }
+        state.justEval = false;
+      }
+      clearMods(); render(); return;
+    }
     if (key === 'FORMAT' && !state.alpha) {
       if (state.shift && is880Family()) { state.shift = false; handleKey('ENG'); return; }
       if (state.cycles.length > 1) {
@@ -5720,20 +8620,39 @@
         return;
       }
       try {
-        const res = evalExpression(state.expr, {}, state.app === 'cmplx', state.angle, state.vars);
+        let exactVal = null;
+        let exactCycles = null;
+        if (state.app !== 'cmplx' && window.CasioMathParser && window.CasioFormatter) {
+          try {
+            const ast = window.CasioMathParser.parseToAST(state.expr);
+            exactVal = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
+            if (exactVal) {
+              exactCycles = window.CasioFormatter.buildExactCycles(exactVal, state.fmt, state.ioMode);
+            }
+          } catch (exErr) {
+            if (/Chia cho 0|Length ERROR|Stack ERROR|Syntax ERROR/i.test(exErr.message || '')) throw exErr;
+          }
+        }
+        const res = exactVal ? exactVal.toNumber() : evalExpression(state.expr, {}, state.app === 'cmplx', state.angle, state.vars);
         state.lastRaw = res; state.engExp = null;
         state.vars.PreAns = state.vars.Ans;
         state.vars.Ans = (res && res._pair) ? res.primary : res;
-        state.cycles = buildFormatCycles(res, state.angle, state.fmt);
+        if (exactCycles && exactCycles.length) {
+          state.cycles = exactCycles;
+          const pf = primeFactorize(res);
+          if (pf && is880Plus()) state.cycles.push({ label: 'FACT', text: pf, html: null });
+        } else {
+          state.cycles = buildFormatCycles(res, state.angle, state.fmt);
+        }
         const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
         const wantDec = state.shift || state.ioMode === 'math_dec' || state.ioMode === 'line_dec';
         state.cycleIdx = wantDec ? (decIdx !== -1 ? decIdx : state.cycles.length - 1) : 0;
         const cur = state.cycles[state.cycleIdx];
         state.lastDisp = cur.text; state.lastHtml = cur.html;
-        state.hint = '';
+        state.hint = exactVal && exactVal.exactOrigin ? 'EXACT' : '';
         state.justEval = true; state.histIdx = -1;
         state.history.unshift({ expr: state.expr, disp: cur.text });
-        if (state.history.length > 30) state.history.pop();
+        if (state.history.length > 100) state.history.pop();
         saveSession();
       } catch (e) {
         state.lastDisp = e.message || 'Syntax ERROR'; state.lastHtml = null; state.cycles = [];
@@ -6076,6 +8995,463 @@
       });
     }
   } catch (_) {}
+
+  /* =========================================================================
+     MODULE 10: CALCES EXTENDED TOOLS CONTROLLER (GRAPH, UNITS, CONSTANTS,
+     CHEMISTRY MOLAR MASS, CALCULUS WORKBENCH, EXPRESSION SCANNER)
+     ========================================================================= */
+  const extState = {
+    tab: 'graph',
+    gF: 'x^2 - 2', gG: 'x', gXMin: -6, gXMax: 6, gYMin: -6, gYMax: 6, gSub: 'plot',
+    uCat: 'length', uVal: '1', uFrom: 'km', uTo: 'm',
+    cQuery: '',
+    chemFormula: 'H2SO4',
+    cxOp: 'diff_sym', cxExpr: 'x^3 + 2*x^2 - 5*x + 1', cxA: '0', cxB: '1', cxX0: '3',
+    scanImgUrl: '', scanText: '1/3 + 1/6', scanNote: ''
+  };
+
+  function safeEvalX(exprStr, xVal) {
+    if (!exprStr || !exprStr.trim()) return NaN;
+    const v = evalExpression(exprStr, { x: xVal }, false, state.angle, state.vars);
+    return typeof v === 'number' ? v : NaN;
+  }
+
+  function drawExtGraph() {
+    const cv = document.getElementById('ext-graph-cv');
+    if (!cv) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = cv.getBoundingClientRect();
+    const W = Math.max(300, Math.round(rect.width || 560));
+    const H = Math.max(240, Math.round(rect.height || 290));
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const xMin = Number(extState.gXMin), xMax = Number(extState.gXMax);
+    const yMin = Number(extState.gYMin), yMax = Number(extState.gYMax);
+    if (!(xMax > xMin) || !(yMax > yMin)) return;
+
+    const toPx = (x) => ((x - xMin) / (xMax - xMin)) * W;
+    const toPy = (y) => H - ((y - yMin) / (yMax - yMin)) * H;
+
+    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
+
+    // Gridlines
+    const stepX = Math.pow(10, Math.floor(Math.log10((xMax - xMin) / 6 || 1)));
+    const stepY = Math.pow(10, Math.floor(Math.log10((yMax - yMin) / 6 || 1)));
+    ctx.strokeStyle = 'rgba(148,163,184,0.14)'; ctx.lineWidth = 1;
+    for (let x = Math.ceil(xMin / stepX) * stepX; x <= xMax; x += stepX) {
+      const px = toPx(x); ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+    }
+    for (let y = Math.ceil(yMin / stepY) * stepY; y <= yMax; y += stepY) {
+      const py = toPy(y); ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 1.4;
+    if (yMin <= 0 && yMax >= 0) { const py0 = toPy(0); ctx.beginPath(); ctx.moveTo(0, py0); ctx.lineTo(W, py0); ctx.stroke(); }
+    if (xMin <= 0 && xMax >= 0) { const px0 = toPx(0); ctx.beginPath(); ctx.moveTo(px0, 0); ctx.lineTo(px0, H); ctx.stroke(); }
+
+    const plotCurve = (expr, color) => {
+      if (!expr || !expr.trim()) return;
+      ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.beginPath();
+      let pen = false, prevY = null;
+      const samples = W * 2;
+      for (let i = 0; i <= samples; i++) {
+        const x = xMin + (i / samples) * (xMax - xMin);
+        let y = NaN;
+        try { y = safeEvalX(expr, x); } catch (_) {}
+        if (!Number.isFinite(y) || Math.abs(y) > (yMax - yMin) * 8) { pen = false; prevY = null; continue; }
+        if (prevY !== null && Math.abs(y - prevY) > (yMax - yMin) * 0.7) pen = false;
+        const px = toPx(x), py = toPy(y);
+        if (!pen) { ctx.moveTo(px, py); pen = true; } else ctx.lineTo(px, py);
+        prevY = y;
+      }
+      ctx.stroke();
+    };
+
+    plotCurve(extState.gF, '#38bdf8');
+    plotCurve(extState.gG, '#f59e0b');
+
+    // Find & mark intersections
+    const outEl = document.getElementById('ext-graph-info');
+    if (extState.gF.trim() && extState.gG.trim() && window.CasioExtendedTools) {
+      const pts = window.CasioExtendedTools.findIntersections(
+        (x) => safeEvalX(extState.gF, x),
+        (x) => safeEvalX(extState.gG, x),
+        xMin, xMax, 450
+      );
+      ctx.fillStyle = '#34d399';
+      for (const p of pts) {
+        const px = toPx(p.x), py = toPy(p.y);
+        if (py >= -10 && py <= H + 10) {
+          ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.font = '10px monospace';
+          ctx.fillText(`(${p.x}, ${p.y})`, Math.min(W - 75, px + 6), Math.max(12, py - 6));
+          ctx.fillStyle = '#34d399';
+        }
+      }
+      if (outEl) {
+        outEl.innerHTML = pts.length
+          ? `<strong>Giao điểm f(x) = g(x):</strong> ` + pts.map(p => `<span class="ext-badge-exact">(${p.x}; ${p.y})</span>`).join(' ')
+          : `Không tìm thấy giao điểm trong khoảng [${xMin}; ${xMax}].`;
+      }
+    } else if (outEl) {
+      outEl.innerHTML = `Đang vẽ f(x) (xanh dương) và g(x) (vàng cam).`;
+    }
+  }
+
+  function renderExtTab() {
+    const body = document.getElementById('ext-tab-body');
+    if (!body) return;
+    document.querySelectorAll('#ext-tabs .ext-tab').forEach(b => b.classList.toggle('active', b.dataset.extTab === extState.tab));
+
+    if (extState.tab === 'graph') {
+      let tblHtml = '';
+      if (extState.gSub === 'table') {
+        const rows = [];
+        const step = (Number(extState.gXMax) - Number(extState.gXMin)) / 12 || 1;
+        for (let i = 0; i <= 12; i++) {
+          const x = Number((Number(extState.gXMin) + i * step).toFixed(4));
+          let y1 = '—', y2 = '—';
+          try { const v = safeEvalX(extState.gF, x); if (Number.isFinite(v)) y1 = formatNum(v); } catch (_) {}
+          try { const v = safeEvalX(extState.gG, x); if (Number.isFinite(v)) y2 = formatNum(v); } catch (_) {}
+          rows.push(`<tr><td>${x}</td><td style="color:#7dd3fc;">${y1}</td><td style="color:#fcd34d;">${y2}</td></tr>`);
+        }
+        tblHtml = `<table class="ov-table" style="width:100%;margin-top:8px;color:#e2e8f0;"><thead><tr><th>x</th><th>f(x)</th><th>g(x)</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+      }
+      body.innerHTML = `<div class="ext-box">
+        <div class="ext-row">
+          <label style="color:#7dd3fc;font-weight:700;">f(x)=</label><input id="ext-gf" class="ext-inp" style="flex:1;min-width:130px;" value="${escapeHtml(extState.gF)}" />
+          <label style="color:#fcd34d;font-weight:700;">g(x)=</label><input id="ext-gg" class="ext-inp" style="flex:1;min-width:130px;" value="${escapeHtml(extState.gG)}" />
+        </div>
+        <div class="ext-row">
+          <span>x:</span><input id="ext-xmin" class="ext-inp" style="width:62px;" value="${extState.gXMin}" /><span>→</span><input id="ext-xmax" class="ext-inp" style="width:62px;" value="${extState.gXMax}" />
+          <span>y:</span><input id="ext-ymin" class="ext-inp" style="width:62px;" value="${extState.gYMin}" /><span>→</span><input id="ext-ymax" class="ext-inp" style="width:62px;" value="${extState.gYMax}" />
+          <button type="button" class="tb-btn primary" data-ext-act="g_plot">Vẽ</button>
+          <button type="button" class="tb-btn" data-ext-act="g_zin">🔍+</button>
+          <button type="button" class="tb-btn" data-ext-act="g_zout">🔍−</button>
+          <button type="button" class="tb-btn" data-ext-act="g_reset">Đặt lại</button>
+          <button type="button" class="tb-btn" data-ext-act="g_toggle_tbl">${extState.gSub === 'table' ? 'Ẩn bảng' : 'Bảng giá trị'}</button>
+        </div>
+        <canvas id="ext-graph-cv" class="ext-graph-canvas"></canvas>
+        <div id="ext-graph-info" class="ext-out"></div>
+        ${tblHtml}
+      </div>`;
+      requestAnimationFrame(drawExtGraph);
+      return;
+    }
+
+    if (extState.tab === 'unit') {
+      const cats = window.CasioExtendedTools.UNIT_CATEGORIES;
+      const cat = cats.find(c => c.id === extState.uCat) || cats[0];
+      if (!cat.units.some(u => u.k === extState.uFrom)) extState.uFrom = cat.units[0].k;
+      if (!cat.units.some(u => u.k === extState.uTo)) extState.uTo = (cat.units[1] || cat.units[0]).k;
+      const resVal = window.CasioExtendedTools.convertUnit(cat.id, extState.uVal, extState.uFrom, extState.uTo);
+      const resTxt = Number.isFinite(resVal) ? formatNum(resVal) : 'Lỗi dữ liệu';
+      body.innerHTML = `<div class="ext-box">
+        <div class="ext-row">${cats.map(c => `<button type="button" class="ext-tab ${c.id===cat.id?'active':''}" data-ext-act="u_cat:${c.id}">${c.nameVi}</button>`).join('')}</div>
+        <div class="ext-row">
+          <input id="ext-u-val" class="ext-inp" style="width:120px;" value="${escapeHtml(extState.uVal)}" />
+          <select id="ext-u-from" class="ext-sel">${cat.units.map(u => `<option value="${u.k}" ${u.k===extState.uFrom?'selected':''}>${u.l}</option>`).join('')}</select>
+          <span>→</span>
+          <select id="ext-u-to" class="ext-sel">${cat.units.map(u => `<option value="${u.k}" ${u.k===extState.uTo?'selected':''}>${u.l}</option>`).join('')}</select>
+          <button type="button" class="tb-btn" data-ext-act="u_swap">⇄</button>
+        </div>
+        <div class="ext-out" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>Kết quả:</strong> ${escapeHtml(extState.uVal)} ${extState.uFrom} = <strong style="color:#38bdf8;font-size:15px;">${resTxt}</strong> ${extState.uTo}</div>
+          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${Number.isFinite(resVal) ? resVal : ''}">Chèn vào LCD</button>
+        </div>
+      </div>`;
+      return;
+    }
+
+    if (extState.tab === 'const') {
+      const q = extState.cQuery.trim().toLowerCase();
+      const list = window.CasioExtendedTools.SCI_CONSTANTS.filter(c => !q || c.name.toLowerCase().includes(q) || c.sym.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q));
+      body.innerHTML = `<div class="ext-box">
+        <div class="ext-row"><input id="ext-c-q" class="ext-inp" style="flex:1;" placeholder="Tìm hằng số (VD: ánh sáng, Planck, Avogadro, g...)" value="${escapeHtml(extState.cQuery)}" /></div>
+        <div class="ext-const-list">${list.map(c => `<div class="ext-const-item">
+          <div><strong style="color:#7dd3fc;">${escapeHtml(c.sym)}</strong> — ${escapeHtml(c.name)} <span style="color:#94a3b8;font-size:10.5px;">[${c.cat}]</span><div style="font-family:monospace;color:#e2e8f0;margin-top:2px;">${c.val} ${escapeHtml(c.unit)}</div></div>
+          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${c.val}">Chèn</button>
+        </div>`).join('')}</div>
+      </div>`;
+      return;
+    }
+
+    if (extState.tab === 'chem') {
+      const elsBySym = {};
+      ELEMENTS_118.forEach(el => { elsBySym[el.sym] = { z: el.z, name: el.name, mass: el.mass }; });
+      const parsed = window.CasioSolvers.parseChemicalFormula(extState.chemFormula, elsBySym);
+      let outHtml = '';
+      if (parsed.error) {
+        outHtml = `<div style="color:#fca5a5;">${escapeHtml(parsed.error)}</div>`;
+      } else {
+        outHtml = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <div>Khối lượng mol <strong>${escapeHtml(parsed.formula)}</strong> = <strong style="color:#34d399;font-size:15px;">${parsed.molarMass.toFixed(4)} g/mol</strong></div>
+          <button type="button" class="tb-btn primary" data-ext-act="ins_val:${parsed.molarMass.toFixed(4)}">Chèn vào LCD</button>
+        </div>
+        <div style="font-size:11.5px;color:#cbd5e1;">${parsed.breakdown.map(b => `${b.sym} (Z=${b.z}): ${b.count} × ${b.atomicMass} = ${b.subtotal.toFixed(3)} g/mol (${b.percent.toFixed(2)}%)`).join('<br>')}</div>`;
+      }
+      body.innerHTML = `<div class="ext-box">
+        <div class="ext-row">
+          <input id="ext-chem-f" class="ext-inp" style="flex:1;" placeholder="Nhập công thức (H2SO4, Ca(OH)2, CuSO4·5H2O)" value="${escapeHtml(extState.chemFormula)}" />
+          <button type="button" class="tb-btn primary" data-ext-act="chem_calc">Tính khối lượng mol</button>
+        </div>
+        <div class="ext-out">${outHtml}</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:10px;font-weight:700;">Bảng tuần hoàn 118 nguyên tố (bấm để thêm ký hiệu vào công thức):</div>
+        <div class="ext-pt-mini">${ELEMENTS_118.map(el => `<button type="button" class="ext-pt-cell" data-ext-act="chem_add:${el.sym}" title="${el.name} (${el.mass})"><strong>${el.sym}</strong><div style="font-size:9px;color:#94a3b8;">${el.z} • ${el.mass}</div></button>`).join('')}</div>
+      </div>`;
+      return;
+    }
+
+    if (extState.tab === 'calcx') {
+      let outHtml = 'Nhập biểu thức và bấm <strong>Tính</strong>.';
+      try {
+        if (extState.cxOp === 'diff_sym') {
+          const d = window.CasioMathParser.diffExpr(extState.cxExpr, 'x');
+          outHtml = d
+            ? `<span class="ext-badge-exact">Chính xác (Ký hiệu)</span> d/dx(${escapeHtml(extState.cxExpr)}) = <strong style="color:#38bdf8;">${escapeHtml(d)}</strong>`
+            : `<span class="ext-badge-approx">Không rút gọn được dạng ký hiệu</span> — Hãy chuyển sang Đạo hàm tại điểm x₀.`;
+        } else if (extState.cxOp === 'diff_pt') {
+          const exprFull = `ddx(${extState.cxExpr},${extState.cxX0})`;
+          const ast = window.CasioMathParser.parseToAST(exprFull);
+          const ev = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
+          if (ev && ev.exactOrigin) {
+            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> f'(${escapeHtml(extState.cxX0)}) = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatNum(ev.toNumber())})`;
+          } else {
+            const val = window.CasioSolvers.computeNumericDerivative((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxX0));
+            outHtml = `<span class="ext-badge-approx">Gần đúng (Số)</span> f'(${escapeHtml(extState.cxX0)}) ≈ <strong style="color:#fcd34d;">${formatNum(val)}</strong>`;
+          }
+        } else if (extState.cxOp === 'int_def') {
+          const exprFull = `int(${extState.cxExpr},${extState.cxA},${extState.cxB})`;
+          const ast = window.CasioMathParser.parseToAST(exprFull);
+          const ev = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
+          if (ev && ev.exactOrigin) {
+            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> ∫[${extState.cxA}→${extState.cxB}] = <strong style="color:#34d399;">${ev.toDisplay().text}</strong> (= ${formatNum(ev.toNumber())})`;
+          } else {
+            const val = window.CasioSolvers.computeNumericIntegral((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxA), Number(extState.cxB));
+            outHtml = `<span class="ext-badge-approx">Gần đúng (Simpson)</span> ∫[${extState.cxA}→${extState.cxB}] ≈ <strong style="color:#fcd34d;">${formatNum(val)}</strong>`;
+          }
+        } else if (extState.cxOp === 'lim') {
+          const res = window.CasioSolvers.computeLimit((x) => safeEvalX(extState.cxExpr, x), Number(extState.cxX0));
+          outHtml = res.status === 'finite'
+            ? `<span class="ext-badge-approx">Gần đúng (2 phía)</span> lim(x→${extState.cxX0}) = <strong style="color:#38bdf8;">${formatNum(res.value)}</strong>`
+            : (res.status === 'pos_inf' ? '+∞' : res.status === 'neg_inf' ? '−∞' : 'Không tồn tại giới hạn (2 phía không khớp)');
+        } else if (extState.cxOp === 'sum' || extState.cxOp === 'prod') {
+          const exprFull = `${extState.cxOp}(${extState.cxExpr},${extState.cxA},${extState.cxB})`;
+          const ast = window.CasioMathParser.parseToAST(exprFull);
+          const ev = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: state.vars });
+          if (ev && ev.exactOrigin) {
+            outHtml = `<span class="ext-badge-exact">Chính xác (Exact)</span> ${extState.cxOp === 'sum' ? 'Σ' : 'Π'} = <strong style="color:#34d399;">${ev.toDisplay().text}</strong>`;
+          } else {
+            const val = evalExpression(exprFull, {}, false, state.angle, state.vars);
+            outHtml = `<span class="ext-badge-approx">Gần đúng</span> = <strong>${formatNum(val)}</strong>`;
+          }
+        }
+      } catch (err) {
+        outHtml = `<span style="color:#fca5a5;">${escapeHtml(err.message || 'Lỗi tính toán')}</span>`;
+      }
+      body.innerHTML = `<div class="ext-box">
+        <div class="ext-row">
+          <select id="ext-cx-op" class="ext-sel">
+            <option value="diff_sym" ${extState.cxOp==='diff_sym'?'selected':''}>Đạo hàm biểu thức d/dx</option>
+            <option value="diff_pt" ${extState.cxOp==='diff_pt'?'selected':''}>Đạo hàm tại điểm x₀</option>
+            <option value="int_def" ${extState.cxOp==='int_def'?'selected':''}>Tích phân xác định ∫(a→b)</option>
+            <option value="lim" ${extState.cxOp==='lim'?'selected':''}>Giới hạn lim(x→x₀)</option>
+            <option value="sum" ${extState.cxOp==='sum'?'selected':''}>Tổng Sigma Σ(a→b)</option>
+            <option value="prod" ${extState.cxOp==='prod'?'selected':''}>Tích Pi Π(a→b)</option>
+          </select>
+          <input id="ext-cx-expr" class="ext-inp" style="flex:1;min-width:150px;" value="${escapeHtml(extState.cxExpr)}" />
+        </div>
+        <div class="ext-row">
+          ${(extState.cxOp==='diff_pt'||extState.cxOp==='lim') ? `<span>x₀:</span><input id="ext-cx-x0" class="ext-inp" style="width:70px;" value="${escapeHtml(extState.cxX0)}" />` : ''}
+          ${(extState.cxOp==='int_def'||extState.cxOp==='sum'||extState.cxOp==='prod') ? `<span>a:</span><input id="ext-cx-a" class="ext-inp" style="width:70px;" value="${escapeHtml(extState.cxA)}" /><span>b:</span><input id="ext-cx-b" class="ext-inp" style="width:70px;" value="${escapeHtml(extState.cxB)}" />` : ''}
+          <button type="button" class="tb-btn primary" data-ext-act="cx_run">Tính giải tích</button>
+        </div>
+        <div class="ext-out">${outHtml}</div>
+      </div>`;
+      return;
+    }
+
+    if (extState.tab === 'scan') {
+      body.innerHTML = `<div class="ext-box">
+        <div style="font-size:12px;color:#fcd34d;margin-bottom:8px;padding:7px 9px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);">
+          ⚠️ <strong>Lưu ý nhận diện ngoại tuyến:</strong> Ứng dụng chạy hoàn toàn không cần mạng nên không tự ý đoán bừa công thức phức tạp/chữ viết tay. Sau khi tải ảnh, hãy đối chiếu ảnh gốc và chỉnh sửa lại biểu thức ở ô bên dưới trước khi bấm tính.
+        </div>
+        <div class="ext-row">
+          <input type="file" id="ext-scan-file" accept="image/*" capture="environment" class="ext-inp" style="flex:1;" />
+        </div>
+        ${extState.scanImgUrl ? `<div style="margin-bottom:8px;text-align:center;"><img src="${extState.scanImgUrl}" alt="Ảnh đề gốc" style="max-width:100%;max-height:180px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);" /></div>` : ''}
+        ${extState.scanNote ? `<div style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;">${escapeHtml(extState.scanNote)}</div>` : ''}
+        <div class="ext-row">
+          <label style="font-size:12px;font-weight:700;">Biểu thức kiểm chứng:</label>
+          <input id="ext-scan-text" class="ext-inp" style="flex:1;font-family:monospace;" value="${escapeHtml(extState.scanText)}" />
+        </div>
+        <div class="ext-row">
+          <button type="button" class="tb-btn primary" data-ext-act="scan_eval">Chèn &amp; Tính trên Casio LCD</button>
+          <button type="button" class="tb-btn" data-ext-act="scan_ins">Chỉ chèn để sửa tiếp</button>
+        </div>
+      </div>`;
+    }
+  }
+
+  const _origRenderExtTab = renderExtTab;
+  renderExtTab = function () { _origRenderExtTab(); syncExtActiveField(); };
+  function openExtModal(tab = 'graph', opts = null) {
+    extState.tab = tab;
+    if (opts) {
+      if (opts.f !== undefined) extState.gF = opts.f;
+      if (opts.g !== undefined) extState.gG = opts.g;
+      if (Number.isFinite(opts.xMin)) extState.gXMin = opts.xMin;
+      if (Number.isFinite(opts.xMax)) extState.gXMax = opts.xMax;
+    }
+    document.getElementById('ext-modal').classList.remove('hidden');
+    renderExtTab();
+  }
+
+
+  document.getElementById('lcd-overlay').addEventListener('pointerdown', (e) => {
+    const inp = e.target.closest('input:not([type="file"])');
+    if (!inp) return;
+    const inputs = getOverlayInputs();
+    const i = inputs.indexOf(inp);
+    if (i !== -1) {
+      casioInp.activeIdx = i;
+      casioInp.caret = (inp.value || '').length;
+      casioInp.fresh = false;
+      inputs.forEach((el, k) => el.classList.toggle('casio-active-field', k === i));
+    }
+  });
+  document.getElementById('ext-tab-body').addEventListener('pointerdown', (e) => {
+    const inp = e.target.closest('input:not([type="file"])');
+    if (!inp) return;
+    const inputs = getExtInputs();
+    const i = inputs.indexOf(inp);
+    if (i !== -1) {
+      casioInp.extIdx = i;
+      casioInp.extCaret = (inp.value || '').length;
+      inputs.forEach((el, k) => el.classList.toggle('casio-active-field', k === i));
+      const stEl = document.getElementById('ext-mk-status');
+      if (stEl) stEl.textContent = `Đang nhập: ${inp.id || ('Ô ' + (i + 1))}`;
+    }
+  });
+  document.getElementById('ext-mini-grid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mk]');
+    if (!b) return;
+    playClick(760);
+    routeCasioKeyToExt(b.dataset.mk);
+  });
+
+  document.getElementById('btn-close-ext').addEventListener('click', () => {
+    document.getElementById('ext-modal').classList.add('hidden');
+  });
+  document.getElementById('ext-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'ext-modal') document.getElementById('ext-modal').classList.add('hidden');
+  });
+  document.getElementById('ext-tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ext-tab]');
+    if (!b) return;
+    extState.tab = b.dataset.extTab;
+    renderExtTab();
+  });
+  document.getElementById('side-panel').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open-ext]');
+    if (b) { openExtModal(b.dataset.openExt); return; }
+    const delBtn = e.target.closest('[data-hist-del]');
+    if (delBtn) {
+      e.stopPropagation();
+      const idx = parseInt(delBtn.dataset.histDel, 10);
+      if (idx >= 0 && idx < state.history.length) {
+        state.history.splice(idx, 1);
+        saveSession();
+        renderSidePanel();
+      }
+    }
+  }, true);
+
+  document.getElementById('ext-tab-body').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ext-act]');
+    if (!b) return;
+    const act = b.dataset.extAct;
+    if (act === 'g_plot') {
+      extState.gF = document.getElementById('ext-gf').value;
+      extState.gG = document.getElementById('ext-gg').value;
+      extState.gXMin = Number(document.getElementById('ext-xmin').value);
+      extState.gXMax = Number(document.getElementById('ext-xmax').value);
+      extState.gYMin = Number(document.getElementById('ext-ymin').value);
+      extState.gYMax = Number(document.getElementById('ext-ymax').value);
+      renderExtTab();
+    } else if (act === 'g_zin' || act === 'g_zout') {
+      const f = act === 'g_zin' ? 0.65 : 1.5;
+      const cx = (extState.gXMin + extState.gXMax) / 2, rx = ((extState.gXMax - extState.gXMin) / 2) * f;
+      const cy = (extState.gYMin + extState.gYMax) / 2, ry = ((extState.gYMax - extState.gYMin) / 2) * f;
+      extState.gXMin = Number((cx - rx).toFixed(3)); extState.gXMax = Number((cx + rx).toFixed(3));
+      extState.gYMin = Number((cy - ry).toFixed(3)); extState.gYMax = Number((cy + ry).toFixed(3));
+      renderExtTab();
+    } else if (act === 'g_reset') {
+      extState.gXMin = -6; extState.gXMax = 6; extState.gYMin = -6; extState.gYMax = 6;
+      renderExtTab();
+    } else if (act === 'g_toggle_tbl') {
+      extState.gSub = extState.gSub === 'table' ? 'plot' : 'table';
+      renderExtTab();
+    } else if (act.startsWith('u_cat:')) {
+      extState.uCat = act.slice(6); renderExtTab();
+    } else if (act === 'u_swap') {
+      const t = extState.uFrom; extState.uFrom = extState.uTo; extState.uTo = t; renderExtTab();
+    } else if (act.startsWith('ins_val:')) {
+      const v = act.slice(8);
+      if (v) {
+        state.overlay = 'none'; state.app = 'calc';
+        insertStr(v); render();
+        document.getElementById('ext-modal').classList.add('hidden');
+        showToast('Đã chèn vào màn hình LCD');
+      }
+    } else if (act === 'chem_calc') {
+      extState.chemFormula = document.getElementById('ext-chem-f').value;
+      renderExtTab();
+    } else if (act.startsWith('chem_add:')) {
+      const inp = document.getElementById('ext-chem-f');
+      extState.chemFormula = (inp ? inp.value : extState.chemFormula) + act.slice(9);
+      renderExtTab();
+    } else if (act === 'cx_run') {
+      extState.cxOp = document.getElementById('ext-cx-op').value;
+      extState.cxExpr = document.getElementById('ext-cx-expr').value;
+      const x0 = document.getElementById('ext-cx-x0'); if (x0) extState.cxX0 = x0.value;
+      const a = document.getElementById('ext-cx-a'); if (a) extState.cxA = a.value;
+      const bEl = document.getElementById('ext-cx-b'); if (bEl) extState.cxB = bEl.value;
+      renderExtTab();
+    } else if (act === 'scan_eval' || act === 'scan_ins') {
+      const t = document.getElementById('ext-scan-text').value.trim();
+      extState.scanText = t;
+      if (!t) return;
+      state.overlay = 'none'; state.app = 'calc';
+      state.expr = t; state.cursor = t.length; state.justEval = false;
+      document.getElementById('ext-modal').classList.add('hidden');
+      if (act === 'scan_eval') handleKey('EXE'); else render();
+    }
+  });
+
+  document.getElementById('ext-tab-body').addEventListener('input', (e) => {
+    if (e.target.id === 'ext-u-val') { extState.uVal = e.target.value; renderExtTab(); const el = document.getElementById('ext-u-val'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    if (e.target.id === 'ext-c-q') { extState.cQuery = e.target.value; renderExtTab(); const el = document.getElementById('ext-c-q'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  });
+  document.getElementById('ext-tab-body').addEventListener('change', (e) => {
+    if (e.target.id === 'ext-u-from') { extState.uFrom = e.target.value; renderExtTab(); }
+    if (e.target.id === 'ext-u-to') { extState.uTo = e.target.value; renderExtTab(); }
+    if (e.target.id === 'ext-cx-op') { extState.cxOp = e.target.value; renderExtTab(); }
+    if (e.target.id === 'ext-scan-file' && e.target.files && e.target.files[0]) {
+      const f = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        extState.scanImgUrl = reader.result;
+        extState.scanNote = `Đã nạp ảnh "${f.name}" (${Math.round(f.size / 1024)} KB). Chế độ ngoại tuyến không tự suy đoán chữ viết tay — vui lòng kiểm tra/nhập biểu thức chuẩn xác bên dưới rồi bấm tính.`;
+        renderExtTab();
+      };
+      reader.readAsDataURL(f);
+    }
+  });
+
 })();
 
   </script>
