@@ -762,20 +762,26 @@
       }
       body.in-calc #app-container {
         height: 100dvh;
-        padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
+        box-sizing: border-box;
+        padding-top: max(4px, env(safe-area-inset-top));
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
         overflow: hidden;
       }
       .topbar {
         max-width: 100%;
-        padding: 5px 10px 5px 52px; /* Leave top-left clear for Android/Google App floating close X */
-        gap: 6px;
+        padding: 4px 8px;
+        gap: 4px;
+        min-height: 36px;
+        flex-shrink: 0;
         flex-wrap: nowrap;
         background: rgba(0, 0, 0, 0.34);
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
-      .topbar-left, .topbar-right { flex-wrap: nowrap; gap: 5px; }
-      .tb-btn { padding: 5px 8px; font-size: 11.5px; border-radius: 8px; }
+      .topbar-left, .topbar-right { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+      .tb-btn {
+        padding: 4px 7px; font-size: 10.5px; line-height: 1.1; height: 28px;
+        border-radius: 7px; white-space: nowrap; flex-shrink: 0;
+      }
       .tb-hide-sm { display: none; }
       .mobile-only-btn { display: inline-flex; }
 
@@ -800,43 +806,56 @@
         border-top: none;
         border-bottom: none;
         box-shadow: none;
-        padding: 7px 10px 10px;
+        padding: 5px 8px 8px;
         justify-content: space-between;
+        overflow-y: auto;
       }
       .calc-shell.theme-880 { border-left: 3px solid #b5b0ae; border-right: 3px solid #b5b0ae; }
       .calc-shell.theme-580 { border-left: 3px solid #cfd5df; border-right: 3px solid #cfd5df; }
 
-      .calc-brand-row { margin-bottom: 4px; }
-      .theme-880 .lcd-bezel { margin-bottom: 5px; padding: 6px 7px 18px; }
-      .theme-580 .lcd-bezel { margin-bottom: 5px; padding: 6px; }
-      .lcd-screen { height: clamp(124px, 21dvh, 156px); padding: 6px 9px 7px; }
-      .lcd-result { font-size: clamp(17.5px, 4.4vw, 21px); }
+      .calc-brand-row { margin-bottom: 2px; padding: 0 4px; }
+      .theme-880 .brand-casio, .theme-580 .brand-casio { font-size: 14px; }
+      .theme-880 .brand-model, .theme-580 .brand-model { font-size: 10.5px; margin-top: 1px; }
+      .theme-880 .lcd-bezel { margin-bottom: 4px; padding: 5px 6px 15px; }
+      .theme-880 .lcd-bezel::after { font-size: 8.5px; bottom: 3px; right: 9px; }
+      .theme-580 .lcd-bezel { margin-bottom: 4px; padding: 5px; }
+      .lcd-screen { height: clamp(104px, 16.5dvh, 138px); padding: 5px 8px 6px; }
+      .lcd-result { font-size: clamp(16.5px, 4.2vw, 20px); }
 
-      .nav-880 { margin-bottom: 3px; }
-      .nav-580 { margin-bottom: 4px; }
-      .key-labels { height: 11px; font-size: 7.4px; }
-      .key-grid-6 { gap: 4px 5px; margin-bottom: 5px; }
-      .key-grid-5 { gap: 6px 6px; }
+      .nav-880 { margin-bottom: 2px; gap: 4px; }
+      .nav-880-col { gap: 3px; }
+      .nav-880-lbl { font-size: 6.8px; margin-bottom: 1px; }
+      .kbtn.k-880-round { width: 34px; height: 26px; font-size: 11.5px; }
+      .kbtn.k-880-on { width: 30px; height: 25px; }
+      .dpad-880 { grid-template-columns: repeat(3, 32px); grid-template-rows: repeat(3, 24px); gap: 2px; }
+      .dpad-880 .dpad-cross-btn { width: 32px; height: 24px; font-size: 10px; }
+      .dpad-880 .dpad-cross-ok { width: 32px; height: 26px; font-size: 10px; }
+      .pg-rocker { width: 34px; height: 60px; }
+      .nav-580 { margin-bottom: 3px; }
 
-      .theme-880 .kbtn.k-fn { height: clamp(32px, 4.7dvh, 42px); font-size: clamp(10.5px, 3vw, 13px); }
+      .key-labels { height: 10px; font-size: 7px; }
+      .key-grid-6 { gap: 3px 4px; margin-bottom: 4px; }
+      .key-grid-5 { gap: 4px 5px; }
+
+      .theme-880 .kbtn.k-fn { height: clamp(27px, 4.0dvh, 36px); font-size: clamp(10px, 2.8vw, 12.5px); }
       .theme-880 .kbtn.k-num,
       .theme-880 .kbtn.k-op,
       .theme-880 .kbtn.k-del,
       .theme-880 .kbtn.k-ac,
       .theme-880 .kbtn.k-exe {
-        height: clamp(44px, 6.5dvh, 56px);
-        font-size: clamp(16px, 4.6vw, 20px);
+        height: clamp(36px, 5.4dvh, 47px);
+        font-size: clamp(15px, 4.3vw, 18.5px);
       }
 
-      .theme-580 .kbtn.k-nav { height: clamp(26px, 3.8dvh, 34px); }
-      .theme-580 .kbtn.k-fn  { height: clamp(28px, 4.1dvh, 36px); font-size: clamp(10px, 2.8vw, 12px); }
+      .theme-580 .kbtn.k-nav { height: clamp(23px, 3.3dvh, 30px); }
+      .theme-580 .kbtn.k-fn  { height: clamp(25px, 3.6dvh, 33px); font-size: clamp(9.5px, 2.6vw, 11.5px); }
       .theme-580 .kbtn.k-num,
       .theme-580 .kbtn.k-op,
       .theme-580 .kbtn.k-del,
       .theme-580 .kbtn.k-ac,
       .theme-580 .kbtn.k-exe {
-        height: clamp(42px, 6.2dvh, 52px);
-        font-size: clamp(16px, 4.5vw, 19px);
+        height: clamp(35px, 5.1dvh, 45px);
+        font-size: clamp(15px, 4.2vw, 18px);
       }
 
       /* Slide-up Tools Drawer on Mobile */
@@ -967,7 +986,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready</div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v1.2.14</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1166,6 +1185,14 @@
           <button type="button" class="seg-btn" id="opt-exit-clear" data-pref-exit="clear" data-i18n="clearOnExit">Xóa câu trả lời cũ</button>
         </div>
       </div>
+
+      <div class="setting-row" style="margin-bottom:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v1.2.14</span>
+        </div>
+        <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
+      </div>
     </div>
   </div>
 
@@ -1177,6 +1204,8 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
+  const APP_VERSION = 'v1.2.14';
+
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
     set(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} },
@@ -1186,6 +1215,8 @@
   const I18N = {
     vi: {
       appSettings: 'Cài đặt ứng dụng',
+      versionLabel: 'Phiên bản ứng dụng',
+      versionDesc: 'Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.',
       chooseCalc: 'Chọn máy tính của bạn',
       chooseSub: 'Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.',
       sub880: 'Bản Thường (Tiêu Chuẩn)',
@@ -1349,6 +1380,8 @@
     },
     en: {
       appSettings: 'App Settings',
+      versionLabel: 'App Version',
+      versionDesc: 'Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.',
       chooseCalc: 'Choose Your Calculator',
       chooseSub: 'Pick a model to start. Next time the app opens, it will launch your selected or default calculator automatically.',
       sub880: 'Standard Edition',
@@ -3085,7 +3118,8 @@
           type: 'nav',
           items: [
             ['sys_lang', (vi ? 'Ngôn ngữ: Tiếng Việt' : 'Language: English'), '🌐'],
-            ['snd:toggle', `${L.sound}: ${soundOn ? (vi ? 'Bật' : 'On') : (vi ? 'Tắt' : 'Off')}`, '♪']
+            ['snd:toggle', `${L.sound}: ${soundOn ? (vi ? 'Bật' : 'On') : (vi ? 'Tắt' : 'Off')}`, '♪'],
+            ['sys_ver', `${vi ? 'Phiên bản' : 'Version'}: ${APP_VERSION}`, 'ⓘ']
           ]
         };
       }
@@ -3109,7 +3143,8 @@
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;text-align:center;">
           <div style="font-size:16px;font-weight:900;letter-spacing:0.14em;">CASIO ${modelTxt}</div>
           <div style="font-size:9.5px;font-weight:800;">Boost Your Curiosity</div>
-          <div style="font-size:8.4px;opacity:0.85;">${prefs.lang === 'vi' ? 'Bấm OK hoặc ↩ để tiếp tục' : 'Press OK or ↩ to continue'}</div>
+          <div style="font-size:8.8px;font-weight:800;">${prefs.lang === 'vi' ? 'Phiên bản' : 'Version'} ${APP_VERSION}</div>
+          <div style="font-size:8.2px;opacity:0.85;">${prefs.lang === 'vi' ? 'Bấm OK hoặc ↩ để tiếp tục' : 'Press OK or ↩ to continue'}</div>
         </div>`;
     }
     const setMenu = getSettingsMenu(state.overlay);
@@ -3906,6 +3941,7 @@
     else if (act.startsWith('fmt:')) { state.fmt = act.slice(4); saveSession(); render(); }
     else if (act.startsWith('engsym:')) { state.engSym = act.slice(7) === 'on'; saveSession(); render(); }
     else if (act === 'sys_lang') { setLanguage(prefs.lang === 'vi' ? 'en' : 'vi'); render(); }
+    else if (act === 'sys_ver') { showToast(`Casio ClassWiz ${APP_VERSION}`); }
     else if (act.startsWith('rst:')) {
       const mode = act.slice(4);
       if (mode === 'settings' || mode === 'all') {
@@ -4273,7 +4309,7 @@
           settings_ang: ['ang:DEG', 'ang:RAD', 'ang:GRA'],
           settings_fmt: ['fmt:NORM', 'fmt:FIX2', 'fmt:SCI'],
           settings_eng: ['engsym:on', 'engsym:off'],
-          settings_sys: ['sys_lang', 'snd:toggle'],
+          settings_sys: ['sys_lang', 'snd:toggle', 'sys_ver'],
           settings_reset: ['rst:settings', 'rst:vars', 'rst:all']
         };
         const acts = map[state.overlay] || [];

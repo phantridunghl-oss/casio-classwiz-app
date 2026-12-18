@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casio-classwiz-v1.2.12';
+const CACHE_NAME = 'casio-classwiz-v1.2.14';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
