@@ -496,10 +496,12 @@
       font-display: swap;
     }
     .theme-880 .lcd-screen, .theme-880.is-plus .lcd-screen {
-      --lcd-0: #dadcd9; --lcd-1: #b4b7b3; --lcd-2: #6e726d; --lcd-3: #161816;
+      --lcd-0: #e4e6e2; --lcd-1: #b8bcb6; --lcd-2: #696e68; --lcd-3: #141714;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.03) 100%);
     }
     .theme-580 .lcd-screen {
-      --lcd-0: #cad3c8; --lcd-1: #9aa698; --lcd-2: #525d50; --lcd-3: #161c16;
+      --lcd-0: #cdd6c7; --lcd-1: #96a490; --lcd-2: #4f5c4a; --lcd-3: #131a13;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.05) 100%);
     }
     .lcd-screen {
       --lcd-ink: var(--lcd-3);
@@ -574,9 +576,9 @@
       width: auto;
       vertical-align: -0.08em;
       fill: currentColor;
-      shape-rendering: crispEdges;
+      shape-rendering: geometricPrecision;
       flex-shrink: 0;
-      margin-right: 0.06em;
+      margin-right: 0.05em;
     }
     .dm-g-tall {
       display: inline-block;
@@ -584,7 +586,7 @@
       width: auto;
       vertical-align: middle;
       fill: currentColor;
-      shape-rendering: crispEdges;
+      shape-rendering: geometricPrecision;
       flex-shrink: 0;
     }
     .dm-sp { display: inline-block; width: 0.34em; height: 1px; flex-shrink: 0; }
@@ -605,33 +607,37 @@
       display: flex; align-items: center; justify-content: space-between;
       height: calc(9.5 * var(--px));
       flex-shrink: 0;
-      font-size: calc(5.4 * var(--px)); font-weight: 800;
+      font-size: calc(5.2 * var(--px)); font-weight: 800;
       border-bottom: 1px solid var(--lcd-2);
       padding-bottom: calc(1.2 * var(--px)); margin-bottom: calc(1.8 * var(--px)); gap: calc(2 * var(--px));
       position: relative; z-index: 2;
     }
     .lcd-badges { display: flex; align-items: center; gap: calc(2 * var(--px)); min-width: 0; }
-    .calc-shell.theme-880 #ind-A,
     .calc-shell.theme-880 #ind-STO,
-    .calc-shell.theme-880 #ind-RCL,
-    .calc-shell.theme-880 #ind-MATH { display: none; }
+    .calc-shell.theme-880 #ind-RCL { display: none; }
     .mb-svg { width: 100%; height: calc(36 * var(--px)); display: block; stroke: var(--lcd-3); fill: none; }
     .mb-cfg-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .mb-cfg-val { font-weight: 800; }
     .lcd-ind {
-      visibility: hidden;
-      padding: 0 calc(2 * var(--px)); border-radius: 1px; font-size: calc(5.2 * var(--px));
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 0 calc(2 * var(--px)); border-radius: 1px; font-size: calc(4.9 * var(--px));
       color: var(--lcd-3); border: 1px solid transparent;
-      line-height: 1.2;
+      line-height: 1.18; white-space: nowrap;
     }
-    .lcd-ind.on { visibility: visible; background: var(--lcd-3); color: var(--lcd-0); }
-    .theme-880 .lcd-ind, .theme-880.is-plus .lcd-ind { border-radius: 1.5px; padding: 0 calc(2.2 * var(--px)); }
-    .lcd-right-status { display: flex; align-items: center; gap: calc(2 * var(--px)); flex-shrink: 0; }
+    .lcd-ind.on { display: inline-flex; background: var(--lcd-3); color: var(--lcd-0); }
+    .lcd-ind.soft { display: inline-flex; background: transparent; color: var(--lcd-3); border-color: transparent; padding: 0 calc(1 * var(--px)); font-weight: 800; }
+    .theme-880 .lcd-ind, .theme-880.is-plus .lcd-ind { border-radius: 1.5px; padding: 0 calc(2.1 * var(--px)); }
+    .lcd-right-status { display: flex; align-items: center; gap: calc(2.5 * var(--px)); flex-shrink: 0; }
     .lcd-scroll-arrows {
-      visibility: hidden;
-      font-size: calc(5.2 * var(--px)); letter-spacing: -0.5px; color: var(--lcd-3); font-weight: 900; line-height: 1;
+      display: none;
+      font-size: calc(5.0 * var(--px)); letter-spacing: -0.5px; color: var(--lcd-3); font-weight: 900; line-height: 1;
     }
-    .lcd-scroll-arrows.on { visibility: visible; }
+    .lcd-scroll-arrows.on { display: inline-flex; }
+    .lcd-pwr-ico {
+      display: inline-flex; align-items: center; color: var(--lcd-3); opacity: 0.9; line-height: 1;
+    }
+    .lcd-pwr-ico svg { width: calc(7.8 * var(--px)); height: calc(4.6 * var(--px)); display: block; }
 
     .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(1.5 * var(--px)); min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
@@ -667,24 +673,25 @@
     .lcd-result.is-preview { opacity: 0.72; }
 
     /* MathPrint 2D DOM/SVG Engine + Smart Placeholder Boxes */
-    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 calc(1.4 * var(--px)); font-size: 0.72em; line-height: 1.02; }
-    .lcd-result .mp-frac { font-size: 0.66em; line-height: 1; }
-    .mp-num { border-bottom: max(1px, calc(0.75 * var(--px))) solid var(--lcd-3); padding: 0 calc(2 * var(--px)) calc(0.6 * var(--px)); min-width: calc(7 * var(--px)); text-align: center; }
-    .mp-den { padding: calc(0.6 * var(--px)) calc(2 * var(--px)) 0; min-width: calc(7 * var(--px)); text-align: center; }
+    .mp-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 calc(1.5 * var(--px)); font-size: 0.74em; line-height: 1.04; }
+    .lcd-result .mp-frac { font-size: 0.68em; line-height: 1.02; }
+    .mp-num { border-bottom: max(1px, calc(0.75 * var(--px))) solid var(--lcd-3); padding: 0 calc(2.2 * var(--px)) calc(0.7 * var(--px)); min-width: calc(7 * var(--px)); text-align: center; }
+    .mp-den { padding: calc(0.7 * var(--px)) calc(2.2 * var(--px)) 0; min-width: calc(7 * var(--px)); text-align: center; }
     .mp-sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(1 * var(--px)); }
     .mp-rad-idx { font-size: 0.56em; align-self: flex-start; margin-right: calc(-1.5 * var(--px)); margin-top: calc(-1 * var(--px)); line-height: 1; }
-    .mp-rad-svg { width: calc(5.5 * var(--px)); height: 1.12em; flex-shrink: 0; display: block; stroke: var(--lcd-3); fill: none; stroke-width: 1.6; }
-    .mp-rad-body { border-top: max(1px, calc(0.7 * var(--px))) solid var(--lcd-3); padding: calc(0.5 * var(--px)) calc(1.5 * var(--px)) 0 calc(0.6 * var(--px)); line-height: 1.08; min-width: calc(6 * var(--px)); display: inline-flex; align-items: center; }
+    .mp-rad-svg { width: calc(5.2 * var(--px)); height: auto; min-height: 1.12em; flex-shrink: 0; display: block; color: var(--lcd-3); }
+    .mp-rad-body, .mp-sqrt-body { border-top: max(1px, calc(0.72 * var(--px))) solid var(--lcd-3); padding: calc(0.6 * var(--px)) calc(1.6 * var(--px)) 0 calc(0.8 * var(--px)); line-height: 1.08; min-width: calc(5.5 * var(--px)); display: inline-flex; align-items: center; }
     .mp-sup {
-      font-size: 0.68em; line-height: 0.9;
-      display: inline-flex; align-items: flex-end;
-      position: relative; top: 0; vertical-align: baseline;
-      margin-bottom: 0.58em;
-      margin-left: calc(0.25 * var(--px)); margin-right: calc(0.45 * var(--px));
+      font-size: 0.66em; line-height: 0.9;
+      display: inline-flex; align-items: baseline;
+      position: relative; top: -0.46em; vertical-align: baseline;
+      margin-bottom: 0;
+      margin-left: calc(0.2 * var(--px)); margin-right: calc(0.4 * var(--px));
     }
     .mp-sup .mp-sup {
-      font-size: 0.80em;
-      margin-bottom: 0.52em;
+      font-size: 0.78em;
+      top: -0.38em;
+      margin-bottom: 0;
     }
     .lcd-result .mp-sup {
       display: inline-block;
@@ -693,8 +700,8 @@
     }
     .mp-sub {
       font-size: 0.60em; line-height: 0.85;
-      display: inline-flex; align-items: flex-end;
-      position: relative; top: 0.24em; vertical-align: baseline;
+      display: inline-flex; align-items: baseline;
+      position: relative; top: 0.26em; vertical-align: baseline;
       margin-right: calc(0.6 * var(--px));
     }
     .lcd-screen sup:not(.mp-sup) {
@@ -806,23 +813,51 @@
     }
     .ov-btn.icon-tile .ico { display: inline-flex; align-items: center; justify-content: center; height: calc(9 * var(--px)); line-height: 1; }
     .ov-btn.icon-tile .lbl { font-size: calc(4.8 * var(--px) * var(--user-font-scale, 1)); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-    /* 880BTG HOME: full color inversion on focused tile */
-    .home-880-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 42%, transparent); background: transparent; }
+    /* 880BTG HOME: authentic circular icons with 4-gradation grayscale focus */
+    .home-880-grid { gap: calc(2.2 * var(--px)) calc(1.8 * var(--px)); }
+    .home-880-grid .ov-btn.icon-tile {
+      border: none; background: transparent; padding: calc(1.2 * var(--px)) calc(0.8 * var(--px));
+      gap: calc(1.1 * var(--px)); min-height: calc(19.5 * var(--px)); border-radius: calc(2 * var(--px));
+    }
+    .home-880-grid .ov-btn.icon-tile .ico {
+      width: calc(11.6 * var(--px)); height: calc(11.6 * var(--px));
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--lcd-1) 62%, var(--lcd-0));
+      border: 1px solid var(--lcd-2);
+      color: var(--lcd-3);
+      transition: background 0.08s ease;
+    }
+    .home-880-grid .ov-btn.icon-tile .ico .lcd-svg {
+      width: calc(6.8 * var(--px)); height: calc(6.8 * var(--px));
+    }
+    .home-880-grid .ov-btn.icon-tile .lbl {
+      font-weight: 700; color: var(--lcd-3); line-height: 1.08;
+    }
     .home-880-grid .ov-btn.icon-tile.focus {
+      background: transparent; color: var(--lcd-3); border: none;
+    }
+    .home-880-grid .ov-btn.icon-tile.focus .ico {
       background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3);
+      box-shadow: 0 0 0 1px var(--lcd-3);
+    }
+    .home-880-grid .ov-btn.icon-tile.focus .lbl {
+      background: var(--lcd-3); color: var(--lcd-0);
+      padding: 0 calc(2 * var(--px)); border-radius: 1.5px; font-weight: 900;
     }
     /* 580VN X MENU: authentic dark inverted fill on focused tile */
-    .menu-580-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 38%, transparent); background: transparent; border-radius: 1px; }
+    .menu-580-grid .ov-btn.icon-tile { border: 1px solid color-mix(in srgb, var(--lcd-2) 42%, transparent); background: transparent; border-radius: 1px; }
     .menu-580-grid .ov-btn.icon-tile.focus {
       background: var(--lcd-3); color: var(--lcd-0); border: 1px solid var(--lcd-3); box-shadow: none;
     }
     .ov-btn.focus, .ov-btn.active { background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3); }
     .ov-input {
-      background: color-mix(in srgb, var(--lcd-3) 10%, transparent); border: 1px solid color-mix(in srgb, var(--lcd-3) 34%, transparent);
-      color: var(--lcd-3); border-radius: 2px; padding: calc(0.6 * var(--px)) calc(2 * var(--px)); font-family: inherit;
-      font-size: calc(5.5 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; outline: none; min-width: 0;
+      appearance: none;
+      background: color-mix(in srgb, var(--lcd-1) 45%, var(--lcd-0)); border: none;
+      border-bottom: 1.2px solid var(--lcd-2);
+      color: var(--lcd-3); border-radius: 1px; padding: calc(0.7 * var(--px)) calc(2 * var(--px)); font-family: inherit;
+      font-size: calc(5.5 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; outline: none; min-width: 0;
     }
-    .ov-input.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .ov-input.focus { background: var(--lcd-3); color: var(--lcd-0); border-bottom-color: var(--lcd-3); }
     .ov-table { width: 100%; border-collapse: collapse; font-size: calc(5.2 * var(--px)); font-weight: 700; }
     .ov-table th, .ov-table td { border: 1px solid var(--lcd-2); padding: calc(0.8 * var(--px)) calc(1.5 * var(--px)); text-align: right; }
     .ov-table th { background: color-mix(in srgb, var(--lcd-3) 12%, transparent); text-align: center; }
@@ -875,12 +910,14 @@
     }
     .eq-poly-line.indent { padding-left: calc(7 * var(--px)); }
     .eq-coef {
-      display: inline-block; min-width: calc(10 * var(--px)); max-width: calc(26 * var(--px)); padding: 0 calc(1.6 * var(--px));
+      display: inline-block; min-width: calc(10.5 * var(--px)); max-width: calc(28 * var(--px)); padding: calc(0.2 * var(--px)) calc(1.8 * var(--px));
       text-align: right; border-radius: 1px; cursor: pointer; font-weight: 900;
-      color: var(--lcd-3); background: transparent; overflow: hidden; text-overflow: ellipsis;
+      color: var(--lcd-3); background: color-mix(in srgb, var(--lcd-1) 42%, var(--lcd-0));
+      border-bottom: 1px solid color-mix(in srgb, var(--lcd-2) 65%, transparent);
+      overflow: hidden; text-overflow: ellipsis;
       vertical-align: baseline;
     }
-    .eq-coef.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .eq-coef.focus { background: var(--lcd-3); color: var(--lcd-0); border-bottom-color: var(--lcd-3); }
     .eq-var { font-style: italic; font-weight: 800; margin-right: calc(0.6 * var(--px)); }
     .eq-op { font-weight: 800; padding: 0 calc(0.8 * var(--px)); }
     .eq-edit-left { font-size: calc(6.8 * var(--px)); font-weight: 900; color: var(--lcd-3); letter-spacing: 0.02em; }
@@ -1289,7 +1326,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.4.0</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.5.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1306,9 +1343,9 @@
           </div>
           <div class="model-preview-pill">
             <span class="dot-880"></span>
-            <span data-i18n="look880">Vỏ xám nhám • 12 ứng dụng • Bảng tuần hoàn 118 nguyên tố</span>
+            <span data-i18n="look880">Vỏ xám nhám • 13 ứng dụng • Bảng tuần hoàn 118 nguyên tố</span>
           </div>
-          <p class="model-desc" data-i18n="desc880">Giao diện fx-880BTG chuẩn với đủ 12 ứng dụng THPT (không Hộp Toán), tích hợp Bảng tuần hoàn 118 nguyên tố &amp; AtWt() trong CATALOG.</p>
+          <p class="model-desc" data-i18n="desc880">Đủ 13 ứng dụng chuẩn tài liệu Casio fx-880BTG (gồm Hộp Toán 4 chế độ) cùng Bảng tuần hoàn 118 nguyên tố &amp; AtWt() trong CATALOG.</p>
           <div class="model-actions">
             <button type="button" class="btn-launch" data-launch="fx880" data-i18n="open880">Mở 880 Thường</button>
             <button type="button" class="btn-set-def" id="def-btn-fx880" data-set-default="fx880">☆ Mặc định</button>
@@ -1406,11 +1443,20 @@
                 <span class="lcd-ind" id="ind-STO">STO</span>
                 <span class="lcd-ind" id="ind-RCL">RCL</span>
                 <span class="lcd-ind on" id="ind-ANG">D</span>
-                <span class="lcd-ind" id="ind-MATH">Line</span>
+                <span class="lcd-ind soft" id="ind-MATH">MathI/MathO</span>
                 <span class="lcd-ind" id="ind-CMPLX">i</span>
               </div>
               <div class="lcd-right-status">
                 <span class="lcd-scroll-arrows" id="ind-SCROLL">▲▼</span>
+                <span class="lcd-pwr-ico" id="ind-PWR" title="Solar / Battery" aria-hidden="true">
+                  <svg viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.1">
+                    <rect x="0.8" y="1" width="10.6" height="6" rx="0.7"/>
+                    <rect x="11.6" y="2.6" width="1.7" height="2.8" fill="currentColor" stroke="none"/>
+                    <rect x="2.2" y="2.3" width="2.2" height="3.4" fill="currentColor" stroke="none"/>
+                    <rect x="5" y="2.3" width="2.2" height="3.4" fill="currentColor" stroke="none"/>
+                    <rect x="7.8" y="2.3" width="2.2" height="3.4" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
               </div>
             </div>
             <div class="lcd-main" id="lcd-main">
@@ -1572,7 +1618,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.4.0</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.5.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -2010,7 +2056,7 @@
         if (k === 1n) {
           pushTerm(c, '', '');
         } else {
-          pushTerm(c, `√(${k})`, `<span class="mp-sqrt"><span class="mp-rad">√</span><span class="mp-sqrt-body">${k}</span></span>`);
+          pushTerm(c, `√(${k})`, `<span class="mp-sqrt"><svg class="mp-rad-svg" viewBox="0 0 8 14" preserveAspectRatio="none"><path d="M0.6 8.2 L2.1 8.2 L3.7 13.2 L6.6 0.8 L8 0.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><span class="mp-rad-body">${k}</span></span>`);
         }
       }
       if (this.piCoeff) {
@@ -3983,7 +4029,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v2.4.0';
+  const APP_VERSION = 'v2.5.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -4202,9 +4248,9 @@
       sub580: 'Classic ClassWiz',
       tagNewest: 'Latest',
       tagClassic: 'Classic',
-      look880: 'Matte grey body • 12 apps • 118-Element Periodic Table',
+      look880: 'Matte grey body • 13 apps (incl. Math Box) • 118-Element Periodic Table',
       look580: 'Carbon textured body • Rectangular keys • Silver pad • = key',
-      desc880: 'Standard Casio fx-880BTG with all 12 core apps plus 118-element Periodic Table & AtWt() inside CATALOG (Math Box hidden).',
+      desc880: 'Standard Casio fx-880BTG with all 13 official apps (incl. 4-mode Math Box) plus 118-element Periodic Table & AtWt() inside CATALOG.',
       desc580: 'All 12 official Casio fx-580VN X modes (1–9, A–C) with OPTN, CALC, S⇔D, ENG, M+/M−, FACT, 42 scientific constants & 16 unit conversions.',
       open880: 'Open fx-880BTG',
       open580: 'Open fx-580VN X',
@@ -5630,7 +5676,7 @@
   // =========================================================================
   // AUTHENTIC CASIO CLASSWIZ DOT-MATRIX GLYPH ENGINE (6x9 / 7x10 PIXEL ROM)
   // =========================================================================
-  const RAD_SVG = '<svg class="mp-rad-svg" viewBox="0 0 7 12" preserveAspectRatio="none" shape-rendering="crispEdges"><rect x="0" y="6" width="1" height="1" fill="currentColor"/><rect x="1" y="6" width="1" height="2" fill="currentColor"/><rect x="2" y="8" width="1" height="3" fill="currentColor"/><rect x="3" y="9" width="1" height="3" fill="currentColor"/><rect x="4" y="6" width="1" height="4" fill="currentColor"/><rect x="5" y="3" width="1" height="4" fill="currentColor"/><rect x="6" y="0" width="1" height="4" fill="currentColor"/></svg>';
+  const RAD_SVG = '<svg class="mp-rad-svg" viewBox="0 0 8 14" preserveAspectRatio="none"><path d="M0.6 8.2 L2.1 8.2 L3.7 13.2 L6.6 0.8 L8 0.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg>';
   const INT_SVG = '<svg class="dm-g-tall" viewBox="0 0 6 14" shape-rendering="crispEdges"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="2"/><rect x="2" y="3" width="1" height="8"/><rect x="1" y="11" width="1" height="2"/><rect x="0" y="13" width="2" height="1"/></svg>';
   const SUM_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="0" y="10" width="7" height="1"/></svg>';
   const PROD_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="1" y="1" width="1" height="10"/><rect x="5" y="1" width="1" height="10"/></svg>';
@@ -5779,10 +5825,10 @@
     for (let r = 0; r < h; r++) {
       const row = map[r];
       for (let c = 0; c < w; c++) {
-        if (row[c] === '#') rects += `<rect x="${c}" y="${r}" width="0.88" height="0.88"/>`;
+        if (row[c] === '#') rects += `<rect x="${c}" y="${r}" width="0.98" height="0.98"/>`;
       }
     }
-    const svg = `<svg class="dm-g" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+    const svg = `<svg class="dm-g" viewBox="0 0 ${w} ${h}" shape-rendering="geometricPrecision" aria-hidden="true">${rects}</svg>`;
     _dmGlyphCache[ch] = svg;
     return svg;
   }
@@ -5883,19 +5929,7 @@
         } else if (fn === 'int') {
           const [bodyS = '', loS = '', hiS = ''] = splitTopArgs(inner);
           out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${isDotMatrixMode() ? INT_SVG : '∫'}</span><span class="mp-bigop-lim">${renderSlot(loS)}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmText(')dx')}</span></span>`;
-        } else if (fn === 'lim') {
-            if (rawArgs.length !== 2) throw new Error('Syntax ERROR');
-            const aVal = Number(evalExpression(rawArgs[1], extraVars, false, angleUnit, varsMap));
-            const resLim = window.CasioSolvers.computeLimit(
-              (xv) => Number(evalExpression(rawArgs[0], { ...extraVars, x: xv }, false, angleUnit, varsMap)),
-              aVal
-            );
-            if (resLim.status === 'finite') return resLim.value;
-            if (resLim.status === 'pos_inf') return { _pair: '+∞', primary: Infinity };
-            if (resLim.status === 'neg_inf') return { _pair: '−∞', primary: -Infinity };
-            throw new Error('Math ERROR: Giới hạn không tồn tại');
-          }
-          if (fn === 'ddx') {
+        } else if (fn === 'ddx') {
           const [bodyS = '', ptS = ''] = splitTopArgs(inner);
           out += `<span class="mp-bigop"><span class="mp-frac"><span class="mp-num">${dmChar('d')}</span><span class="mp-den">${dmText('dx')}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmChar(')')}</span><span class="mp-ddx-bar">${dmText('x=')}${renderSlot(ptS)}</span></span>`;
         } else if (fn === 'sum' || fn === 'prod') {
@@ -6642,14 +6676,20 @@
     const indSto = document.getElementById('ind-STO');
     const indRcl = document.getElementById('ind-RCL');
     const indMath = document.getElementById('ind-MATH');
-    if (indA) { indA.style.display = is880Now ? 'none' : ''; indA.classList.toggle('on', !is880Now && state.alpha); }
+    if (indA) { indA.classList.toggle('on', Boolean(state.alpha)); }
     if (indSto) { indSto.style.display = is880Now ? 'none' : ''; indSto.classList.toggle('on', !is880Now && state.stoPending); }
     if (indRcl) { indRcl.style.display = is880Now ? 'none' : ''; indRcl.classList.toggle('on', !is880Now && state.rclPending); }
     if (indMath) {
-      indMath.style.display = is880Now ? 'none' : '';
-      const isLineIo = state.ioMode.startsWith('line');
-      indMath.textContent = 'Line';
-      indMath.classList.toggle('on', !is880Now && isLineIo);
+      const ioLabels = {
+        math_math: 'MathI/MathO',
+        math_dec: 'MathI/DecO',
+        line_line: 'LineI/LineO',
+        line_dec: 'LineI/DecO'
+      };
+      indMath.textContent = ioLabels[state.ioMode] || 'MathI/MathO';
+      indMath.classList.add('soft');
+      indMath.classList.remove('on');
+      indMath.style.display = 'inline-flex';
     }
     const lcdScreen = document.querySelector('.lcd-screen');
     if (lcdScreen) {
@@ -7115,7 +7155,7 @@
         : `<div class="eq-preview-bar"><button type="button" class="ov-btn active" data-ov="eq_solve_now">${L.solve}</button><span class="eq-preview-val">${escapeHtml(f.val)}</span></div>`;
       if (isSim) {
         const n = parseInt(state.eqType.slice(3), 10);
-        const vars = ['x', 'y', 'z', 't'].slice(0, n);
+        const vars = ['x', 'y', 'z', 't', 'u', 'v'].slice(0, n);
         let rowsHtml = '';
         for (let r = 0; r < n; r++) {
           let line = '';
@@ -7139,7 +7179,14 @@
           </div>`;
       } else {
         const d = parseInt(state.eqType.slice(4), 10);
-        const formTxt = d === 2 ? 'ax²+bx+c=0' : d === 3 ? 'ax³+bx²+cx+d=0' : 'ax⁴+bx³+cx²+dx+e=0';
+        const formMap = {
+          1: 'ax+b=0',
+          2: 'ax²+bx+c=0',
+          3: 'ax³+bx²+cx+d=0',
+          4: 'ax⁴+bx³+cx²+dx+e=0',
+          5: 'ax⁵+bx⁴+cx³+dx²+ex+f=0'
+        };
+        const formTxt = formMap[d] || 'ax²+bx+c=0';
         let polyLines = '';
         if (d === 1) {
           polyLines = `<div class="eq-poly-line">${coefSpan(0)}<span class="eq-var">x</span><span class="eq-op">+</span>${coefSpan(1)}<span class="eq-op">= 0</span></div>`;
@@ -8670,11 +8717,12 @@
         render(); return;
       }
       if (state.overlay === 'eq_sub') {
-        const opts = [2, 3, 4];
-        if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % 3;
-        else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + 2) % 3;
-        else if (key === 'EXE') { startEq(`${state.eqCat}${opts[state.ovIdx] || 2}`); return; }
-        else if (/^[2-4]$/.test(key)) { startEq(`${state.eqCat}${key}`); return; }
+        const isSim = state.eqCat === 'sim';
+        const opts = isSim ? [2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+        if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % opts.length;
+        else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + opts.length - 1) % opts.length;
+        else if (key === 'EXE') { startEq(`${state.eqCat}${opts[state.ovIdx] || opts[0]}`); return; }
+        else if (/^[1-6]$/.test(key) && opts.includes(parseInt(key, 10))) { startEq(`${state.eqCat}${key}`); return; }
         render(); return;
       }
       if (state.overlay === 'eq_in') {
