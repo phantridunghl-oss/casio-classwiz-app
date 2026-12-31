@@ -906,12 +906,12 @@
       line-height: 1.18; white-space: nowrap;
     }
     .lcd-ind.on { display: inline-flex; background: var(--lcd-3); color: var(--lcd-0); }
-    .lcd-ind.soft { display: inline-flex; background: transparent; color: var(--lcd-3); border-color: transparent; padding: 0 calc(1 * var(--px)); font-weight: 800; }
+    .lcd-ind.soft { display: inline-flex; background: transparent; color: var(--lcd-3); border-color: transparent; padding: 0 calc(1 * var(--px)); font-weight: 800; gap: calc(1 * var(--px)); font-size: calc(4.2 * var(--px)); }
     .theme-880 .lcd-ind, .theme-880.is-plus .lcd-ind { border-radius: 1.5px; padding: 0 calc(2.1 * var(--px)); }
-    .lcd-right-status { display: flex; align-items: center; gap: calc(2.5 * var(--px)); flex-shrink: 0; }
+    .lcd-right-status { display: flex; align-items: center; gap: calc(2.2 * var(--px)); flex-shrink: 0; }
     .lcd-scroll-arrows {
       display: none;
-      font-size: calc(5.0 * var(--px)); letter-spacing: -0.5px; color: var(--lcd-3); font-weight: 900; line-height: 1;
+      font-size: calc(4.8 * var(--px)); letter-spacing: -0.6px; color: var(--lcd-3); font-weight: 900; line-height: 1; white-space: nowrap;
     }
     .lcd-scroll-arrows.on { display: inline-flex; }
     .lcd-pwr-ico {
@@ -922,10 +922,10 @@
     .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(0.6 * var(--px)); min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
       flex: 1 1 auto;
-      font-size: calc(9.0 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.12;
-      min-height: 0; max-height: calc(35 * var(--px)); overflow: auto; word-break: break-all;
-      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: calc(0.8 * var(--px));
-      padding-top: calc(1 * var(--px)); padding-bottom: calc(1.8 * var(--px));
+      font-size: calc(8.8 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.12;
+      min-height: calc(28 * var(--px)); max-height: calc(37 * var(--px)); overflow-x: auto; overflow-y: hidden; white-space: nowrap;
+      display: flex; align-items: center; flex-wrap: nowrap; gap: calc(0.8 * var(--px));
+      padding-top: calc(1.4 * var(--px)); padding-bottom: calc(1.6 * var(--px));
       text-align: left;
       scrollbar-width: none; -ms-overflow-style: none;
     }
@@ -989,24 +989,31 @@
       position: relative; top: -0.44em; vertical-align: baseline;
     }
     .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 calc(1.0 * var(--px)); gap: calc(0.8 * var(--px)); }
-    .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.92; gap: calc(0.15 * var(--px)); }
-    .mp-bigop-sym { font-size: 1.05em; line-height: 0.9; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; }
-    .mp-bigop-lim { font-size: 0.56em; line-height: 1.0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.9; gap: calc(0.35 * var(--px)); padding: calc(0.4 * var(--px)) 0; }
+    .mp-bigop-sym { font-size: 1.02em; line-height: 0.88; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; }
+    .mp-bigop-lim { font-size: 0.54em; line-height: 1.0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
     .mp-bigop-lim .mp-box { min-width: 0.78em; height: 0.88em; }
     .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: max(1px, calc(0.72 * var(--px))) solid var(--lcd-3); padding-left: calc(1.2 * var(--px)); margin-left: calc(0.8 * var(--px)); font-size: 0.66em; line-height: 1.08; }
     .mp-paren-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(0.4 * var(--px)); }
     .mp-paren-svg { width: calc(3.2 * var(--px)); height: auto; flex-shrink: 0; display: block; color: var(--lcd-3); }
     .mp-paren-inner { display: inline-flex; align-items: center; padding: 0 calc(0.4 * var(--px)); }
-    .lcd-math-ico { width: calc(8.4 * var(--px)); height: calc(6.2 * var(--px)); display: inline-block; vertical-align: middle; }
+    .mp-abs-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(0.8 * var(--px)); border-left: max(1px, calc(0.75 * var(--px))) solid var(--lcd-3); border-right: max(1px, calc(0.75 * var(--px))) solid var(--lcd-3); padding: 0 calc(1.2 * var(--px)); }
+    .lcd-math-ico { width: calc(7.6 * var(--px)); height: calc(5.6 * var(--px)); display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .lcd-err-box {
-      display: flex; flex-direction: column; justify-content: center; gap: calc(3 * var(--px));
+      display: flex; flex-direction: column; justify-content: center; gap: calc(2.4 * var(--px));
       height: 100%; padding: calc(2 * var(--px)) calc(3 * var(--px));
-      font-size: calc(8.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; color: var(--lcd-3);
-      line-height: 1.25;
+      font-size: calc(8.0 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; color: var(--lcd-3);
+      line-height: 1.2;
     }
     .lcd-err-title { font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 900; letter-spacing: 0.01em; }
-    .lcd-err-line { font-size: calc(7.4 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; white-space: pre; }
-    .lcd-err-hint { font-size: calc(5.2 * var(--px) * var(--user-font-scale, 1)); color: var(--lcd-2); font-weight: 700; margin-top: auto; }
+    .lcd-err-line {
+      appearance: none; border: none; background: transparent; color: inherit;
+      font-family: inherit; text-align: left; padding: calc(0.4 * var(--px)) calc(1 * var(--px));
+      font-size: calc(7.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 800;
+      white-space: pre; cursor: pointer; border-radius: 1px;
+    }
+    .lcd-err-line:hover, .lcd-err-line:focus { background: color-mix(in srgb, var(--lcd-3) 14%, transparent); outline: none; }
+    .lcd-err-hint { font-size: calc(5.0 * var(--px) * var(--user-font-scale, 1)); color: var(--lcd-2); font-weight: 700; margin-top: auto; }
     .calc-prompt-wrap {
       display: flex; flex-direction: column; justify-content: space-between;
       height: 100%; min-height: 0; gap: calc(1.5 * var(--px));
@@ -1098,9 +1105,10 @@
     .mp-box {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 0.68em; height: 0.86em;
-      border: max(1px, calc(0.65 * var(--px))) solid var(--lcd-3);
+      border: max(1px, calc(0.65 * var(--px))) dashed var(--lcd-3);
       background: transparent;
       color: var(--lcd-3);
+      opacity: 0.85;
       vertical-align: middle;
       border-radius: 0.5px;
       margin: 0 calc(0.5 * var(--px));
@@ -1110,7 +1118,8 @@
     }
     .mp-box.is-cur {
       border-style: solid;
-      background: color-mix(in srgb, var(--lcd-1) 45%, transparent);
+      opacity: 1;
+      background: color-mix(in srgb, var(--lcd-1) 52%, transparent);
     }
     .mp-box.is-cur .lcd-cursor {
       height: 0.86em;
@@ -4604,9 +4613,9 @@
 (function (root) {
   'use strict';
 
-  const TEMPLATE_FUNCS = ['sqrt', 'cbrt', 'nroot', 'logb', 'int', 'ddx', 'sum', 'prod'];
+  const TEMPLATE_FUNCS = ['sqrt', 'cbrt', 'nroot', 'logb', 'int', 'ddx', 'sum', 'prod', 'abs'];
   const ATOMIC_TOKENS = [
-    'PreAns', 'Ans', '÷R',
+    'PreAns', 'Ans', '÷R', '^(',
     'asinh(', 'acosh(', 'atanh(', 'sinh(', 'cosh(', 'tanh(',
     'asin(', 'acos(', 'atan(', 'sin(', 'cos(', 'tan(',
     'nroot(', 'cbrt(', 'sqrt(', 'logb(', 'log(', 'ln(', 'abs(',
@@ -4669,7 +4678,8 @@
       int: ['body', 'lo', 'hi'],
       ddx: ['body', 'pt'],
       sum: ['body', 'lo', 'hi'],
-      prod: ['body', 'lo', 'hi']
+      prod: ['body', 'lo', 'hi'],
+      abs: ['body']
     };
 
     for (let i = 0; i < s.length; i++) {
@@ -4828,7 +4838,10 @@
       INT: ['int(,,)', 4],
       DDX: ['ddx(,)', 4],
       SUM: ['sum(,,)', 4],
-      PROD: ['prod(,,)', 5]
+      PROD: ['prod(,,)', 5],
+      POW10: ['10^()', 4],
+      EXPE: ['e^()', 3],
+      ABS: ['abs()', 4]
     };
 
     if (MAP[kind]) {
@@ -5031,7 +5044,7 @@
 
   function hasTallMathHtml(html) {
     const s = String(html || '');
-    return s.includes('mp-frac') || s.includes('mp-bigop') || s.includes('mp-mat');
+    return s.includes('mp-frac') || s.includes('mp-bigop') || s.includes('mp-mat') || s.includes('mp-abs-wrap');
   }
 
   function tryEvalSimpleNum(str) {
@@ -5051,6 +5064,16 @@
     const msg = String(rawErrMsg || '');
     const clamp = (p) => Math.max(0, Math.min(expr.length, p));
 
+    if (/Cannot Solve|Can't Solve|Không thể giải/i.test(msg)) {
+      return {
+        type: 'cannot_solve',
+        titleVi: 'Cannot Solve',
+        titleEn: 'Cannot Solve',
+        errorPos: clamp(expr.length),
+        reasonVi: 'Không thể giải — thử giá trị ban đầu khác',
+        reasonEn: 'Try another initial guess'
+      };
+    }
     if (/Length ERROR/i.test(msg)) {
       return {
         type: 'length',
@@ -5237,6 +5260,34 @@
         }
       }
       // Invalid log / ln / logb domain
+      for (const tpl of templates) {
+        if (tpl.kind === 'logb' && tpl.slots.length >= 2) {
+          const baseS = expr.slice(tpl.slots[0].start, tpl.slots[0].end);
+          const argS = expr.slice(tpl.slots[1].start, tpl.slots[1].end);
+          const bv = tryEvalSimpleNum(baseS);
+          if (Number.isFinite(bv) && (bv <= 0 || Math.abs(bv - 1) < 1e-12)) {
+            return {
+              type: 'math',
+              titleVi: 'Lỗi phép tính',
+              titleEn: 'Math ERROR',
+              errorPos: clamp(tpl.slots[0].end),
+              reasonVi: 'Cơ số logarit phải > 0 và ≠ 1',
+              reasonEn: 'Logarithm base must be > 0 and ≠ 1'
+            };
+          }
+          const av = tryEvalSimpleNum(argS);
+          if (Number.isFinite(av) && av <= 0) {
+            return {
+              type: 'math',
+              titleVi: 'Lỗi phép tính',
+              titleEn: 'Math ERROR',
+              errorPos: clamp(tpl.slots[1].end),
+              reasonVi: 'Biểu thức trong logarit phải > 0',
+              reasonEn: 'Logarithm argument must be > 0'
+            };
+          }
+        }
+      }
       const lnRe = /(ln|log)\(([^()]*)\)/g;
       let lm;
       while ((lm = lnRe.exec(expr)) !== null) {
@@ -8412,8 +8463,8 @@
         }
       }
 
-      // Structured functions: sqrt, cbrt, nroot, logb, int, ddx, sum, prod
-      const fnM = src.slice(i).match(/^(sqrt|cbrt|nroot|logb|int|ddx|sum|prod)\(/);
+      // Structured functions: sqrt, cbrt, nroot, logb, int, ddx, sum, prod, abs
+      const fnM = src.slice(i).match(/^(sqrt|cbrt|nroot|logb|int|ddx|sum|prod|abs)\(/);
       if (fnM) {
         const fn = fnM[1];
         const openIdx = i + fn.length;
@@ -8427,9 +8478,18 @@
         } else if (fn === 'nroot') {
           const [idxS = '', bodyS = ''] = splitTopArgs(inner);
           out += `<span class="mp-sqrt"><span class="mp-rad-idx">${renderSlot(idxS)}</span>${RAD_SVG}<span class="mp-rad-body">${renderSlot(bodyS)}</span></span>`;
+        } else if (fn === 'abs') {
+          out += `<span class="mp-abs-wrap">${renderSlot(inner)}</span>`;
         } else if (fn === 'logb') {
           const [baseS = '', argS = ''] = splitTopArgs(inner);
-          out += `${dmText('log')}<sub class="mp-sub">${renderSlot(baseS)}</sub>${dmChar('(')}${renderSlot(argS)}${dmChar(')')}`;
+          const argHtml = renderSlot(argS);
+          const isTallArg = window.CasioMathPrintEditor
+            ? window.CasioMathPrintEditor.hasTallMathHtml(argHtml)
+            : (argHtml.includes('mp-frac') || argHtml.includes('mp-bigop') || argHtml.includes('mp-mat') || argHtml.includes('mp-abs-wrap'));
+          const wrappedArg = isTallArg
+            ? `<span class="mp-paren-wrap">${PAREN_L_SVG}<span class="mp-paren-inner">${argHtml}</span>${PAREN_R_SVG}</span>`
+            : `${dmChar('(')}${argHtml}${dmChar(')')}`;
+          out += `${dmText('log')}<sub class="mp-sub">${renderSlot(baseS)}</sub>${wrappedArg}`;
         } else if (fn === 'int') {
           const [bodyS = '', loS = '', hiS = ''] = splitTopArgs(inner);
           out += `<span class="mp-bigop"><span class="mp-bigop-stack"><span class="mp-bigop-lim">${renderSlot(hiS)}</span><span class="mp-bigop-sym">${isDotMatrixMode() ? INT_SVG : '∫'}</span><span class="mp-bigop-lim">${renderSlot(loS)}</span></span><span>${dmChar('(')}${renderSlot(bodyS)}${dmText(')dx')}</span></span>`;
@@ -9217,7 +9277,7 @@
     const indMath = document.getElementById('ind-MATH');
     if (indA) { indA.classList.toggle('on', Boolean(state.alpha)); }
     if (indSto) {
-      indSto.textContent = is880Now ? 'STO' : '→□';
+      indSto.textContent = 'STO';
       indSto.style.display = is880Now ? 'none' : '';
       indSto.classList.toggle('on', !is880Now && state.stoPending);
     }
@@ -9231,12 +9291,12 @@
     if (indMath) {
       if (!is880Now) {
         const io580 = {
-          math_math: MATH_ICO_SVG,
-          math_dec: MATH_ICO_SVG + '▶D',
-          line_line: 'Line',
-          line_dec: 'Line▶D'
+          math_math: `${MATH_ICO_SVG}<span>MathI/MathO</span>`,
+          math_dec: `${MATH_ICO_SVG}<span>MathI/DecO</span>`,
+          line_line: 'LineI/LineO',
+          line_dec: 'LineI/DecO'
         };
-        indMath.innerHTML = io580[state.ioMode] || MATH_ICO_SVG;
+        indMath.innerHTML = io580[state.ioMode] || `${MATH_ICO_SVG}<span>MathI/MathO</span>`;
       } else {
         const ioLabels = {
           math_math: 'MathI/MathO',
@@ -9325,6 +9385,7 @@
     }
 
     syncLcdScrollIndicator();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(syncLcdScrollIndicator);
     renderSidePanel();
     updateDefaultButtons();
     if (state.overlay !== 'none') syncOverlayActiveField();
@@ -9339,19 +9400,18 @@
     if (lcdOv.classList.contains('hidden')) {
       bar.classList.add('hidden');
       if (arrows) {
+        const exprEl = document.getElementById('lcd-expr');
+        const resEl = document.getElementById('lcd-result');
+        const exprOverflows = exprEl && exprEl.scrollWidth > exprEl.clientWidth + 2;
+        const canLeft = (exprEl && exprEl.scrollLeft > 2) || (!exprOverflows && resEl && resEl.scrollLeft > 2);
+        const canRight = (exprEl && exprOverflows && exprEl.scrollLeft + exprEl.clientWidth < exprEl.scrollWidth - 2)
+          || (!exprOverflows && resEl && resEl.scrollWidth > resEl.clientWidth + 2 && resEl.scrollLeft + resEl.clientWidth < resEl.scrollWidth - 2);
         const hLen = state.history ? state.history.length : 0;
-        if (hLen === 0) {
-          arrows.classList.remove('on');
-        } else if (state.histIdx <= 0) {
-          arrows.textContent = '▲';
-          arrows.classList.add('on');
-        } else if (state.histIdx >= hLen - 1) {
-          arrows.textContent = '▼';
-          arrows.classList.add('on');
-        } else {
-          arrows.textContent = '▲▼';
-          arrows.classList.add('on');
-        }
+        const canUp = hLen > 0 && (state.histIdx === -1 || state.histIdx < hLen - 1);
+        const canDown = hLen > 0 && state.histIdx > 0;
+        const txt = (canLeft ? '◀' : '') + (canUp ? '▲' : '') + (canDown ? '▼' : '') + (canRight ? '▶' : '');
+        arrows.textContent = txt;
+        arrows.classList.toggle('on', Boolean(txt));
       }
       return;
     }
@@ -9375,20 +9435,23 @@
     }
   }
   document.getElementById('lcd-overlay')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
+  document.getElementById('lcd-expr')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
+  document.getElementById('lcd-result')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
 
   function buildOverlayHtml() {
     const is880 = is880Family();
     if (state.overlay === 'error') {
-      const err = state.errorState || { type: 'syntax', titleVi: 'Lỗi cú pháp', titleEn: 'Syntax ERROR', reasonVi: '', reasonEn: '' };
+      const err = state.errorState || { type: 'syntax', titleVi: 'Syntax ERROR', titleEn: 'Syntax ERROR', reasonVi: '', reasonEn: '' };
       const vi = prefs.lang === 'vi';
-      const title = vi ? err.titleVi : err.titleEn;
-      const cancelLine = vi ? '[AC]  :Hủy' : '[AC]  :Cancel';
-      const gotoLine = vi ? '[◀][▶]:Đi đến' : '[◀][▶]:Goto';
+      const titleMap = { syntax: 'Syntax ERROR', math: 'Math ERROR', cannot_solve: 'Cannot Solve', length: 'Length ERROR', stack: 'Stack ERROR' };
+      const title = err.titleEn || titleMap[err.type] || 'Syntax ERROR';
+      const cancelLine = '[AC]  : Cancel';
+      const gotoLine = '[◀][▶] : Goto';
       const reason = vi ? (err.reasonVi || '') : (err.reasonEn || '');
       return `<div class="lcd-err-box">
         <div class="lcd-err-title">${escapeHtml(title)}</div>
-        <div class="lcd-err-line">${escapeHtml(cancelLine)}</div>
-        <div class="lcd-err-line">${escapeHtml(gotoLine)}</div>
+        <button type="button" class="lcd-err-line" data-key="AC">${escapeHtml(cancelLine)}</button>
+        <button type="button" class="lcd-err-line" data-key="RIGHT">${escapeHtml(gotoLine)}</button>
         ${reason ? `<div class="lcd-err-hint">${escapeHtml(reason)}</div>` : ''}
       </div>`;
     }
@@ -10394,6 +10457,7 @@
       state.expr = /^[+\-*/^!%]/.test(str) ? 'Ans' : '';
       state.cursor = state.expr.length; state.justEval = false;
     }
+    state.histIdx = -1;
     state.expr = state.expr.slice(0, state.cursor) + str + state.expr.slice(state.cursor);
     state.cursor += str.length; state.hint = '';
   }
@@ -10967,11 +11031,11 @@
     }
     if (!out || !out.ok) {
       state.errorState = {
-        type: 'math',
-        titleVi: 'Không thể giải',
-        titleEn: "Can't Solve",
+        type: 'cannot_solve',
+        titleVi: 'Cannot Solve',
+        titleEn: 'Cannot Solve',
         errorPos: state.expr.length,
-        reasonVi: 'Thử giá trị x ban đầu khác',
+        reasonVi: 'Không thể giải — thử giá trị x ban đầu khác',
         reasonEn: 'Try another initial guess'
       };
       state.overlay = 'error';
@@ -12413,6 +12477,7 @@
 
     if (key === 'LEFT' || key === 'RIGHT') {
       state.justEval = false;
+      state.histIdx = -1;
       if (window.CasioMathPrintEditor) {
         const mv = window.CasioMathPrintEditor.moveCursor(state.expr, state.cursor, key);
         state.cursor = mv.cursor;
@@ -12454,14 +12519,18 @@
         restoreHist(nextIdx);
         return;
       }
-      if (key === 'DOWN' && state.histIdx > 0) {
-        restoreHist(state.histIdx - 1);
-        return;
+      if (key === 'DOWN') {
+        if (state.histIdx > 0) { restoreHist(state.histIdx - 1); return; }
+        if (state.histIdx === -1 && !state.expr.trim() && state.history.length) {
+          restoreHist(state.history.length - 1);
+          return;
+        }
       }
       return;
     }
-    if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.hint = ''; clearMods(); render(); return; }
+    if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.histIdx = -1; state.hint = ''; clearMods(); render(); return; }
     if (key === 'DEL') {
+      state.histIdx = -1;
       if (state.cursor > 0 && window.CasioMathPrintEditor) {
         const res = window.CasioMathPrintEditor.deleteAtCursor(state.expr, state.cursor);
         state.expr = res.expr;
@@ -12610,9 +12679,10 @@
         clearMods(); render(); return;
       }
       if (window.CasioMathPrintEditor) {
-        const sTpl = { SQRT: 'CBRT', POW: 'NROOT', INT: 'DDX', VAR: 'SUM', SUM: 'PROD' };
+        const sTpl = { SQRT: 'CBRT', POW: 'NROOT', INT: 'DDX', VAR: 'SUM', SUM: 'PROD', LOGB: 'POW10', LN: 'EXPE', LPAREN: 'ABS' };
         if (sTpl[key]) {
           if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+          state.histIdx = -1;
           const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, sTpl[key]);
           state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
         }
@@ -12638,6 +12708,7 @@
     // 2D MathPrint smart template insertion with cursor placement inside □ slots
     if (window.CasioMathPrintEditor && ['FRAC', 'SQRT', 'POW', 'LOGB', 'INT', 'SUM'].includes(key)) {
       if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+      state.histIdx = -1;
       const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, key);
       state.expr = r.expr; state.cursor = r.cursor;
       clearMods(); render(); return;

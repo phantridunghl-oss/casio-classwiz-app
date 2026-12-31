@@ -6,9 +6,9 @@
 (function (root) {
   'use strict';
 
-  const TEMPLATE_FUNCS = ['sqrt', 'cbrt', 'nroot', 'logb', 'int', 'ddx', 'sum', 'prod'];
+  const TEMPLATE_FUNCS = ['sqrt', 'cbrt', 'nroot', 'logb', 'int', 'ddx', 'sum', 'prod', 'abs'];
   const ATOMIC_TOKENS = [
-    'PreAns', 'Ans', '÷R',
+    'PreAns', 'Ans', '÷R', '^(',
     'asinh(', 'acosh(', 'atanh(', 'sinh(', 'cosh(', 'tanh(',
     'asin(', 'acos(', 'atan(', 'sin(', 'cos(', 'tan(',
     'nroot(', 'cbrt(', 'sqrt(', 'logb(', 'log(', 'ln(', 'abs(',
@@ -71,7 +71,8 @@
       int: ['body', 'lo', 'hi'],
       ddx: ['body', 'pt'],
       sum: ['body', 'lo', 'hi'],
-      prod: ['body', 'lo', 'hi']
+      prod: ['body', 'lo', 'hi'],
+      abs: ['body']
     };
 
     for (let i = 0; i < s.length; i++) {
@@ -230,7 +231,10 @@
       INT: ['int(,,)', 4],
       DDX: ['ddx(,)', 4],
       SUM: ['sum(,,)', 4],
-      PROD: ['prod(,,)', 5]
+      PROD: ['prod(,,)', 5],
+      POW10: ['10^()', 4],
+      EXPE: ['e^()', 3],
+      ABS: ['abs()', 4]
     };
 
     if (MAP[kind]) {
@@ -433,7 +437,7 @@
 
   function hasTallMathHtml(html) {
     const s = String(html || '');
-    return s.includes('mp-frac') || s.includes('mp-bigop') || s.includes('mp-mat');
+    return s.includes('mp-frac') || s.includes('mp-bigop') || s.includes('mp-mat') || s.includes('mp-abs-wrap');
   }
 
   function tryEvalSimpleNum(str) {
@@ -453,6 +457,16 @@
     const msg = String(rawErrMsg || '');
     const clamp = (p) => Math.max(0, Math.min(expr.length, p));
 
+    if (/Cannot Solve|Can't Solve|Không thể giải/i.test(msg)) {
+      return {
+        type: 'cannot_solve',
+        titleVi: 'Cannot Solve',
+        titleEn: 'Cannot Solve',
+        errorPos: clamp(expr.length),
+        reasonVi: 'Không thể giải — thử giá trị ban đầu khác',
+        reasonEn: 'Try another initial guess'
+      };
+    }
     if (/Length ERROR/i.test(msg)) {
       return {
         type: 'length',
@@ -639,6 +653,34 @@
         }
       }
       // Invalid log / ln / logb domain
+      for (const tpl of templates) {
+        if (tpl.kind === 'logb' && tpl.slots.length >= 2) {
+          const baseS = expr.slice(tpl.slots[0].start, tpl.slots[0].end);
+          const argS = expr.slice(tpl.slots[1].start, tpl.slots[1].end);
+          const bv = tryEvalSimpleNum(baseS);
+          if (Number.isFinite(bv) && (bv <= 0 || Math.abs(bv - 1) < 1e-12)) {
+            return {
+              type: 'math',
+              titleVi: 'Lỗi phép tính',
+              titleEn: 'Math ERROR',
+              errorPos: clamp(tpl.slots[0].end),
+              reasonVi: 'Cơ số logarit phải > 0 và ≠ 1',
+              reasonEn: 'Logarithm base must be > 0 and ≠ 1'
+            };
+          }
+          const av = tryEvalSimpleNum(argS);
+          if (Number.isFinite(av) && av <= 0) {
+            return {
+              type: 'math',
+              titleVi: 'Lỗi phép tính',
+              titleEn: 'Math ERROR',
+              errorPos: clamp(tpl.slots[1].end),
+              reasonVi: 'Biểu thức trong logarit phải > 0',
+              reasonEn: 'Logarithm argument must be > 0'
+            };
+          }
+        }
+      }
       const lnRe = /(ln|log)\(([^()]*)\)/g;
       let lm;
       while ((lm = lnRe.exec(expr)) !== null) {
