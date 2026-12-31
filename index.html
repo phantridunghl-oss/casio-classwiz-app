@@ -146,8 +146,11 @@
     body.in-calc.model-880plus { background: #0e0f12; }
     body.in-calc.model-580 { background: #0b0c0f; }
     .calc-shell.theme-880.is-plus {
-      background: linear-gradient(180deg, #28292c 0%, #1d1e21 48%, #141517 100%);
-      border-color: #3f4146;
+      background-color: #1d1e21;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.024) 0px, rgba(255, 255, 255, 0.024) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #28292c 0%, #1d1e21 48%, #141517 100%);
+      border-color: #46484e;
     }
     .calc-shell.theme-880.is-plus .lcd-bezel {
       background: #0c0d0f;
@@ -238,7 +241,11 @@
     .calc-shell.theme-880 {
       border-radius: 28px;
       padding: 12px 13px 15px;
-      background: linear-gradient(180deg, #9c9795 0%, #8d8886 50%, #7d7876 100%);
+      background-color: #8d8886;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0px, rgba(255, 255, 255, 0.022) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.04) 0px, rgba(0, 0, 0, 0.04) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #9c9795 0%, #8d8886 50%, #7d7876 100%);
       border: 2.5px solid #b5b0ae;
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.3), inset 0 -5px 10px rgba(0, 0, 0, 0.22);
     }
@@ -306,8 +313,10 @@
     .k-exp-box { display: inline-block; width: 5px; height: 5px; background: currentColor; border-radius: 1px; transform: translateY(-4.5px); margin-left: 1px; }
     .lbl-off-pill {
       display: inline-flex; align-items: center; justify-content: center;
-      background: #2563eb; color: #ffffff; border-radius: 999px;
+      background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
+      color: #1c1917; border: 1px solid rgba(133, 77, 14, 0.55); border-radius: 999px;
       padding: 1px 5px; font-size: 6.8px; font-weight: 900; letter-spacing: 0.04em; line-height: 1.1;
+      text-shadow: none;
     }
 
     /* Seamless Circular D-pad Cluster with Centered OK */
@@ -333,7 +342,8 @@
       display: flex; align-items: center; justify-content: center; padding: 0;
       box-shadow: 0 1.5px 0 rgba(41,37,36,0.55), inset 0 1px 0 rgba(255,255,255,0.28);
     }
-    .dpad-880 .dpad-cross-btn:active { transform: translateY(1px); box-shadow: 0 0.5px 0 rgba(41,37,36,0.55); }
+    .dpad-880 .dpad-cross-btn:active,
+    .dpad-880 .dpad-cross-btn.is-pressed { transform: translateY(1.8px); box-shadow: 0 0.5px 0 rgba(41,37,36,0.55); }
     .dpad-880 .dpad-cross-ok {
       width: 32px; height: 30px; border-radius: 50%;
       background: linear-gradient(180deg, #b0aaa6, #8f8986);
@@ -353,7 +363,8 @@
       font-size: 11px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .pg-rocker button:first-child { border-bottom: 1px solid rgba(41,37,36,0.25); }
-    .pg-rocker button:active { background: rgba(0,0,0,0.12); }
+    .pg-rocker button:active,
+    .pg-rocker button.is-pressed { background: rgba(0,0,0,0.16); transform: translateY(1px); }
 
     /* 880BTG Function & Number Keys — Signature Round Light-Grey Keys */
     .theme-880 .key-labels { color: #fef08a; }
@@ -383,6 +394,16 @@
     .theme-880 .kbtn.k-ac  { font-size: 15px !important; font-weight: 900; }
     .theme-880 .kbtn.k-exe { font-size: 14px !important; font-weight: 900; letter-spacing: 0.02em; }
     .theme-880 .kbtn.k-fmt-num { font-size: 10px !important; font-weight: 900; letter-spacing: -0.02em; }
+    .theme-880 .kbtn:active,
+    .theme-880 .kbtn.is-pressed,
+    .theme-880 .kbtn.k-880-round.is-pressed {
+      transform: translateY(2px);
+      box-shadow: 0 0.5px 0 rgba(41, 37, 36, 0.68), inset 0 1px 1.5px rgba(0, 0, 0, 0.16) !important;
+    }
+    .theme-880 .kbtn.k-shift.is-active-mod {
+      outline: 2px solid #fef08a;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8), 0 2px 0 #854d0e;
+    }
 
     /* ---- Shell Color Swatches & Quick Size Controls (Topbar) ---- */
     .shell-swatches {
@@ -1481,16 +1502,17 @@
       .topbar {
         max-width: 100%;
         padding: 4px 8px;
-        gap: 4px;
+        gap: 4px 6px;
         min-height: 36px;
         flex-shrink: 0;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
+        justify-content: space-between;
         background: rgba(0, 0, 0, 0.34);
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
-      .topbar-left, .topbar-right { flex-wrap: nowrap; gap: 4px; min-width: 0; }
+      .topbar-left, .topbar-right { flex-wrap: nowrap; gap: 4px; min-width: 0; flex-shrink: 0; }
       .tb-btn {
-        padding: 4px 7px; font-size: 10.5px; line-height: 1.1; height: 28px;
+        padding: 4px 6px; font-size: 10.5px; line-height: 1.1; height: 27px;
         border-radius: 7px; white-space: nowrap; flex-shrink: 0;
       }
       .tb-hide-sm { display: none; }
@@ -1806,7 +1828,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v3.0.0</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v4.0.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -2122,7 +2144,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v3.0.0</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v4.0.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -6501,6 +6523,7 @@
         rawItems.push(['cmplx_toggle', 'a+bi ⇔ r∠θ']);
       }
       rawItems.push(['calc_open', vi ? 'Tính giá trị (CALC)' : 'Calculate (CALC)']);
+      rawItems.push(['undo_calc', vi ? 'Hoàn tác (Undo)' : 'Undo']);
       rawItems.push(['ins:=', '= (Equation)']);
       rawItems.push(['open_conv', labels.conv || (vi ? 'Đổi đơn vị' : 'Unit Conversions')]);
       rawItems.push(['open_const', labels.consts || (vi ? 'Hằng số khoa học' : 'Sci Constants')]);
@@ -6542,7 +6565,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v3.0.0';
+  const APP_VERSION = 'v4.0.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -9377,7 +9400,7 @@
       lcdOv.scrollTop = prevScroll;
       const focused = lcdOv.querySelector('.focus, .casio-active-field');
       if (focused) {
-        const innerGrid = focused.closest('.menu-580-grid');
+        const innerGrid = focused.closest('.menu-580-grid, .home-880-grid');
         if (innerGrid && typeof focused.scrollIntoView === 'function') {
           focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
         } else {
@@ -9454,6 +9477,11 @@
   document.getElementById('lcd-overlay')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
   document.getElementById('lcd-expr')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
   document.getElementById('lcd-result')?.addEventListener('scroll', syncLcdScrollIndicator, { passive: true });
+
+  function formatCircledLabel880(label) {
+    const map = { '0': '⓪', '1': '①', '2': '②', '3': '③', '4': '④', '5': '⑤', '6': '⑥', '7': '⑦', '8': '⑧', '9': '⑨' };
+    return String(label ?? '').replace(/^([0-9]):\s*/, (_, d) => `${map[d]} `);
+  }
 
   function buildOverlayHtml() {
     const is880 = is880Family();
@@ -9791,10 +9819,11 @@
       return `
         <div class="ov-title"><span>${setMenu.title}</span><span>▲▼+OK</span></div>
         <div class="ov-list">${setMenu.items.map(([act, l, meta], i) => {
+          const dispLbl = is880 ? formatCircledLabel880(l) : l;
           if (setMenu.type === 'radio') {
-            return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left"><span class="set-radio">${meta ? '◉' : '○'}</span><span>${l}</span></span></button>`;
+            return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left"><span class="set-radio">${meta ? '◉' : '○'}</span><span>${dispLbl}</span></span></button>`;
           }
-          return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left">${meta ? `<span class="set-ico">${meta}</span>` : ''}<span>${l}</span></span><span>▸</span></button>`;
+          return `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span class="row-left">${meta ? `<span class="set-ico">${meta}</span>` : ''}<span>${dispLbl}</span></span><span>▸</span></button>`;
         }).join('')}</div>`;
     }
     if (state.overlay === 'func_menu') {
@@ -9859,7 +9888,7 @@
         const cats = getCatalogCategories880();
         return `
           <div class="ov-title"><span>${L.catalog}</span><span>▲▼+OK</span></div>
-          <div class="ov-list">${cats.map(([id, label], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="cat_sub:${id}"><span>${label}</span><span>▸</span></button>`).join('')}</div>`;
+          <div class="ov-list">${cats.map(([id, label], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="cat_sub:${id}"><span>${formatCircledLabel880(`${(i + 1) < 10 ? (i + 1) : 0}: ${label}`)}</span><span>▸</span></button>`).join('')}</div>`;
       }
       if (!is880 && state.app === 'cmplx') {
         const cmplxItems = [
@@ -9883,7 +9912,7 @@
       const sub = getCatalogSubItems880(state.catSub);
       return `
         <div class="ov-title"><span>${sub.title}</span><button type="button" class="ov-btn" data-ov="open_cat">${L.back}</button></div>
-        <div class="ov-list">${sub.items.map(([l, ins], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="ins:${escapeHtml(ins)}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
+        <div class="ov-list">${sub.items.map(([l, ins], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="ins:${escapeHtml(ins)}"><span>${is880 && i < 9 ? formatCircledLabel880(`${i + 1}: ${l}`) : l}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'ptable') {
       const el = ELEMENTS_118[Math.max(0, Math.min(117, state.ptZ - 1))];
@@ -9922,13 +9951,13 @@
       const items = state.formatItems || [];
       return `
         <div class="ov-title"><span>${vi ? 'Định dạng' : 'FORMAT'}</span><span>▲▼+OK</span></div>
-        <div class="ov-list">${items.map((it, i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="fmt880_pick:${i}"><span>${i + 1}: ${escapeHtml(it.label)}</span><span class="fmt-prev">${escapeHtml(it.preview || '▸')}</span></button>`).join('')}</div>`;
+        <div class="ov-list">${items.map((it, i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="fmt880_pick:${i}"><span>${is880 && i < 9 ? formatCircledLabel880(`${i + 1}: ${escapeHtml(it.label)}`) : `${i + 1}: ${escapeHtml(it.label)}`}</span><span class="fmt-prev">${escapeHtml(it.preview || '▸')}</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'tools') {
       const tItems = getToolsList880();
       return `
         <div class="ov-title"><span>${is880 ? L.tools : 'CALC / ' + L.tools}</span><span>${L.back}</span></div>
-        <div class="ov-list">${tItems.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${escapeHtml(l)}</span><span>▸</span></button>`).join('')}</div>`;
+        <div class="ov-list">${tItems.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${escapeHtml(is880 ? formatCircledLabel880(l) : l)}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'eq_sel') {
       const items = is880
@@ -10713,7 +10742,7 @@
   }
 
   function getCatalogCategories880() {
-    const L = T('lcd');
+    const L = T('lcd'), isEn = prefs.lang === 'en';
     const cats = [
       ['func_analysis', L.catFunc],
       ['prob', L.catProb],
@@ -10723,6 +10752,10 @@
       ['conv', L.catConv]
     ];
     if (is880Family()) cats.push(['atomic', L.catAtomic]);
+    if (is880Plus()) {
+      cats.push(['hyperbolic', isEn ? 'Hyperbolic/Trig' : 'Hyperbol/Lgiác']);
+      cats.push(['eng_sym', isEn ? 'Eng Symbols' : 'Ký hiệu kỹ thuật']);
+    }
     return cats;
   }
 
@@ -10800,6 +10833,28 @@
         items: [
           [L.ptable, '__ACT__:open_ptable'],
           [isEn ? 'Atomic Weight AtWt(Z)' : 'Nguyên tử khối AtWt(Z)', 'AtWt(']
+        ]
+      },
+      hyperbolic: {
+        title: isEn ? 'Hyperbolic/Trig' : 'Hyperbol/Lgiác',
+        items: [
+          ['sinh(', 'sinh('],
+          ['cosh(', 'cosh('],
+          ['tanh(', 'tanh('],
+          ['asinh(', 'asinh('],
+          ['acosh(', 'acosh('],
+          ['atanh(', 'atanh(']
+        ]
+      },
+      eng_sym: {
+        title: isEn ? 'Eng Symbols' : 'Ký hiệu kỹ thuật',
+        items: [
+          ['m (10⁻³)', '*10^(-3)'],
+          ['μ (10⁻⁶)', '*10^(-6)'],
+          ['n (10⁻⁹)', '*10^(-9)'],
+          ['k (10³)', '*10^(3)'],
+          ['M (10⁶)', '*10^(6)'],
+          ['G (10⁹)', '*10^(9)']
         ]
       }
     };
@@ -11336,6 +11391,7 @@
       render();
     }
     else if (act === 'calc_open') { state.overlay = 'none'; startCalcFlow(); }
+    else if (act === 'undo_calc') { state.overlay = 'none'; performUndo(); return; }
     else if (act === 'solve_open') { state.overlay = 'none'; startSolveFlow(); }
     else if (act === 'open_solver') { state.overlay = 'solver'; state.eqResults = []; render(); }
     else if (act === 'open_eq') { state.overlay = 'eq_sel'; state.ovIdx = 0; render(); }
@@ -12192,6 +12248,7 @@
         if (key === 'RIGHT' || key === 'DOWN') state.ovIdx = (state.ovIdx + 1) % sub.length;
         else if (key === 'LEFT' || key === 'UP') state.ovIdx = (state.ovIdx + sub.length - 1) % sub.length;
         else if (key === 'EXE') { runOverlayAction('ins:' + sub[state.ovIdx][1]); return; }
+        else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= sub.length) { runOverlayAction('ins:' + sub[parseInt(key, 10) - 1][1]); return; }
         render(); return;
       }
       if (state.overlay === 'consts') {
@@ -12747,15 +12804,16 @@
         state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
       }
       if (is880Family()) {
-        if (window.CasioMathPrintEditor && key === 'SQRT') {
+        if (window.CasioMathPrintEditor && (key === 'SQRT' || key === 'MUL')) {
+          pushUndo();
           if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
-          const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, 'CBRT');
+          const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, key === 'SQRT' ? 'NROOT' : 'ABS');
           state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
         }
         const s880 = {
           '7':'π', '8':'e', '9':'i', '4':'A', '5':'B', '6':'C', '1':'D', '2':'E', '3':'F',
-          '0':'x', DOT:'y', EXP:'z', ADD:'°', SUB:'-', MUL:'P', DIV:'C',
-          VAR:'∠', SQRT:'cbrt(', POW:'^(-1)', SQ:'log(', LOGB:'ln(',
+          '0':'x', DOT:'y', EXP:'z', ADD:'°', SUB:'-', MUL:'abs(', DIV:'%',
+          VAR:'∠', SQRT:'nroot(', POW:'^(-1)', SQ:'log(', LOGB:'ln(',
           ANS:'PreAns', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'=', RPAREN:','
         };
         if (s880[key]) insertStr(s880[key]);

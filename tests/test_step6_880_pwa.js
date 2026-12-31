@@ -181,8 +181,9 @@ const swSrc = fs.readFileSync(path.join(repoRoot, 'sw.js'), 'utf8');
 const htmlSrc = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8');
 const moduleFiles = fs.readdirSync(path.join(repoRoot, 'modules')).filter(f => f.endsWith('.js')).sort();
 
-test(18, 'sw.js uses cache name casio-classwiz-v3.0.0', () => {
-  assert(swSrc.includes("const CACHE_NAME = 'casio-classwiz-v3.0.0';"), 'sw.js cache name mismatch');
+test(18, 'sw.js uses cache name casio-classwiz-v4.0.0', () => {
+  assert(swSrc.includes("const CACHE_NAME = 'casio-classwiz-v4.0.0';"), 'sw.js cache name mismatch');
+  assert(!swSrc.includes('v3.0.0'), 'found stale v3.0.0 in sw.js');
 });
 
 test(19, 'sw.js ASSETS_TO_CACHE includes all module files', () => {
@@ -198,9 +199,10 @@ test(20, 'index.html embeds every module file via data-module', () => {
   });
 });
 
-test(21, 'index.html defines APP_VERSION v3.0.0 and no stale v2.5.0 badge', () => {
-  assert(htmlSrc.includes("const APP_VERSION = 'v3.0.0';"), 'APP_VERSION not v3.0.0');
+test(21, 'index.html defines APP_VERSION v4.0.0 and no stale v3.0.0 or v2.5.0 badge', () => {
+  assert(htmlSrc.includes("const APP_VERSION = 'v4.0.0';"), 'APP_VERSION not v4.0.0');
   assert(!htmlSrc.includes('v2.5.0'), 'found stale v2.5.0 in index.html');
+  assert(!htmlSrc.includes('v3.0.0'), 'found stale v3.0.0 in index.html');
 });
 
 test(22, 'index.html contains format_menu and getToolsList880 wiring', () => {
@@ -208,6 +210,49 @@ test(22, 'index.html contains format_menu and getToolsList880 wiring', () => {
   assert(htmlSrc.includes("act.startsWith('fmt880_pick:')"), 'missing fmt880_pick action');
   assert(htmlSrc.includes('function getToolsList880()'), 'missing getToolsList880 helper');
   assert(htmlSrc.includes("if (is880Family()) cats.push(['atomic'"), 'missing Periodic Table for 880 family');
+});
+
+// 23-28: Final Step 6 Sync Checks
+const readmeSrc = fs.readFileSync(path.join(repoRoot, 'README.md'), 'utf8');
+
+test(23, 'buildToolsMenu880 for fx880 includes undo_calc', () => {
+  const items = U.buildToolsMenu880({ app: 'calc', model: 'fx880', lang: 'vi' });
+  const acts = items.map(i => i[0]);
+  assert(acts.includes('undo_calc'), 'fx880 TOOLS missing undo_calc');
+  assert(htmlSrc.includes("else if (act === 'undo_calc')"), 'index.html missing undo_calc handler');
+});
+
+test(24, 'lbl-off-pill uses pale-gold styling instead of blue #2563eb', () => {
+  const m = htmlSrc.match(/\.lbl-off-pill\s*\{[^}]*\}/);
+  assert(m, 'missing .lbl-off-pill rule');
+  assert(!m[0].includes('#2563eb'), 'lbl-off-pill should not be blue #2563eb');
+  assert(m[0].includes('#fef08a') && m[0].includes('#eab308'), 'lbl-off-pill should use pale-gold gradient');
+});
+
+test(25, 'theme-880 3D pressed states, circled badges, and home-880-grid auto-scroll', () => {
+  assert(htmlSrc.includes('.theme-880 .kbtn.is-pressed'), 'missing .theme-880 .kbtn.is-pressed');
+  assert(htmlSrc.includes('function formatCircledLabel880(label)'), 'missing formatCircledLabel880 helper');
+  assert(htmlSrc.includes("focused.closest('.menu-580-grid, .home-880-grid')"), 'missing .home-880-grid scroll-into-view');
+});
+
+test(26, 'fx880plus CATALOG includes hyperbolic and eng_sym + 1-9 direct keys in catalog_sub', () => {
+  assert(htmlSrc.includes("cats.push(['hyperbolic'"), 'missing hyperbolic category for fx880plus');
+  assert(htmlSrc.includes("cats.push(['eng_sym'"), 'missing eng_sym category for fx880plus');
+  const subIdx = htmlSrc.lastIndexOf("if (state.overlay === 'catalog_sub')");
+  const subBlock = htmlSrc.slice(subIdx, subIdx + 450);
+  assert(subBlock.includes('/^[1-9]$/'), 'catalog_sub should support 1-9 direct keys');
+});
+
+test(27, 's880 SHIFT aligns MUL->ABS, DIV->%, SQRT->NROOT', () => {
+  const s880Idx = htmlSrc.indexOf('const s880 = {');
+  const shift880Block = htmlSrc.slice(Math.max(0, s880Idx - 420), s880Idx + 350);
+  assert(shift880Block.includes("'NROOT'") && shift880Block.includes("'ABS'"), 's880 should use NROOT and ABS templates');
+  assert(shift880Block.includes("DIV:'%'"), 's880 should map SHIFT+DIV to %');
+});
+
+test(28, 'README.md documents V4.0.0 and casio-classwiz-v4.0.0', () => {
+  assert(readmeSrc.includes('V4.0.0'), 'README.md missing V4.0.0');
+  assert(readmeSrc.includes('casio-classwiz-v4.0.0'), 'README.md missing casio-classwiz-v4.0.0');
 });
 
 console.log(`Step 6 880BTG/Plus & PWA Tests: ${passed}/${passed + failed} PASSED (${failed} failed)`);

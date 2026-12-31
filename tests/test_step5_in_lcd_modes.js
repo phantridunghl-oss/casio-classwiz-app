@@ -135,7 +135,7 @@ test('No dual-inverted hardcoded focus class on ov-base-v1, ov-ver-lhs, ov-solve
   assert(!html.includes('id="ov-ver-lhs" class="ov-input focus"'), 'ov-ver-lhs must not hardcode focus');
   assert(!html.includes('id="ov-solver-in" class="ov-input focus"'), 'ov-solver-in must not hardcode focus');
   assert(html.includes("const focused = lcdOv.querySelector('.focus, .casio-active-field');"), 'render() should scroll .casio-active-field into view');
-  assert(html.includes("const innerGrid = focused.closest('.menu-580-grid');"), 'render() should scroll active MENU tile into view inside .menu-580-grid');
+  assert(html.includes("const innerGrid = focused.closest('.menu-580-grid, .home-880-grid');"), 'render() should scroll active MENU/HOME tile into view inside its grid');
 });
 
 test('Base-N shortcuts, conversions, and bitwise ops', () => {

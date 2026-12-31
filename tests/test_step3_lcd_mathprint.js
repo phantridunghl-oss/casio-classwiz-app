@@ -142,8 +142,8 @@ test(16, 'Error screen shows Casio titles, [AC] : Cancel, [◀][▶] : Goto butt
   assert(html.includes("type: 'cannot_solve'"), 'executeSolveNow missing cannot_solve type');
 });
 
-test(17, 'sw.js cache version stays casio-classwiz-v3.0.0', () => {
-  assert(sw.includes("const CACHE_NAME = 'casio-classwiz-v3.0.0';"), 'sw.js cache name unexpectedly changed');
+test(17, 'sw.js defines valid casio-classwiz cache version', () => {
+  assert(/const CACHE_NAME = 'casio-classwiz-v\d+\.\d+\.\d+';/.test(sw), 'sw.js cache name missing or invalid');
 });
 
 console.log(`Step 3 LCD & MathPrint Tests: ${passed}/${passed + failed} PASSED (${failed} failed)`);

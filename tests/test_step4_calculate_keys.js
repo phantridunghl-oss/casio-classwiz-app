@@ -141,8 +141,8 @@ test(15, 'Full PC keyboard shortcut mapping present with Ctrl/Meta/Alt guard', (
   ].forEach(tok => assert(html.includes(tok), `keydown listener missing ${tok}`));
 });
 
-test(16, 'sw.js cache version stays casio-classwiz-v3.0.0', () => {
-  assert(sw.includes("const CACHE_NAME = 'casio-classwiz-v3.0.0';"), 'sw.js cache name unexpectedly changed');
+test(16, 'sw.js defines valid casio-classwiz cache version', () => {
+  assert(/const CACHE_NAME = 'casio-classwiz-v\d+\.\d+\.\d+';/.test(sw), 'sw.js cache name missing or invalid');
 });
 
 console.log(`Step 4 Calculate Keys Tests: ${passed}/${passed + failed} PASSED (${failed} failed)`);

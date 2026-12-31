@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casio-classwiz-v3.0.0';
+const CACHE_NAME = 'casio-classwiz-v4.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

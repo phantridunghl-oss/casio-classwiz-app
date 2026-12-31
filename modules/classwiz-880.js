@@ -210,6 +210,7 @@
         rawItems.push(['cmplx_toggle', 'a+bi ⇔ r∠θ']);
       }
       rawItems.push(['calc_open', vi ? 'Tính giá trị (CALC)' : 'Calculate (CALC)']);
+      rawItems.push(['undo_calc', vi ? 'Hoàn tác (Undo)' : 'Undo']);
       rawItems.push(['ins:=', '= (Equation)']);
       rawItems.push(['open_conv', labels.conv || (vi ? 'Đổi đơn vị' : 'Unit Conversions')]);
       rawItems.push(['open_const', labels.consts || (vi ? 'Hằng số khoa học' : 'Sci Constants')]);
