@@ -12,7 +12,7 @@
     'asinh(', 'acosh(', 'atanh(', 'sinh(', 'cosh(', 'tanh(',
     'asin(', 'acos(', 'atan(', 'sin(', 'cos(', 'tan(',
     'nroot(', 'cbrt(', 'sqrt(', 'logb(', 'log(', 'ln(', 'abs(',
-    'gcd(', 'lcm(', 'pol(', 'rec(', 'int(', 'ddx(', 'sum(', 'prod(',
+    'GCD(', 'LCM(', 'gcd(', 'lcm(', 'pol(', 'rec(', 'int(', 'ddx(', 'sum(', 'prod(',
     'arg(', 'conj(', 'round(', 'ranint(', 'ran(', 'intp(', 'intg(', 'AtWt('
   ];
 

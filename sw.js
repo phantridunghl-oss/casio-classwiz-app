@@ -10,7 +10,8 @@ const ASSETS_TO_CACHE = [
   './modules/formatter.js',
   './modules/extended-tools.js',
   './modules/input-manager.js',
-  './modules/mathprint-editor.js'
+  './modules/mathprint-editor.js',
+  './modules/calc-features.js'
 ];
 
 self.addEventListener('install', (event) => {
