@@ -384,97 +384,362 @@
     .theme-880 .kbtn.k-exe { font-size: 14px !important; font-weight: 900; letter-spacing: 0.02em; }
     .theme-880 .kbtn.k-fmt-num { font-size: 10px !important; font-weight: 900; letter-spacing: -0.02em; }
 
-    /* --- 2. CASIO FX-580VN X (Carbon-Black Weave, Silver Trim, Metallic Circles, Rectangular Keys) --- */
-    .calc-shell.theme-580 {
-      border-radius: 22px;
-      padding: 14px 14px 18px;
-      background-color: #16181e;
-      background-image:
-        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0),
-        radial-gradient(rgba(255,255,255,0.035) 1px, transparent 0),
-        linear-gradient(175deg, #22252e 0%, #15171d 45%, #0c0e12 100%);
-      background-size: 6px 6px, 6px 6px, 100% 100%;
-      background-position: 0 0, 3px 3px, 0 0;
-      border: 3px solid #cfd5df;
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78), inset 0 1px 2px rgba(255, 255, 255, 0.16);
+    /* ---- Shell Color Swatches & Quick Size Controls (Topbar) ---- */
+    .shell-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
     }
-    .theme-580 .calc-brand-row { align-items: center; margin-bottom: 3px; padding: 0 3px; gap: 6px; }
-    .theme-580 .brand-casio { font-size: 15px; font-weight: 900; letter-spacing: 0.14em; color: #ffffff; line-height: 1; }
-    .theme-580 .brand-model { font-size: 11px; font-weight: 800; font-style: italic; color: #f8fafc; margin-top: 2px; }
+    .swatch-btn {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+      flex-shrink: 0;
+    }
+    .swatch-btn:hover { transform: scale(1.14); }
+    .swatch-btn.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px #38bdf8;
+      transform: scale(1.08);
+    }
+    .swatch-btn[data-shell-color="black"] { background: radial-gradient(circle at 34% 28%, #6b7280, #232730 58%, #0e1015); }
+    .swatch-btn[data-shell-color="white"] { background: radial-gradient(circle at 34% 28%, #ffffff, #e4e9f2 62%, #b8c2d2); }
+    .swatch-btn[data-shell-color="blue"]  { background: radial-gradient(circle at 34% 28%, #93c5fd, #2563eb 56%, #1e3a8a); }
+    .swatch-btn[data-shell-color="green"] { background: radial-gradient(circle at 34% 28%, #a7f3d0, #2b7a64 56%, #134e3e); }
+    .swatch-btn[data-shell-color="pink"]  { background: radial-gradient(circle at 34% 28%, #fce7f3, #ec9fb8 58%, #be5b7d); }
+    .size-quick-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .size-quick-group .tb-btn {
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .seg-group-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 4px; }
+    @media (max-width: 440px) { .seg-group-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .seg-color-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* --- 2. CASIO FX-580VN X (Authentic Hardware Proportion ~1:1.78, Carbon Weave, Solar Panel, Recessed Bezel, 5 Shell Colors) --- */
+    .calc-shell.theme-580 {
+      --shell-top: #232730;
+      --shell-mid: #161920;
+      --shell-bot: #0e1015;
+      --shell-rim: #3e4554;
+      --shell-well: #0b0d12;
+      --shell-brand: #f8fafc;
+      --shell-sub: #cbd5e1;
+      --shell-classwiz: #f472b6;
+      --lbl-shift: #ffd659;
+      --lbl-alpha: #ff7482;
+      --lbl-base: #5cb5ff;
+      --lbl-shadow: 0 1px 1px rgba(0, 0, 0, 0.72);
+      --shell-grain-a: rgba(255, 255, 255, 0.032);
+      --shell-grain-b: rgba(0, 0, 0, 0.16);
+      --shell-chamfer: rgba(255, 255, 255, 0.18);
+      border-radius: 20px 20px 26px 26px;
+      padding: 14px 14px 18px;
+      background-color: var(--shell-mid);
+      background-image:
+        repeating-linear-gradient(45deg, var(--shell-grain-a) 0px, var(--shell-grain-a) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, var(--shell-grain-b) 0px, var(--shell-grain-b) 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, var(--shell-top) 0%, var(--shell-mid) 44%, var(--shell-bot) 100%);
+      border: 1.5px solid var(--shell-rim);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.76),
+        0 6px 0 color-mix(in srgb, var(--shell-bot) 78%, #000000),
+        inset 0 1.5px 1px var(--shell-chamfer),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.36);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    html[data-shell-color="white"] .calc-shell.theme-580 {
+      --shell-top: #f5f7fb; --shell-mid: #e4e9f2; --shell-bot: #d6dde9;
+      --shell-rim: #bcc6d6; --shell-well: #c5cedd;
+      --shell-brand: #1e293b; --shell-sub: #334155; --shell-classwiz: #db2777;
+      --lbl-shift: #b45309; --lbl-alpha: #be123c; --lbl-base: #1d4ed8;
+      --lbl-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.75);
+      --shell-grain-a: rgba(255, 255, 255, 0.35); --shell-grain-b: rgba(100, 116, 139, 0.04);
+      --shell-chamfer: rgba(255, 255, 255, 0.92);
+    }
+    html[data-shell-color="blue"] .calc-shell.theme-580 {
+      --shell-top: #2c62ad; --shell-mid: #1e4682; --shell-bot: #153463;
+      --shell-rim: #60a5fa; --shell-well: #11284d;
+      --shell-brand: #ffffff; --shell-sub: #e0f2fe; --shell-classwiz: #f9a8d4;
+      --lbl-shift: #fde047; --lbl-alpha: #fda4af; --lbl-base: #bae6fd;
+      --lbl-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+      --shell-grain-a: rgba(255, 255, 255, 0.05); --shell-grain-b: rgba(0, 0, 0, 0.10);
+      --shell-chamfer: rgba(191, 219, 254, 0.45);
+    }
+    html[data-shell-color="green"] .calc-shell.theme-580 {
+      --shell-top: #337563; --shell-mid: #235749; --shell-bot: #183f35;
+      --shell-rim: #6ee7b7; --shell-well: #123028;
+      --shell-brand: #ffffff; --shell-sub: #d1fae5; --shell-classwiz: #fbcfe8;
+      --lbl-shift: #fef08a; --lbl-alpha: #fecdd3; --lbl-base: #a5f3fc;
+      --lbl-shadow: 0 1px 1px rgba(0, 0, 0, 0.6);
+      --shell-grain-a: rgba(255, 255, 255, 0.045); --shell-grain-b: rgba(0, 0, 0, 0.10);
+      --shell-chamfer: rgba(167, 243, 208, 0.42);
+    }
+    html[data-shell-color="pink"] .calc-shell.theme-580 {
+      --shell-top: #ecc0cf; --shell-mid: #df9fb5; --shell-bot: #cf859f;
+      --shell-rim: #f6d4df; --shell-well: #bc6e8a;
+      --shell-brand: #3b1122; --shell-sub: #5b1b34; --shell-classwiz: #9d174d;
+      --lbl-shift: #92400e; --lbl-alpha: #9f1239; --lbl-base: #1d4ed8;
+      --lbl-shadow: 0 0.5px 0 rgba(255, 240, 245, 0.72);
+      --shell-grain-a: rgba(255, 255, 255, 0.16); --shell-grain-b: rgba(131, 24, 67, 0.05);
+      --shell-chamfer: rgba(255, 255, 255, 0.72);
+    }
+    /* Sync 5 shell colors onto fx-880BTG / fx-880BTG Plus too */
+    html[data-shell-color="black"] .calc-shell.theme-880:not(.is-plus) {
+      background: linear-gradient(180deg, #32343a 0%, #222429 50%, #15171a 100%);
+      border-color: #4b4e57;
+    }
+    html[data-shell-color="white"] .calc-shell.theme-880 {
+      background: linear-gradient(180deg, #f6f8fc 0%, #e6ebf3 50%, #d5dde9 100%) !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-shell-color="white"] .calc-shell.theme-880 .brand-casio,
+    html[data-shell-color="white"] .calc-shell.theme-880 .brand-model,
+    html[data-shell-color="white"] .calc-shell.theme-880 .nav-880-lbl { color: #1e293b !important; }
+    html[data-shell-color="white"] .calc-shell.theme-880 .lbl-s { color: #b45309 !important; text-shadow: none !important; }
+    html[data-shell-color="white"] .calc-shell.theme-880 .lbl-a { color: #334155 !important; text-shadow: none !important; }
+    html[data-shell-color="blue"] .calc-shell.theme-880 {
+      background: linear-gradient(180deg, #3570be 0%, #245396 50%, #183a6d 100%) !important;
+      border-color: #60a5fa !important;
+    }
+    html[data-shell-color="green"] .calc-shell.theme-880 {
+      background: linear-gradient(180deg, #3b8571 0%, #286454 50%, #1b473b 100%) !important;
+      border-color: #6ee7b7 !important;
+    }
+    html[data-shell-color="pink"] .calc-shell.theme-880 {
+      background: linear-gradient(180deg, #f0c7d5 0%, #e3a7bc 50%, #d18aa3 100%) !important;
+      border-color: #f8dce6 !important;
+    }
+    html[data-shell-color="pink"] .calc-shell.theme-880 .brand-casio,
+    html[data-shell-color="pink"] .calc-shell.theme-880 .brand-model,
+    html[data-shell-color="pink"] .calc-shell.theme-880 .nav-880-lbl { color: #3b1122 !important; }
+    html[data-shell-color="pink"] .calc-shell.theme-880 .lbl-s { color: #92400e !important; text-shadow: none !important; }
+    html[data-shell-color="pink"] .calc-shell.theme-880 .lbl-a { color: #5b1b34 !important; text-shadow: none !important; }
+
+    .theme-580 .calc-brand-row { align-items: flex-start; margin-bottom: 4px; padding: 1px 4px 0; gap: 8px; }
+    .theme-580 .brand-casio { font-size: 16.5px; font-weight: 900; letter-spacing: 0.16em; color: var(--shell-brand); line-height: 1; text-shadow: 0 1px 1px rgba(0,0,0,0.22); }
+    .theme-580 .brand-model { font-size: 11px; font-weight: 800; font-style: italic; color: var(--shell-sub); margin-top: 2px; letter-spacing: 0.02em; }
     .theme-580 .brand-model span { display: none; }
     .theme-880 #brand-right-580 { display: none !important; }
     .theme-880 #brand-model-label { display: block !important; }
     .theme-580 #brand-model-label { display: block !important; }
     .theme-580 #brand-right-580 { display: none !important; }
-    .theme-580 .solar-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
-    .theme-580 .solar-cell { display: none; }
+    .theme-580 .solar-wrap { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; margin-top: 1px; }
+    .theme-580 .solar-cell {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      width: 86px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #3c2920 0%, #241711 55%, #1a100c 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+    .theme-580 .solar-cell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 224, 198, 0.16) 0%, transparent 48%, rgba(0, 0, 0, 0.22) 100%);
+    }
+    .theme-580 .solar-cell div { border-right: 1px solid rgba(196, 174, 158, 0.22); }
+    .theme-580 .solar-cell div:last-child { border-right: none; }
+    .theme-580 .solar-caption {
+      font-size: 6.8px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--shell-sub);
+      opacity: 0.88;
+      text-align: right;
+      margin-top: 2.5px;
+      line-height: 1;
+    }
     .theme-580 .classwiz-top-580 {
-      display: block; text-align: left; font-size: 9px; font-weight: 800;
-      letter-spacing: 0.22em; color: #f472b6; margin: 0 0 4px 4px; line-height: 1;
+      display: block; text-align: left; font-size: 8.8px; font-weight: 900;
+      letter-spacing: 0.24em; color: var(--shell-classwiz); margin: 0 0 5px 4px; line-height: 1;
     }
     .theme-580 .lcd-bezel {
-      background: #090b0f;
-      border-radius: 9px;
-      padding: 6px;
-      border: 1.5px solid #9ca3af;
-      box-shadow: inset 0 3px 10px rgba(0,0,0,0.85), 0 0 0 1px #1e293b;
-      margin-bottom: 7px;
+      position: relative;
+      background: linear-gradient(180deg, #0b0d11 0%, #151820 100%);
+      border-radius: 12px;
+      padding: 9px 10px 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.92),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.10),
+        0 1px 0 rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .theme-580 .lcd-bezel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 45%);
+      border-radius: 11px;
+      z-index: 4;
     }
     .nav-580 {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 114px minmax(0, 1fr);
       align-items: center;
       gap: 6px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
-    .nav-580-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 5px; align-items: end; }
+    .nav-580-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 5px; align-items: end; }
+    .metal-well {
+      width: 34px; height: 34px; margin: 0 auto; border-radius: 50%;
+      background: var(--shell-well);
+      display: flex; align-items: center; justify-content: center;
+      padding: 3px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
     .kbtn.k-580-metal {
-      width: 30px; height: 30px; margin: 0 auto; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cbd5e1 45%, #64748b 100%);
-      border: 1.5px solid #e2e8f0; color: transparent; font-size: 0;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.9);
+      width: 100%; height: 100%; margin: 0; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #eef2f6 0%, #aeb6c2 48%, #6d7684 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55); color: transparent; font-size: 0;
+      box-shadow: 0 2.5px 4px rgba(0, 0, 0, 0.62), inset 0 1px 1.5px rgba(255, 255, 255, 0.85);
+      transition: transform 0.05s ease, box-shadow 0.06s ease, filter 0.1s ease;
     }
-    .kbtn.k-580-metal.is-active-mod { outline: 2px solid #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.75); }
-    .nav-580-metal-lbl { font-size: 7.8px; font-weight: 800; text-align: center; margin-bottom: 3px; line-height: 1; white-space: nowrap; }
+    .kbtn.k-580-metal:active,
+    .kbtn.k-580-metal.is-pressed {
+      transform: translateY(1.8px) scale(0.96);
+      box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.72), inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .kbtn.k-580-metal.is-active-mod {
+      outline: 2px solid #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.78), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .nav-580-metal-lbl {
+      font-size: 7.4px; font-weight: 900; text-align: center; margin-bottom: 3px;
+      line-height: 1; white-space: nowrap; letter-spacing: 0.02em;
+      text-shadow: var(--lbl-shadow);
+    }
+    .nav-580-metal-lbl.is-shift { color: var(--lbl-shift); }
+    .nav-580-metal-lbl.is-alpha { color: var(--lbl-alpha); }
+    .nav-580-metal-lbl.is-brand { color: var(--shell-brand); }
+    .nav-580-metal-lbl .lbl-s { color: var(--lbl-shift); text-shadow: var(--lbl-shadow); }
     .theme-580 .dpad {
       width: 112px; height: 78px;
       border-radius: 40px;
-      background: linear-gradient(145deg, #f1f5f9, #94a3b8 50%, #334155 100%);
-      border: 2px solid #e2e8f0;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.65), inset 0 1px 3px rgba(255,255,255,0.7);
+      background: radial-gradient(ellipse at 50% 48%, #07090d 0%, var(--shell-well) 70%);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 4px;
     }
-    .theme-580 .dpad-btn { color: #0f172a; font-size: 11px; }
+    .theme-580 .dpad-btn {
+      color: #e2e8f0;
+      font-size: 9.5px;
+      background: linear-gradient(180deg, #9aa3b2 0%, #646d7b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.05s ease, box-shadow 0.06s ease, filter 0.08s ease;
+    }
+    .theme-580 .dpad-btn:hover { filter: brightness(1.08); }
+    .theme-580 .dpad-up    { top: 5px; left: 50%; transform: translateX(-50%); width: 34px; height: 22px; border-radius: 14px 14px 7px 7px; }
+    .theme-580 .dpad-down  { bottom: 5px; left: 50%; transform: translateX(-50%); width: 34px; height: 22px; border-radius: 7px 7px 14px 14px; }
+    .theme-580 .dpad-left  { left: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 34px; border-radius: 14px 7px 7px 14px; }
+    .theme-580 .dpad-right { right: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 34px; border-radius: 7px 14px 14px 7px; }
+    .theme-580 .dpad-up:active, .theme-580 .dpad-up.is-pressed { transform: translateX(-50%) translateY(1.5px); box-shadow: 0 0.5px 1px rgba(0,0,0,0.7); }
+    .theme-580 .dpad-down:active, .theme-580 .dpad-down.is-pressed { transform: translateX(-50%) translateY(1.5px); box-shadow: 0 0.5px 1px rgba(0,0,0,0.7); }
+    .theme-580 .dpad-left:active, .theme-580 .dpad-left.is-pressed { transform: translateY(-50%) translateY(1.5px); box-shadow: 0 0.5px 1px rgba(0,0,0,0.7); }
+    .theme-580 .dpad-right:active, .theme-580 .dpad-right.is-pressed { transform: translateY(-50%) translateY(1.5px); box-shadow: 0 0.5px 1px rgba(0,0,0,0.7); }
     .theme-580 .dpad-ok {
-      width: 38px; height: 32px; border-radius: 16px;
-      background: linear-gradient(145deg, #272c36, #090b10);
-      color: #f8fafc; border: 1.5px solid #cbd5e1; font-size: 9.5px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #2a2f3a 0%, #0f1218 75%);
+      color: rgba(203, 213, 225, 0.55); border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 6.5px; letter-spacing: 0.02em;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(255, 255, 255, 0.05);
+    }
+    .theme-580 .dpad-ok:active, .theme-580 .dpad-ok.is-pressed {
+      transform: translate(-50%, -50%) scale(0.92);
     }
     .theme-580 .kbtn.k-nav {
-      height: 27px; border-radius: 5px; font-size: 9.5px;
-      background: linear-gradient(180deg, #2d323d, #181b22); color: #ffffff;
-      border-color: rgba(255,255,255,0.16);
+      height: 28px; border-radius: 5.5px; font-size: 9.8px;
+      background: linear-gradient(180deg, #2d323d 0%, #1b1e26 55%, #14171d 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 0 #07090d, inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .theme-580 .kbtn.k-fn {
-      height: 29px; border-radius: 5px; font-size: 11px;
-      background: linear-gradient(180deg, #2a2f3a, #161920); color: #ffffff;
-      border-color: rgba(255,255,255,0.14);
+      height: 30px; border-radius: 5.5px; font-size: 11px;
+      background: linear-gradient(180deg, #292d36 0%, #1a1d24 58%, #13161b 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 3px 0 #07090d, inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
     .theme-580 .kbtn.k-num,
     .theme-580 .kbtn.k-op,
     .theme-580 .kbtn.k-exe {
-      height: 41px; border-radius: 7px; font-size: 17px;
-      background: linear-gradient(180deg, #ffffff, #d9dfe8) !important;
-      color: #090d16 !important; border: 1px solid #ffffff !important;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.72), inset 0 1px 0 #ffffff;
+      height: 41px; border-radius: 7.5px; font-size: 17.5px;
+      background: linear-gradient(180deg, #f7f8fa 0%, #eaedf2 55%, #dfe3ea 100%) !important;
+      color: #111827 !important; border: 1px solid #ffffff !important;
+      box-shadow: 0 3.5px 0 rgba(0, 0, 0, 0.68), inset 0 1px 0 #ffffff;
     }
-    .theme-580 .kbtn.k-exe { font-size: 19px !important; font-weight: 900; }
+    .theme-580 .kbtn.k-exe {
+      font-size: 19.5px !important; font-weight: 900;
+      border-color: #99e0c8 !important;
+      box-shadow: 0 3.5px 0 rgba(0, 0, 0, 0.68), inset 0 1px 0 #ffffff, 0 0 0 1px rgba(153, 224, 200, 0.35);
+    }
     .theme-580 .kbtn.k-del,
     .theme-580 .kbtn.k-ac {
-      height: 41px; border-radius: 7px; font-size: 14px !important; font-weight: 900;
-      background: linear-gradient(180deg, #2563eb, #1d4ed8) !important;
-      color: #ffffff !important; border: 1px solid #60a5fa !important;
-      box-shadow: 0 3px 0 rgba(15,23,42,0.85), inset 0 1px 0 rgba(255,255,255,0.3);
+      height: 41px; border-radius: 7.5px; font-size: 14px !important; font-weight: 900;
+      background: linear-gradient(180deg, #407bff 0%, #2563eb 55%, #1d4ed8 100%) !important;
+      color: #ffffff !important; border: 1px solid #7ab0ff !important;
+      box-shadow: 0 3.5px 0 #173482, inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
+    .theme-580 .kbtn:active,
+    .theme-580 .kbtn.is-pressed {
+      transform: translateY(2.5px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.72), inset 0 1px 1px rgba(0, 0, 0, 0.14) !important;
+    }
+    .theme-580 .kbtn.k-del:active,
+    .theme-580 .kbtn.k-ac:active,
+    .theme-580 .kbtn.k-del.is-pressed,
+    .theme-580 .kbtn.k-ac.is-pressed {
+      box-shadow: 0 1px 0 #173482, inset 0 1px 1px rgba(0, 0, 0, 0.22) !important;
+    }
+    .theme-580 .key-labels {
+      min-height: 13.5px;
+      padding: 0 1px 2px;
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      gap: 2px;
+    }
+    .theme-580 .lbl-s { color: var(--lbl-shift); text-shadow: var(--lbl-shadow); }
+    .theme-580 .lbl-a { color: var(--lbl-alpha); text-shadow: var(--lbl-shadow); }
+    .theme-580 .lbl-b { color: var(--lbl-base);  text-shadow: var(--lbl-shadow); }
+    .theme-580 .key-grid-6 { gap: 5px 4.5px; margin-bottom: 8px; }
+    .theme-580 .key-grid-5 { gap: 6.5px 5.5px; }
+    .theme-580 .k-svg-580 { width: 24px; height: 17px; max-width: 82%; max-height: 78%; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .theme-580 .k-svg-580-wide { width: 32px; height: 17px; max-width: 88%; max-height: 78%; stroke: currentColor; fill: none; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; display: block; overflow: visible; flex-shrink: 0; }
+    .theme-580 .k-math-italic { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.08em; line-height: 1; }
+    .theme-580 .k-exp-580 { display: inline-flex; align-items: baseline; line-height: 1; font-weight: 800; }
+    .theme-580 .k-exp-580 sup { font-size: 0.62em; font-style: italic; font-family: "Georgia", "Times New Roman", serif; margin-left: 1px; line-height: 0; position: relative; top: -0.45em; }
+    .theme-580 .lbl-mix-svg { width: 17px; height: 10px; vertical-align: -1px; display: inline-block; stroke: currentColor; fill: none; }
 
     /* Brand Row Shared */
     .calc-brand-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; padding: 0 4px; }
@@ -500,8 +765,8 @@
       background-image: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.03) 100%);
     }
     .theme-580 .lcd-screen {
-      --lcd-0: #cdd6c7; --lcd-1: #96a490; --lcd-2: #4f5c4a; --lcd-3: #131a13;
-      background-image: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.05) 100%);
+      --lcd-0: #d3dfd0; --lcd-1: #96a490; --lcd-2: #4f5c4a; --lcd-3: #131a13;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.04) 100%);
     }
     .lcd-screen {
       --lcd-ink: var(--lcd-3);
@@ -1179,7 +1444,7 @@
       box-shadow: 0 3px 0 rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
     .kbtn.k-xs { font-size: 8.6px !important; letter-spacing: -0.02em; }
-    .kbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.65); }
+    .kbtn:active, .kbtn.is-pressed { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.65); }
     .kbtn:hover { filter: brightness(1.06); }
     .kbtn.is-active-mod { outline: 2px solid #facc15; filter: brightness(1.18); }
 
@@ -1248,14 +1513,21 @@
       }
       .calc-shell.theme-880 { border: 2px solid #b5b0ae; }
       .calc-shell.theme-880.is-plus { border: 2px solid #3f4146; }
-      .calc-shell.theme-580 { border: 2px solid #cfd5df; }
+      .calc-shell.theme-580 { border: 1.5px solid var(--shell-rim); border-radius: 20px 20px 24px 24px; }
 
       .calc-brand-row { margin-bottom: 3px; padding: 0 4px; }
       .theme-880 .brand-casio, .theme-580 .brand-casio { font-size: 14px; }
       .theme-880 .brand-model, .theme-580 .brand-model { font-size: 10.5px; margin-top: 1px; }
+      .theme-580 .solar-cell { width: 72px; height: 18px; }
+      .theme-580 .solar-caption { font-size: 6px; }
       .theme-880 .lcd-bezel { margin-bottom: 6px; padding: 6px 6px 17px; }
       .theme-880 .lcd-bezel::after { font-size: 8.5px; bottom: 3px; right: 9px; }
-      .theme-580 .lcd-bezel { margin-bottom: 6px; padding: 5px; }
+      .theme-580 .lcd-bezel { margin-bottom: 7px; padding: 7px 7px 8px; border-radius: 10px; }
+      .shell-swatches { padding: 2px 4px; gap: 3px; }
+      .swatch-btn { width: 13px; height: 13px; }
+      .size-quick-group { display: none; }
+      .metal-well { width: 31px; height: 31px; padding: 2.5px; }
+      .theme-580 .key-labels { min-height: 12.5px; font-size: 6.3px; }
       .lcd-screen { padding: calc(2 * var(--px)) calc(3.5 * var(--px)) calc(2 * var(--px)); }
 
       .nav-880 { margin-bottom: 5px; gap: 4px; }
@@ -1609,6 +1881,17 @@
         <button type="button" class="tb-btn" id="btn-toggle-default">☆ Mặc định</button>
       </div>
       <div class="topbar-right">
+        <div class="shell-swatches" role="group" aria-label="Chọn màu vỏ máy">
+          <button type="button" class="swatch-btn" data-shell-color="black" title="Vỏ Đen" aria-label="Vỏ Đen"></button>
+          <button type="button" class="swatch-btn" data-shell-color="white" title="Vỏ Trắng" aria-label="Vỏ Trắng"></button>
+          <button type="button" class="swatch-btn" data-shell-color="blue" title="Vỏ Xanh dương" aria-label="Vỏ Xanh dương"></button>
+          <button type="button" class="swatch-btn" data-shell-color="green" title="Vỏ Xanh lá" aria-label="Vỏ Xanh lá"></button>
+          <button type="button" class="swatch-btn" data-shell-color="pink" title="Vỏ Hồng" aria-label="Vỏ Hồng"></button>
+        </div>
+        <div class="size-quick-group" role="group" aria-label="Chỉnh kích thước máy">
+          <button type="button" class="tb-btn" id="btn-size-dec" title="Thu nhỏ máy tính" aria-label="Thu nhỏ máy tính">A−</button>
+          <button type="button" class="tb-btn" id="btn-size-inc" title="Phóng to máy tính" aria-label="Phóng to máy tính">A+</button>
+        </div>
         <button type="button" class="tb-btn mobile-only-btn" id="btn-mobile-drawer" title="Tools &amp; History">☰</button>
         <button type="button" class="tb-btn" id="btn-manual-round" title="Bấm để làm tròn kết quả">≈ <span class="tb-hide-sm" id="btn-manual-round-lbl">Làm tròn</span></button>
         <button type="button" class="tb-btn primary" id="btn-copy-result" title="Copy Result">📋 <span class="tb-hide-sm" data-i18n="copyRes">Sao chép</span></button>
@@ -1760,6 +2043,18 @@
           <button type="button" class="seg-btn" id="opt-size-medium" data-pref-size="medium" data-i18n="sizeMedium">Vừa</button>
           <button type="button" class="seg-btn" id="opt-size-large" data-pref-size="large" data-i18n="sizeLarge">Lớn</button>
           <button type="button" class="seg-btn" id="opt-size-xlarge" data-pref-size="xlarge" data-i18n="sizeXLarge">Rất lớn</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">Màu vỏ máy (Shell Color)</div>
+        <div class="setting-desc">Chọn màu vỏ máy tính (Đen, Trắng, Xanh dương, Xanh lá, Hồng) cho cả fx-580VN X và fx-880BTG.</div>
+        <div class="seg-group-5">
+          <button type="button" class="seg-btn" id="opt-shell-black" data-shell-color="black"><span class="seg-color-dot" style="background:#1c1f26;"></span>Đen</button>
+          <button type="button" class="seg-btn" id="opt-shell-white" data-shell-color="white"><span class="seg-color-dot" style="background:#eef2f7;"></span>Trắng</button>
+          <button type="button" class="seg-btn" id="opt-shell-blue" data-shell-color="blue"><span class="seg-color-dot" style="background:#2563eb;"></span>Xanh dương</button>
+          <button type="button" class="seg-btn" id="opt-shell-green" data-shell-color="green"><span class="seg-color-dot" style="background:#2b7a64;"></span>Xanh lá</button>
+          <button type="button" class="seg-btn" id="opt-shell-pink" data-shell-color="pink"><span class="seg-color-dot" style="background:#e5a0b8;"></span>Hồng</button>
         </div>
       </div>
 
@@ -6724,6 +7019,7 @@
   const prefs = {
     lang: storage.get('casio_suite_lang') === 'en' ? 'en' : 'vi',
     exitBehavior: storage.get('casio_suite_exit') === 'clear' ? 'clear' : 'keep',
+    shellColor: ['black', 'white', 'blue', 'green', 'pink'].includes(storage.get('casio_suite_shell_color')) ? storage.get('casio_suite_shell_color') : 'black',
     uiSize: ['compact', 'medium', 'large', 'xlarge'].includes(storage.get('casio_suite_size')) ? storage.get('casio_suite_size') : 'medium',
     uiFont: ['pixel', 'sans', 'mono', 'serif'].includes(storage.get('casio_suite_font')) ? storage.get('casio_suite_font') : 'pixel',
     fontScale: (() => {
@@ -6854,9 +7150,15 @@
   }
 
   function applyDisplayPrefs() {
+    document.documentElement.setAttribute('data-shell-color', prefs.shellColor || 'black');
     document.documentElement.setAttribute('data-ui-size', prefs.uiSize);
     document.documentElement.setAttribute('data-ui-font', prefs.uiFont);
     document.documentElement.style.setProperty('--user-font-scale', (prefs.fontScale / 100).toFixed(2));
+    document.querySelectorAll('button[data-shell-color]').forEach(el => {
+      const on = el.getAttribute('data-shell-color') === (prefs.shellColor || 'black');
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     ['compact', 'medium', 'large', 'xlarge'].forEach(s => {
       document.getElementById('opt-size-' + s)?.classList.toggle('active', prefs.uiSize === s);
     });
@@ -6925,22 +7227,60 @@
      MODULE 2: AUDIO & NUMBER / COMPLEX / FORMAT UTILITIES
      ========================================================================= */
   let audioCtx = null;
-  let soundOn = true;
+  let soundNoiseBuf = null;
+  let soundOn = storage.get('casio_suite_sound') !== '0';
+  function syncSoundButton() {
+    const sb = document.getElementById('btn-toggle-sound');
+    if (sb) {
+      sb.textContent = soundOn ? '🔊' : '🔇';
+      sb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    }
+  }
+  function flashKeyPress(rawKey) {
+    try {
+      const btn = document.querySelector(`#calc-shell [data-key="${rawKey}"]`);
+      if (!btn) return;
+      btn.classList.add('is-pressed');
+      if (btn._pressTimer) clearTimeout(btn._pressTimer);
+      btn._pressTimer = setTimeout(() => btn.classList.remove('is-pressed'), 95);
+    } catch (_) {}
+  }
   function playClick(freq = 680) {
-    try { if (navigator.vibrate) navigator.vibrate(15); } catch (_) {}
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
     if (!soundOn) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      // Short filtered noise burst for authentic plastic keycap snap
+      if (!soundNoiseBuf) {
+        const len = Math.floor(audioCtx.sampleRate * 0.018);
+        soundNoiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = soundNoiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = soundNoiseBuf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(freq > 620 ? 1900 : 1250, now);
+      bp.Q.setValueAtTime(2.2, now);
+      const ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.055, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+      noise.connect(bp); bp.connect(ng); ng.connect(audioCtx.destination);
+      noise.start(now); noise.stop(now + 0.019);
+      // Subtle damped body thump for distinct EXE / DEL / key pitch
       const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      g.gain.setValueAtTime(0.03, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.028);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * 0.52, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(120, freq * 0.24), now + 0.024);
+      g.gain.setValueAtTime(0.028, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
       osc.connect(g); g.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.03);
+      osc.start(now); osc.stop(now + 0.026);
     } catch (_) {}
   }
 
@@ -8455,53 +8795,63 @@
         <div class="key-wrap"><div class="key-labels"><span class="lbl-s">${s}</span><span class="lbl-a">${a}</span></div>
           <button type="button" class="kbtn ${c}" id="k-${k}" data-key="${k}">${l}</button></div>`).join('');
     } else {
-      // Authentic Casio fx-580VN X top cluster: 4 metallic silver round buttons + silver-black elliptical D-pad + OPTN/CALC/∫dx/x
+      // Authentic Casio fx-580VN X top cluster: 4 recessed metallic control buttons + elliptical sculpted D-pad + SVG function keycaps
+      const svg580Int = '<svg class="k-svg-580" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid meet"><path d="M9.5 16.5C8 16.5 8 15 9 11.5L11 5.5C11.8 3.2 13 3.2 13.6 3.5" stroke-width="1.65"/><rect x="13" y="1.5" width="4.5" height="4" rx="0.5" stroke-width="1.2"/><rect x="5" y="14.5" width="4.5" height="4" rx="0.5" stroke-width="1.2"/><rect x="15.2" y="6.8" width="7.2" height="6.8" rx="0.6" fill="currentColor" stroke="none"/></svg>';
+      const svg580Frac = '<svg class="k-svg-580" viewBox="0 0 26 22" preserveAspectRatio="xMidYMid meet"><rect x="9.5" y="1.8" width="7" height="5.8" rx="0.6" fill="currentColor" stroke="none"/><line x1="5" y1="11" x2="21" y2="11" stroke-width="1.9"/><rect x="9.5" y="14.2" width="7" height="5.8" rx="0.6" stroke-width="1.5"/></svg>';
+      const svg580Sqrt = '<svg class="k-svg-580" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid meet"><path d="M3 11.2h2.8l2.6 5.6 3.6-13h13" stroke-width="1.75"/><rect x="13.8" y="7.6" width="7.2" height="7.2" rx="0.6" fill="currentColor" stroke="none"/></svg>';
+      const svg580Pow = '<svg class="k-svg-580" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid meet"><text x="4.5" y="16" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="currentColor" stroke="none">x</text><rect x="14.5" y="2.2" width="6.5" height="6.5" rx="0.6" stroke-width="1.45"/></svg>';
+      const svg580Sq = '<svg class="k-svg-580" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid meet"><text x="5" y="16" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="currentColor" stroke="none">x</text><text x="14.8" y="9.5" font-size="8.8" font-weight="800" fill="currentColor" stroke="none">2</text></svg>';
+      const svg580Inv = '<svg class="k-svg-580" viewBox="0 0 28 20" preserveAspectRatio="xMidYMid meet"><text x="3.5" y="16" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="currentColor" stroke="none">x</text><text x="13.2" y="9.2" font-size="8.2" font-weight="800" fill="currentColor" stroke="none">−1</text></svg>';
+      const svg580LogB = '<svg class="k-svg-580-wide" viewBox="0 0 40 20" preserveAspectRatio="xMidYMid meet"><text x="1" y="14.5" font-size="10.8" font-weight="800" fill="currentColor" stroke="none">log</text><rect x="19.5" y="11.2" width="5.2" height="5.2" rx="0.5" fill="currentColor" stroke="none"/><rect x="27" y="5" width="7.8" height="9.8" rx="0.6" stroke-width="1.45"/></svg>';
+      const lbl580Mix = '<svg class="lbl-mix-svg" viewBox="0 0 20 12"><rect x="1" y="3.5" width="4.5" height="5" fill="currentColor" stroke="none"/><rect x="9.5" y="0.8" width="4.5" height="3.8" fill="currentColor" stroke="none"/><line x1="8" y1="6" x2="15.5" y2="6" stroke-width="1.2"/><rect x="9.5" y="7.5" width="4.5" height="3.8" stroke-width="1.1"/></svg>';
+      const lbl580NRoot = '<svg class="lbl-mix-svg" viewBox="0 0 20 12"><rect x="1" y="1" width="3.8" height="3.8" fill="currentColor" stroke="none"/><path d="M3 6.8h2l1.6 4.2L9.2 1.8H18" stroke-width="1.3"/><rect x="11" y="4.5" width="5" height="5" stroke-width="1.1"/></svg>';
+
       navCluster.className = 'nav-580';
       navCluster.innerHTML = `
         <div class="nav-580-side">
-          <div class="key-wrap"><div class="nav-580-metal-lbl" style="color:#fcd34d;">SHIFT</div>
-            <button type="button" class="kbtn k-580-metal" id="k-SHIFT" data-key="SHIFT" title="SHIFT">SHIFT</button></div>
-          <div class="key-wrap"><div class="nav-580-metal-lbl" style="color:#f472b6;">ALPHA</div>
-            <button type="button" class="kbtn k-580-metal" id="k-ALPHA" data-key="ALPHA" title="ALPHA">ALPHA</button></div>
-          <div class="key-wrap"><div class="key-labels"><span class="lbl-s">CONST</span><span></span></div>
-            <button type="button" class="kbtn k-nav" data-key="CATALOG">OPTN</button></div>
+          <div class="key-wrap"><div class="nav-580-metal-lbl is-shift">SHIFT</div>
+            <div class="metal-well"><button type="button" class="kbtn k-580-metal" id="k-SHIFT" data-key="SHIFT" title="SHIFT" aria-label="SHIFT">SHIFT</button></div></div>
+          <div class="key-wrap"><div class="nav-580-metal-lbl is-alpha">ALPHA</div>
+            <div class="metal-well"><button type="button" class="kbtn k-580-metal" id="k-ALPHA" data-key="ALPHA" title="ALPHA" aria-label="ALPHA">ALPHA</button></div></div>
+          <div class="key-wrap"><div class="key-labels"><span></span><span></span></div>
+            <button type="button" class="kbtn k-nav" data-key="CATALOG" title="OPTN">OPTN</button></div>
           <div class="key-wrap"><div class="key-labels"><span class="lbl-s">SOLVE</span><span class="lbl-a">=</span></div>
-            <button type="button" class="kbtn k-nav" data-key="TOOLS">CALC</button></div>
+            <button type="button" class="kbtn k-nav" data-key="TOOLS" title="CALC">CALC</button></div>
         </div>
         <div class="dpad">
-          <button type="button" class="dpad-btn dpad-up" data-key="UP" title="Up">▲</button>
-          <button type="button" class="dpad-btn dpad-down" data-key="DOWN" title="Down">▼</button>
-          <button type="button" class="dpad-btn dpad-left" data-key="LEFT" title="Left">◀</button>
-          <button type="button" class="dpad-btn dpad-right" data-key="RIGHT" title="Right">▶</button>
-          <button type="button" class="dpad-btn dpad-ok" data-key="OK" title="OK">OK</button>
+          <button type="button" class="dpad-btn dpad-up" data-key="UP" title="Up" aria-label="Lên">▲</button>
+          <button type="button" class="dpad-btn dpad-down" data-key="DOWN" title="Down" aria-label="Xuống">▼</button>
+          <button type="button" class="dpad-btn dpad-left" data-key="LEFT" title="Left" aria-label="Trái">◀</button>
+          <button type="button" class="dpad-btn dpad-right" data-key="RIGHT" title="Right" aria-label="Phải">▶</button>
+          <button type="button" class="dpad-btn dpad-ok" data-key="OK" title="OK" aria-label="OK">OK</button>
         </div>
         <div class="nav-580-side">
-          <div class="key-wrap"><div class="nav-580-metal-lbl"><span style="color:#f8fafc;">MENU</span> <span style="color:#fcd34d;">SETUP</span></div>
-            <button type="button" class="kbtn k-580-metal" data-key="HOME" title="MENU / SETUP">MENU</button></div>
-          <div class="key-wrap"><div class="nav-580-metal-lbl" style="color:#f8fafc;">ON</div>
-            <button type="button" class="kbtn k-580-metal" data-key="ON" title="ON">ON</button></div>
+          <div class="key-wrap"><div class="nav-580-metal-lbl is-brand">MENU <span class="lbl-s">SETUP</span></div>
+            <div class="metal-well"><button type="button" class="kbtn k-580-metal" data-key="HOME" title="MENU / SETUP" aria-label="MENU / SETUP">MENU</button></div></div>
+          <div class="key-wrap"><div class="nav-580-metal-lbl is-brand">ON</div>
+            <div class="metal-well"><button type="button" class="kbtn k-580-metal" data-key="ON" title="ON" aria-label="ON">ON</button></div></div>
           <div class="key-wrap"><div class="key-labels"><span class="lbl-s">d/dx</span><span class="lbl-a">:</span></div>
-            <button type="button" class="kbtn k-nav" data-key="INT">∫dx</button></div>
+            <button type="button" class="kbtn k-nav" data-key="INT" title="Tích phân">${svg580Int}</button></div>
           <div class="key-wrap"><div class="key-labels"><span class="lbl-s">Σ</span><span class="lbl-a">Π</span></div>
-            <button type="button" class="kbtn k-nav" data-key="VAR">x</button></div>
+            <button type="button" class="kbtn k-nav" data-key="VAR" title="Biến x"><span class="k-math-italic">x</span></button></div>
         </div>`;
 
-      // Authentic fx-580VN X 3x6 scientific rectangular grid (matches official photo!)
+      // Authentic fx-580VN X 3x6 scientific rectangular grid (100% matched SVG keycaps & SHIFT/ALPHA/Base-N labels)
       const fn580 = [
-        ['FRAC', '□/□', 'a b/c', '÷R', ''], ['SQRT', '√□', '∛□', '', ''],
-        ['SQ', 'x²', 'x³', 'DEC', ''], ['POW', 'x^□', 'ˣ√□', 'HEX', ''],
-        ['LOGB', 'log□', '10ˣ', 'BIN', ''], ['LN', 'ln', 'eˣ', 'OCT', ''],
+        ['FRAC', svg580Frac, lbl580Mix, '÷R', ''], ['SQRT', svg580Sqrt, '∛□', '(■)', ''],
+        ['SQ', svg580Sq, 'x³', 'DEC', ''], ['POW', svg580Pow, lbl580NRoot, 'HEX', ''],
+        ['LOGB', svg580LogB, '10ˣ', 'BIN', ''], ['LN', 'ln', 'eˣ', 'OCT', ''],
 
         ['NEG', '(−)', 'log', 'A', ''], ['DMS', '° ′ ″', 'FACT', 'B', ''],
-        ['INV', 'x⁻¹', 'x!', 'C', ''], ['SIN', 'sin', 'sin⁻¹', 'D', ''],
+        ['INV', svg580Inv, 'x!', 'C', ''], ['SIN', 'sin', 'sin⁻¹', 'D', ''],
         ['COS', 'cos', 'cos⁻¹', 'E', ''], ['TAN', 'tan', 'tan⁻¹', 'F', ''],
 
         ['STO', 'STO', 'RECALL', '', ''], ['ENG', 'ENG', '∠', 'i', ''],
-        ['LPAREN', '(', 'Abs', '', ''], ['RPAREN', ')', ',', 'x', ''],
-        ['FORMAT', 'S⇔D', 'a b/c', 'y', ''], ['MPLUS', 'M+', 'M−', 'M', '']
+        ['LPAREN', '(', 'Abs', 'x', ''], ['RPAREN', ')', ',', 'y', ''],
+        ['FORMAT', 'S⇔D', 'a b/c⇔d/c', 'z', ''], ['MPLUS', 'M+', 'M−', 'M', '']
       ];
       document.getElementById('fn-keypad').innerHTML = fn580.map(([k, l, s, a, c]) => {
-        const isBaseLbl = ['DEC','HEX','BIN','OCT'].includes(a);
+        const isBaseLbl = ['DEC','HEX','BIN','OCT','i'].includes(a);
         return `<div class="key-wrap"><div class="key-labels"><span class="lbl-s">${s}</span><span class="${isBaseLbl ? 'lbl-b' : 'lbl-a'}">${a}</span></div>
           <button type="button" class="kbtn k-fn ${c}" id="k-${k}" data-key="${k}">${l}</button></div>`;
       }).join('');
@@ -8509,13 +8859,13 @@
       // Authentic fx-580VN X 5x4 Big Rectangular Number Pad (all 20 keys identical large height, blue DEL/AC!)
       const num580 = [
         ['7', '7', 'CONST', '', 'k-num'], ['8', '8', 'CONV', '', 'k-num'], ['9', '9', 'RESET', '', 'k-num'],
-        ['DEL', 'DEL', 'INS', '', 'k-del'], ['AC', 'AC', 'OFF', '', 'k-ac'],
+        ['DEL', 'DEL', 'INS', 'UNDO', 'k-del'], ['AC', 'AC', 'OFF', '', 'k-ac'],
         ['4', '4', '', '', 'k-num'], ['5', '5', '', '', 'k-num'], ['6', '6', '', '', 'k-num'],
         ['MUL', '×', 'nPr', 'GCD', 'k-op'], ['DIV', '÷', 'nCr', 'LCM', 'k-op'],
         ['1', '1', '', '', 'k-num'], ['2', '2', '', '', 'k-num'], ['3', '3', '', '', 'k-num'],
-        ['ADD', '+', 'Pol', '', 'k-op'], ['SUB', '−', 'Rec', '', 'k-op'],
-        ['0', '0', 'Rnd', '', 'k-num'], ['DOT', '.', 'Ran#', '', 'k-num'], ['EXP', '×10ˣ', 'π', 'e', 'k-num'],
-        ['ANS', 'Ans', '%', '', 'k-op'], ['EXE', '=', '≈', '', 'k-exe']
+        ['ADD', '+', 'Pol', 'Int', 'k-op'], ['SUB', '−', 'Rec', 'Intg', 'k-op'],
+        ['0', '0', 'Rnd', '', 'k-num'], ['DOT', '.', 'Ran#', 'RanInt', 'k-num'], ['EXP', '<span class="k-exp-580">×10<sup>x</sup></span>', 'π', 'e', 'k-num'],
+        ['ANS', 'Ans', '%', 'PreAns', 'k-op'], ['EXE', '=', '≈', '', 'k-exe']
       ];
       document.getElementById('num-keypad').innerHTML = num580.map(([k, l, s, a, c]) => `
         <div class="key-wrap"><div class="key-labels"><span class="lbl-s">${s}</span><span class="lbl-a">${a}</span></div>
@@ -11187,6 +11537,7 @@
   }
 
   function handleKey(rawKey) {
+    flashKeyPress(rawKey);
     playClick(rawKey === 'EXE' || rawKey === 'OK' ? 520 : (rawKey === 'AC' || rawKey === 'DEL' ? 580 : 710));
     const key = rawKey === 'OK' ? 'EXE' : rawKey;
     const extModalEl = document.getElementById('ext-modal');
@@ -12403,6 +12754,33 @@
     if (prefLang) { setLanguage(prefLang.getAttribute('data-pref-lang')); return; }
     const prefExit = e.target.closest('[data-pref-exit]');
     if (prefExit) { setExitBehavior(prefExit.getAttribute('data-pref-exit')); return; }
+    const shellSwatch = e.target.closest('button[data-shell-color]');
+    if (shellSwatch) {
+      const c = shellSwatch.getAttribute('data-shell-color');
+      if (['black', 'white', 'blue', 'green', 'pink'].includes(c)) {
+        prefs.shellColor = c;
+        storage.set('casio_suite_shell_color', c);
+        applyDisplayPrefs();
+        const names = { black: 'Đen', white: 'Trắng', blue: 'Xanh dương', green: 'Xanh lá', pink: 'Hồng' };
+        showToast(prefs.lang === 'en' ? `Shell color: ${c}` : `Màu vỏ: ${names[c]}`);
+      }
+      return;
+    }
+    if (e.target.closest('#btn-size-dec') || e.target.closest('#btn-size-inc')) {
+      const order = ['compact', 'medium', 'large', 'xlarge'];
+      const curIdx = Math.max(0, order.indexOf(prefs.uiSize));
+      const nextIdx = e.target.closest('#btn-size-inc')
+        ? Math.min(order.length - 1, curIdx + 1)
+        : Math.max(0, curIdx - 1);
+      if (nextIdx !== curIdx) {
+        prefs.uiSize = order[nextIdx];
+        storage.set('casio_suite_size', prefs.uiSize);
+        applyDisplayPrefs();
+        const labels = { compact: 'Nhỏ', medium: 'Vừa', large: 'Lớn', xlarge: 'Rất lớn' };
+        showToast(prefs.lang === 'en' ? `Size: ${prefs.uiSize}` : `Kích thước: ${labels[prefs.uiSize]}`);
+      }
+      return;
+    }
     const prefSize = e.target.closest('[data-pref-size]');
     if (prefSize) {
       prefs.uiSize = prefSize.getAttribute('data-pref-size');
@@ -12587,7 +12965,13 @@
   document.getElementById('btn-close-prefs').addEventListener('click', () => document.getElementById('prefs-modal').classList.add('hidden'));
   document.getElementById('prefs-modal').addEventListener('click', (e) => { if (e.target.id === 'prefs-modal') e.target.classList.add('hidden'); });
   document.getElementById('btn-launcher-lang').addEventListener('click', () => setLanguage(prefs.lang === 'vi' ? 'en' : 'vi'));
-  document.getElementById('btn-toggle-sound').addEventListener('click', (e) => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔇'; });
+  document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    storage.set('casio_suite_sound', soundOn ? '1' : '0');
+    syncSoundButton();
+    if (soundOn) playClick(740);
+  });
+  syncSoundButton();
   document.getElementById('btn-copy-result').addEventListener('click', () => {
     const txt = state.lastDisp || '0';
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast(T('toastCopied')(txt))).catch(() => {});
