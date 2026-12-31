@@ -11,7 +11,8 @@ const ASSETS_TO_CACHE = [
   './modules/extended-tools.js',
   './modules/input-manager.js',
   './modules/mathprint-editor.js',
-  './modules/calc-features.js'
+  './modules/calc-features.js',
+  './modules/eq-ineq-ui.js'
 ];
 
 self.addEventListener('install', (event) => {
