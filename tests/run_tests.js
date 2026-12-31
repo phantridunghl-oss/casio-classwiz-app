@@ -253,7 +253,7 @@ test(40, 'Extended Tools', 'Graph intersections: cross, tangent, skip asymptote'
 const outPath = path.join(__dirname, 'test_results.json');
 fs.writeFileSync(outPath, JSON.stringify({
   timestamp: new Date().toISOString(),
-  version: 'v2.5.0',
+  version: 'v3.0.0',
   total: passed + failed,
   passed,
   failed,

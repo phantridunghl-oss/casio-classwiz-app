@@ -603,6 +603,21 @@
     .theme-880 .lcd-ind.on, .theme-880.is-plus .lcd-ind.on {
       border-radius: 1.5px;
     }
+    .theme-880 .ov-title {
+      background: color-mix(in srgb, var(--lcd-1) 42%, var(--lcd-0));
+      padding: calc(0.6 * var(--px)) calc(1.5 * var(--px));
+      border-radius: 1px;
+    }
+    .fmt-prev {
+      font-size: calc(4.8 * var(--px));
+      opacity: 0.82;
+      max-width: 44%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .ov-btn.list-row.focus .fmt-prev { opacity: 0.95; }
     .lcd-status {
       display: flex; align-items: center; justify-content: space-between;
       height: calc(9.5 * var(--px));
@@ -1510,7 +1525,7 @@
       </div>
 
       <div class="launcher-header">
-        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v2.5.0</span></div>
+        <div class="launcher-badge">Casio ClassWiz Web Suite • Offline Ready • <span class="app-ver-text">v3.0.0</span></div>
         <h1 class="launcher-title" data-i18n="chooseCalc">Chọn máy tính của bạn</h1>
         <p class="launcher-sub" data-i18n="chooseSub">Chọn máy để bắt đầu. Lần sau mở ứng dụng sẽ tự động vào thẳng máy bạn đã chọn hoặc máy mặc định.</p>
       </div>
@@ -1803,7 +1818,7 @@
       <div class="setting-row" style="margin-bottom:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div class="setting-label" data-i18n="versionLabel" style="margin-bottom:0;">Phiên bản ứng dụng</div>
-          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v2.5.0</span>
+          <span class="app-ver-badge" style="display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">v3.0.0</span>
         </div>
         <div class="setting-desc" data-i18n="versionDesc" style="margin-top:5px;margin-bottom:0;">Casio ClassWiz Web Suite (fx-880BTG • 880BTG Plus • fx-580VN X) — Offline PWA.</div>
       </div>
@@ -5927,6 +5942,253 @@
   if (root) root.CasioAdvancedModes = CasioAdvancedModes;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
   </script>
+  <script data-module="classwiz-880.js">
+(function (root) {
+  'use strict';
+
+  function formatDMS(val) {
+    if (typeof val !== 'number' || !Number.isFinite(val)) return null;
+    const neg = val < 0;
+    const abs = Math.abs(val);
+    let totalSec = Math.round(abs * 3600 * 100) / 100;
+    let deg = Math.floor(totalSec / 3600);
+    let rem = totalSec - deg * 3600;
+    let min = Math.floor(rem / 60);
+    let sec = Math.round((rem - min * 60) * 100) / 100;
+    if (sec >= 60) { sec -= 60; min += 1; }
+    if (min >= 60) { min -= 60; deg += 1; }
+    const secStr = sec.toFixed(2).replace(/\.?0+$/, '');
+    const sgn = neg && (deg > 0 || min > 0 || sec > 0) ? '−' : '';
+    return `${sgn}${deg}°${min}′${secStr}″`;
+  }
+
+  function formatEng(val, fmtNumFn) {
+    if (typeof val !== 'number' || !Number.isFinite(val) || val === 0) return null;
+    const fmt = typeof fmtNumFn === 'function' ? fmtNumFn : String;
+    const exp = Math.floor(Math.log10(Math.abs(val)) / 3) * 3;
+    const rawM = val / Math.pow(10, exp);
+    const m = Number(rawM.toPrecision(10));
+    const mStr = fmt(m);
+    const expStr = String(exp).replace(/-/g, '−');
+    return `${mStr}×10^${expStr}`.replace(/-/g, '−');
+  }
+
+  function shortPreview(str) {
+    const s = String(str ?? '').trim();
+    if (!s || s.length > 14) return '';
+    return s;
+  }
+
+  function buildFormatMenu880(opts) {
+    const {
+      rawVal = null,
+      cycles = [],
+      lang = 'vi',
+      isPlus = false,
+      factorPrimeFn = null,
+      fmtNumFn = null
+    } = opts || {};
+    const vi = lang !== 'en';
+    const fmt = typeof fmtNumFn === 'function' ? fmtNumFn : (v) => String(v);
+    const list = [];
+    const seen = new Set();
+
+    const add = (item) => {
+      if (!item || seen.has(item.id)) return;
+      seen.add(item.id);
+      list.push(item);
+    };
+
+    const hasFinite = typeof rawVal === 'number' && Number.isFinite(rawVal);
+    const stdCycle = Array.isArray(cycles) && cycles.length > 0 ? cycles[0] : null;
+    const decCycle = Array.isArray(cycles) ? cycles.find(c => c && c.label === 'Dec') : null;
+    const mixCycle = Array.isArray(cycles) ? cycles.find(c => c && c.label === 'a b/c') : null;
+    const recCycle = Array.isArray(cycles) ? cycles.find(c => c && c.label === '0.(a)') : null;
+    const impCycle = Array.isArray(cycles)
+      ? cycles.find(c => c && (c.label === 'd/c' || c.label === 'a/b' || (c.label === 'Std' && String(c.text || '').includes('/'))))
+      : null;
+
+    if (stdCycle) {
+      add({
+        id: 'std',
+        label: vi ? 'Chuẩn' : 'Standard',
+        preview: shortPreview(stdCycle.text),
+        text: stdCycle.text,
+        html: stdCycle.html || null,
+        exact: Boolean(stdCycle.exact),
+        hint: stdCycle.exact ? 'EXACT' : ''
+      });
+    } else if (hasFinite) {
+      const t = fmt(rawVal);
+      add({
+        id: 'std',
+        label: vi ? 'Chuẩn' : 'Standard',
+        preview: shortPreview(t),
+        text: t,
+        html: null,
+        exact: false,
+        hint: ''
+      });
+    }
+
+    if (decCycle) {
+      add({
+        id: 'dec',
+        label: vi ? 'Thập phân' : 'Decimal',
+        preview: shortPreview(decCycle.text),
+        text: decCycle.text,
+        html: decCycle.html || null,
+        exact: false,
+        hint: ''
+      });
+    } else if (hasFinite) {
+      const t = fmt(rawVal);
+      add({
+        id: 'dec',
+        label: vi ? 'Thập phân' : 'Decimal',
+        preview: shortPreview(t),
+        text: t,
+        html: null,
+        exact: false,
+        hint: ''
+      });
+    }
+
+    if (impCycle && (!stdCycle || impCycle.text !== stdCycle.text || mixCycle)) {
+      add({
+        id: 'imp',
+        label: vi ? 'Phân số' : 'Improper Frac',
+        preview: shortPreview(impCycle.text),
+        text: impCycle.text,
+        html: impCycle.html || null,
+        exact: Boolean(impCycle.exact !== false),
+        hint: 'EXACT'
+      });
+    }
+
+    if (mixCycle) {
+      add({
+        id: 'mix',
+        label: vi ? 'Hỗn số' : 'Mixed Frac',
+        preview: shortPreview(mixCycle.text),
+        text: mixCycle.text,
+        html: mixCycle.html || null,
+        exact: Boolean(mixCycle.exact !== false),
+        hint: 'EXACT'
+      });
+    }
+
+    if (hasFinite && Number.isSafeInteger(rawVal) && Math.abs(rawVal) >= 2 && typeof factorPrimeFn === 'function') {
+      const fRes = factorPrimeFn(rawVal);
+      const fStr = typeof fRes === 'string' ? fRes : (fRes && fRes.ok && fRes.text ? fRes.text : null);
+      const fHtml = (fRes && typeof fRes === 'object' && fRes.html) ? fRes.html : null;
+      if (fStr) {
+        add({
+          id: 'fact',
+          label: vi ? 'Thừa số nguyên tố' : 'Prime Factor',
+          preview: shortPreview(fStr),
+          text: fStr,
+          html: fHtml,
+          exact: true,
+          hint: 'FACT'
+        });
+      }
+    }
+
+    if (hasFinite) {
+      const dmsStr = formatDMS(rawVal);
+      if (dmsStr) {
+        add({
+          id: 'dms',
+          label: vi ? 'Độ/Phút/Giây' : 'Sexagesimal',
+          preview: shortPreview(dmsStr),
+          text: dmsStr,
+          html: null,
+          exact: false,
+          hint: '°′″'
+        });
+      }
+    }
+
+    if (hasFinite && rawVal !== 0) {
+      const engStr = formatEng(rawVal, fmt);
+      if (engStr) {
+        add({
+          id: 'eng',
+          label: vi ? 'Ký hiệu kỹ thuật' : 'ENG Notation',
+          preview: shortPreview(engStr),
+          text: engStr,
+          html: null,
+          exact: false,
+          hint: 'ENG'
+        });
+      }
+    }
+
+    if (recCycle) {
+      add({
+        id: 'rec',
+        label: vi ? 'Số thập phân TH' : 'Recurring Dec',
+        preview: shortPreview(recCycle.text),
+        text: recCycle.text,
+        html: recCycle.html || null,
+        exact: false,
+        hint: ''
+      });
+    }
+
+    return list;
+  }
+
+  function buildToolsMenu880(opts) {
+    const {
+      app = 'calc',
+      model = 'fx880',
+      lang = 'vi',
+      labels = {}
+    } = opts || {};
+    const vi = lang !== 'en';
+    const rawItems = [];
+
+    if (model === 'fx880') {
+      if (app === 'cmplx') {
+        rawItems.push(['cmplx_toggle', 'a+bi ⇔ r∠θ']);
+      }
+      rawItems.push(['calc_open', vi ? 'Tính giá trị (CALC)' : 'Calculate (CALC)']);
+      rawItems.push(['ins:=', '= (Equation)']);
+      rawItems.push(['open_conv', labels.conv || (vi ? 'Đổi đơn vị' : 'Unit Conversions')]);
+      rawItems.push(['open_const', labels.consts || (vi ? 'Hằng số khoa học' : 'Sci Constants')]);
+      rawItems.push(['open_cat', labels.catalog || 'CATALOG']);
+    } else {
+      rawItems.push(['solve_open', vi ? 'Giải PT (SOLVE)' : 'Equation Solver (SOLVE)']);
+      rawItems.push(['calc_open', vi ? 'Tính giá trị (CALC)' : 'Calculate (CALC)']);
+      rawItems.push(['ins:=', '= (Equation)']);
+      rawItems.push(['run_fact', vi ? 'Thừa số NT (FACT)' : 'Prime Factor (FACT)']);
+      rawItems.push(['cmplx_toggle', 'a+bi ⇔ r∠θ']);
+      rawItems.push(['app:matrix', labels.matrix || (vi ? 'Ma trận' : 'Matrix')]);
+      rawItems.push(['app:vector', labels.vector || (vi ? 'Vectơ' : 'Vector')]);
+      rawItems.push(['open_conv', labels.conv || (vi ? 'Đổi đơn vị' : 'Unit Conversions')]);
+      rawItems.push(['open_const', labels.consts || (vi ? 'Hằng số khoa học' : 'Sci Constants')]);
+      rawItems.push(['open_cat', labels.catalog || 'CATALOG']);
+    }
+
+    return rawItems.map(([act, lbl], idx) => {
+      const keyNum = idx < 9 ? idx + 1 : 0;
+      return [act, `${keyNum}: ${lbl}`];
+    });
+  }
+
+  const Casio880UI = {
+    formatDMS,
+    formatEng,
+    buildFormatMenu880,
+    buildToolsMenu880
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = Casio880UI;
+  if (root) root.Casio880UI = Casio880UI;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+  </script>
   <script>
 (function () {
   'use strict';
@@ -5934,7 +6196,7 @@
   /* =========================================================================
      MODULE 1: I18N (VN / EN), STORAGE & PREFERENCES (KEEP / CLEAR ON EXIT)
      ========================================================================= */
-  const APP_VERSION = 'v2.5.0';
+  const APP_VERSION = 'v3.0.0';
 
   const storage = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -7999,7 +8261,7 @@
     ptZ: 26,
     plusAtomicTable: true,
 
-    setupPage: 0, fracFmt: 'dc', cmplxFmt: 'rect', statFreq: false, eqCmplx: true,
+    setupPage: 0, fracFmt: 'dc', cmplxFmt: 'rect', statFreq: false, eqCmplx: true, formatItems: [],
     tblMode: 'fg', recDec: true, decMark: '.', digitSep: false, lcdContrast: 100,
     eqCat: 'sim', eqType: 'poly2', eqFields: [], eqStep: 0, eqResults: [], eqResDec: false, solverExpr: 'x^2-5*x+6=0',
     ineqDeg: 2, ineqOp: '>', ineqCoeffs: ['1', '-5', '6', '0', '0'], ineqCur: 0, ineqOut: '', ineqResObj: null, ineqResDec: false,
@@ -8955,6 +9217,7 @@
           type: 'nav',
           items: [
             ['sys_lang', (vi ? 'Ngôn ngữ: Tiếng Việt' : 'Language: English'), '🌐'],
+            ['set_nav:settings_contrast', vi ? 'Sáng/tối Mhình' : 'Contrast', '◐'],
             ['snd:toggle', `${L.sound}: ${soundOn ? (vi ? 'Bật' : 'On') : (vi ? 'Tắt' : 'Off')}`, '♪'],
             ['sys_ver', `${vi ? 'Phiên bản' : 'Version'}: ${APP_VERSION}`, 'ⓘ']
           ]
@@ -9224,32 +9487,18 @@
         <div class="ov-title"><span>${L.conv}</span><span>Ans=${formatNum(typeof state.lastRaw === 'number' ? state.lastRaw : 0)}</span></div>
         <div class="ov-list">${CONV_LIST.map(([l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="conv:${i}"><span>${i + 1}: ${l}</span><span>▸</span></button>`).join('')}</div>`;
     }
+    if (state.overlay === 'format_menu') {
+      const vi = prefs.lang === 'vi';
+      const items = state.formatItems || [];
+      return `
+        <div class="ov-title"><span>${vi ? 'Định dạng' : 'FORMAT'}</span><span>▲▼+OK</span></div>
+        <div class="ov-list">${items.map((it, i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="fmt880_pick:${i}"><span>${i + 1}: ${escapeHtml(it.label)}</span><span class="fmt-prev">${escapeHtml(it.preview || '▸')}</span></button>`).join('')}</div>`;
+    }
     if (state.overlay === 'tools') {
-      if (state.model === 'fx880') {
-        const stdTools = [
-          ['ins:=', '1: = (Equation)'],
-          ['open_conv', `2: ${L.conv}`],
-          ['open_const', `3: ${L.consts}`],
-          ['open_cat', `4: ${L.catalog}`]
-        ];
-        return `
-          <div class="ov-title"><span>${L.tools}</span><span>${L.back}</span></div>
-          <div class="ov-list">${stdTools.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
-      }
-      const plusTools = [
-        ['open_solver', `1: ${L.solverEq}`],
-        ['ins:=', '2: = (Equation)'],
-        ['run_fact', '3: FACT (Prime)'],
-        ['cmplx_toggle', '4: a+bi ⇔ r∠θ'],
-        ['app:matrix', `5: ${T('apps').matrix[0]}`],
-        ['app:vector', `6: ${T('apps').vector[0]}`],
-        ['open_conv', `7: ${L.conv}`],
-        ['open_const', `8: ${L.consts}`],
-        ['open_cat', `9: ${L.catalog}`]
-      ];
+      const tItems = getToolsList880();
       return `
         <div class="ov-title"><span>${is880 ? L.tools : 'CALC / ' + L.tools}</span><span>${L.back}</span></div>
-        <div class="ov-list">${plusTools.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
+        <div class="ov-list">${tItems.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${escapeHtml(l)}</span><span>▸</span></button>`).join('')}</div>`;
     }
     if (state.overlay === 'eq_sel') {
       const items = is880
@@ -9999,8 +10248,33 @@
       ['consts', L.catConst],
       ['conv', L.catConv]
     ];
-    if (state.model === 'fx880') cats.push(['atomic', L.catAtomic]);
+    if (is880Family()) cats.push(['atomic', L.catAtomic]);
     return cats;
+  }
+
+  function getToolsList880() {
+    const L = T('lcd');
+    if (window.Casio880UI) {
+      return window.Casio880UI.buildToolsMenu880({
+        app: state.app,
+        model: state.model,
+        lang: prefs.lang,
+        labels: {
+          conv: L.conv,
+          consts: L.consts,
+          catalog: L.catalog,
+          matrix: T('apps').matrix[0],
+          vector: T('apps').vector[0]
+        }
+      });
+    }
+    return [
+      ['calc_open', '1: CALC'],
+      ['ins:=', '2: = (Equation)'],
+      ['open_conv', `3: ${L.conv}`],
+      ['open_const', `4: ${L.consts}`],
+      ['open_cat', `5: ${L.catalog}`]
+    ];
   }
 
   function getCatalogSubItems880(catId) {
@@ -10574,6 +10848,20 @@
       if (el) { const wDisp = formatSecNum(el.w, 'chem'); const wRaw = wDisp.replace('−', '-'); insertStr(wRaw); state.hint = `${el.z} ${el.sym} = ${wDisp}`; }
       render();
     }
+    else if (act.startsWith('fmt880_pick:')) {
+      const idx = parseInt(act.slice(12), 10) || 0;
+      const item = (state.formatItems || [])[idx];
+      state.overlay = 'none';
+      if (item) {
+        state.lastDisp = item.text;
+        state.lastHtml = item.html || null;
+        state.hint = item.hint || (item.exact ? 'EXACT' : '');
+      }
+      clearMods();
+      render();
+    }
+    else if (act === 'calc_open') { state.overlay = 'none'; startCalcFlow(); }
+    else if (act === 'solve_open') { state.overlay = 'none'; startSolveFlow(); }
     else if (act === 'open_solver') { state.overlay = 'solver'; state.eqResults = []; render(); }
     else if (act === 'open_eq') { state.overlay = 'eq_sel'; state.ovIdx = 0; render(); }
     else if (act === 'eq_back_in') { state.overlay = 'eq_in'; state.eqStep = 0; state.freshField = true; state.editingField = false; render(); }
@@ -10922,7 +11210,10 @@
     if (key === 'SETTINGS') { state.overlay = 'settings'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'CONV_OPEN') { state.overlay = 'conv'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'BACK') {
-      if (['settings_io', 'settings_ang', 'settings_fmt', 'settings_eng', 'settings_frac', 'settings_cmplx', 'settings_stat', 'settings_eq', 'settings_tbl', 'settings_rec', 'settings_dec', 'settings_sep', 'settings_lang', 'settings_contrast'].includes(state.overlay)) {
+      if (state.overlay === 'settings_contrast') {
+        state.overlay = is880Family() ? 'settings_sys' : 'settings'; state.ovIdx = 0; clearMods(); render(); return;
+      }
+      if (['settings_io', 'settings_ang', 'settings_fmt', 'settings_eng', 'settings_frac', 'settings_cmplx', 'settings_stat', 'settings_eq', 'settings_tbl', 'settings_rec', 'settings_dec', 'settings_sep', 'settings_lang'].includes(state.overlay)) {
         state.overlay = is880Family() ? 'settings_calc' : 'settings'; state.ovIdx = 0; clearMods(); render(); return;
       }
       if (['settings_calc', 'settings_sys', 'settings_reset', 'settings_start'].includes(state.overlay)) {
@@ -10947,6 +11238,7 @@
       else if (state.overlay === 'mathbox_res') { state.overlay = 'mathbox_cfg'; state.ovIdx = 0; }
       else if (['mathbox_cfg', 'mathbox_line', 'mathbox_circle'].includes(state.overlay)) { state.overlay = 'mathbox'; state.ovIdx = 0; }
       else if (['geo_tri', 'geo_circle'].includes(state.overlay)) { state.overlay = 'geometry'; state.ovIdx = 0; }
+      else if (['format_menu', 'calc_prompt', 'calc_res', 'solve_prompt', 'solve_res', 'recall_table'].includes(state.overlay)) { state.overlay = 'none'; }
       else if (state.overlay !== 'none') state.overlay = 'none';
       clearMods(); render(); return;
     }
@@ -11222,14 +11514,23 @@
         render(); return;
       }
       if (state.overlay === 'verify' && key === 'EXE') { runVerifyCalc(); return; }
+      if (state.overlay === 'format_menu') {
+        const items = state.formatItems || [];
+        const n = items.length;
+        if (!n) { state.overlay = 'none'; render(); return; }
+        if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % n;
+        else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + n - 1) % n;
+        else if (key === 'EXE') { runOverlayAction('fmt880_pick:' + state.ovIdx); return; }
+        else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= n) { runOverlayAction('fmt880_pick:' + (parseInt(key, 10) - 1)); return; }
+        render(); return;
+      }
       if (state.overlay === 'tools') {
-        const acts = state.model === 'fx880'
-          ? ['ins:=', 'open_conv', 'open_const', 'open_cat']
-          : ['open_solver', 'ins:=', 'run_fact', 'cmplx_toggle', 'app:matrix', 'app:vector', 'open_conv', 'open_const', 'open_cat'];
+        const acts = getToolsList880().map(it => it[0]);
         if (key === 'DOWN' || key === 'RIGHT') state.ovIdx = (state.ovIdx + 1) % acts.length;
         else if (key === 'UP' || key === 'LEFT') state.ovIdx = (state.ovIdx + acts.length - 1) % acts.length;
         else if (key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
         else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= acts.length) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
+        else if (key === '0' && acts.length >= 10) { runOverlayAction(acts[9]); return; }
         render(); return;
       }
       if (state.overlay === 'settings_start') {
@@ -11277,7 +11578,7 @@
           settings_dec: ['decmark:.', 'decmark:,'],
           settings_sep: ['digitsep:on', 'digitsep:off'],
           settings_lang: ['langset:vi', 'langset:en'],
-          settings_sys: ['sys_lang', 'snd:toggle', 'sys_ver'],
+          settings_sys: ['sys_lang', 'set_nav:settings_contrast', 'snd:toggle', 'sys_ver'],
           settings_reset: ['rst:settings', 'rst:vars', 'rst:all']
         };
         const acts = map[state.overlay] || [];
@@ -11823,7 +12124,36 @@
       clearMods(); render(); return;
     }
     if (key === 'FORMAT' && !state.alpha) {
-      if (state.shift && is880Family()) { state.shift = false; handleKey('ENG'); return; }
+      if (is880Family()) {
+        if (state.shift) {
+          if (state.cycles.length > 1) {
+            const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+            if (decIdx !== -1) state.cycleIdx = state.cycleIdx === 0 ? decIdx : 0;
+            else state.cycleIdx = (state.cycleIdx + 1) % state.cycles.length;
+            const c = state.cycles[state.cycleIdx];
+            state.lastDisp = c.text; state.lastHtml = c.html; state.hint = c.exact ? 'EXACT' : '';
+          } else showToast(T('toastNoOtherFmt'));
+          clearMods(); render(); return;
+        }
+        if (window.Casio880UI) {
+          const items = window.Casio880UI.buildFormatMenu880({
+            rawVal: state.lastRaw,
+            cycles: state.cycles,
+            lang: prefs.lang,
+            isPlus: is880Plus(),
+            factorPrimeFn: window.CasioCalcFeatures ? window.CasioCalcFeatures.factorPrime : null,
+            fmtNumFn: (v) => formatNum(v, state.fmt)
+          });
+          if (items.length > 0) {
+            state.formatItems = items;
+            state.overlay = 'format_menu';
+            state.ovIdx = 0;
+            clearMods(); render(); return;
+          }
+        }
+        showToast(T('toastNoOtherFmt'));
+        clearMods(); render(); return;
+      }
       if (state.shift && !is880Family()) {
         const mixIdx = state.cycles.findIndex(c => c.label === 'a b/c');
         if (mixIdx !== -1) {
@@ -11835,7 +12165,7 @@
       if (state.cycles.length > 1) {
         const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
         const recIdx = state.recDec !== false ? state.cycles.findIndex(c => c.label === '0.(a)') : -1;
-        if (!is880Family() && decIdx !== -1) {
+        if (decIdx !== -1) {
           if (state.cycleIdx === 0) state.cycleIdx = decIdx;
           else if (state.cycleIdx === decIdx && recIdx !== -1) state.cycleIdx = recIdx;
           else state.cycleIdx = 0;
@@ -11849,14 +12179,13 @@
 
     if (key === 'EXE') {
       if (!state.expr.trim()) return;
-      // Equation expression containing '=' => solve via Newton-Raphson Solver
+      const wantApprox = state.shift;
+      // Equation expression containing '=' => solve via authentic in-LCD SOLVE prompt
       if (state.expr.includes('=')) {
         if (state.model === 'fx880') {
           state.overlay = 'eq_sel'; state.ovIdx = 0; clearMods(); render(); return;
         }
-        state.solverExpr = state.expr;
-        state.overlay = 'solver'; clearMods();
-        runOverlayAction('run_solver');
+        startSolveFlow();
         return;
       }
       try {
@@ -11867,6 +12196,16 @@
           }
         }
         evalAndStoreResult(state.expr, true);
+        if (wantApprox && state.cycles.length > 1) {
+          const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+          if (decIdx !== -1) {
+            state.cycleIdx = decIdx;
+            const c = state.cycles[decIdx];
+            state.lastDisp = c.text;
+            state.lastHtml = c.html;
+            state.hint = '≈';
+          }
+        }
       } catch (e) {
         if (window.CasioMathPrintEditor) {
           state.errorState = window.CasioMathPrintEditor.diagnoseError(state.expr, e && e.message, { isComplex: state.app === 'cmplx' });

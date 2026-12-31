@@ -1,4 +1,4 @@
-const CACHE_NAME = 'casio-classwiz-v2.5.0';
+const CACHE_NAME = 'casio-classwiz-v3.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const ASSETS_TO_CACHE = [
   './modules/mathprint-editor.js',
   './modules/calc-features.js',
   './modules/eq-ineq-ui.js',
-  './modules/advanced-modes.js'
+  './modules/advanced-modes.js',
+  './modules/classwiz-880.js'
 ];
 
 self.addEventListener('install', (event) => {
