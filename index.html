@@ -864,8 +864,8 @@
     }
     .ov-title {
       position: sticky; top: 0; z-index: 3; background: var(--lcd-0);
-      font-weight: 800; font-size: calc(5.8 * var(--px)); border-bottom: 1px solid var(--lcd-2);
-      padding: 0 0 calc(1.2 * var(--px)); margin-bottom: calc(1.8 * var(--px)); display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--px));
+      font-weight: 800; font-size: calc(5.2 * var(--px)); line-height: 1.08; border-bottom: 1px solid var(--lcd-2);
+      padding: 0 0 calc(0.7 * var(--px)); margin-bottom: calc(0.9 * var(--px)); display: flex; justify-content: space-between; align-items: center; gap: calc(3 * var(--px));
     }
     .lcd-svg {
       width: calc(8.6 * var(--px)); height: calc(8.6 * var(--px)); display: inline-block; vertical-align: middle;
@@ -876,7 +876,7 @@
     .ov-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(2 * var(--px)); }
     .ov-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(2 * var(--px)); }
     .ov-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(2 * var(--px)); }
-    .ov-list { display: flex; flex-direction: column; gap: calc(1.2 * var(--px)); }
+    .ov-list { display: flex; flex-direction: column; gap: calc(0.5 * var(--px)); }
     .ov-btn {
       appearance: none; border: 1px solid color-mix(in srgb, var(--lcd-2) 50%, transparent); background: color-mix(in srgb, var(--lcd-3) 5%, transparent);
       color: var(--lcd-3); border-radius: 2px; padding: calc(1.4 * var(--px)) calc(2.8 * var(--px)); font-size: calc(5.5 * var(--px) * var(--user-font-scale, 1)); font-weight: 700;
@@ -884,7 +884,7 @@
     }
     .ov-btn.list-row {
       display: flex; align-items: center; justify-content: space-between;
-      border-radius: 1.5px; padding: calc(1.8 * var(--px)) calc(3 * var(--px)); font-size: calc(5.6 * var(--px) * var(--user-font-scale, 1)); border: 1px solid transparent;
+      border-radius: 1.5px; padding: calc(0.65 * var(--px)) calc(2.2 * var(--px)); font-size: calc(4.8 * var(--px) * var(--user-font-scale, 1)); line-height: 1.05; border: 1px solid transparent;
       border-bottom: 1px solid color-mix(in srgb, var(--lcd-2) 32%, transparent); background: transparent;
     }
     .ov-btn.list-row.focus, .ov-btn.list-row.active {
@@ -964,6 +964,61 @@
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
     }
     .ineq-expr { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: calc(1.2 * var(--px)); }
+    .lcd-overlay .casio-active-field {
+      background-color: var(--lcd-3) !important;
+      color: var(--lcd-0) !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-bottom-color: var(--lcd-3) !important;
+    }
+    .tbl-step-wrap {
+      display: flex; flex-direction: column; justify-content: space-between;
+      height: 100%; min-height: 0; overflow: hidden; gap: calc(0.5 * var(--px));
+    }
+    .tbl-expr-line {
+      flex: 1 1 auto; display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap;
+      font-size: calc(8.6 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; line-height: 1.18;
+      padding: calc(1.5 * var(--px)) calc(1 * var(--px)); overflow: auto; scrollbar-width: none;
+    }
+    .tbl-range-row {
+      display: flex; align-items: center; justify-content: space-between; gap: calc(2.5 * var(--px));
+      padding: calc(0.45 * var(--px)) calc(2.0 * var(--px));
+      font-size: calc(5.3 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; line-height: 1.04;
+      border-bottom: 1px solid color-mix(in srgb, var(--lcd-2) 32%, transparent);
+      cursor: pointer; border-radius: 1px;
+    }
+    .tbl-range-row.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .tbl-range-row .eq-edit-caret { background: var(--lcd-0); height: calc(5.8 * var(--px)); }
+    .tbl-grid-wrap { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    .tbl-grid { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: calc(5.1 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; line-height: 1.05; }
+    .tbl-grid th, .tbl-grid td {
+      border: 1px solid var(--lcd-2); padding: calc(0.55 * var(--px)) calc(1.2 * var(--px));
+      text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tbl-grid th { background: color-mix(in srgb, var(--lcd-3) 14%, transparent); text-align: center; font-size: calc(4.9 * var(--px)); }
+    .tbl-grid th.tbl-rn { width: calc(11 * var(--px)); }
+    .tbl-grid td.tbl-cell { cursor: pointer; }
+    .tbl-grid td.tbl-cell.focus { background: var(--lcd-3); color: var(--lcd-0); }
+    .tbl-foot-bar {
+      flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: calc(2 * var(--px));
+      border-top: 1px solid var(--lcd-2); padding-top: calc(0.5 * var(--px));
+      font-size: calc(4.9 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; line-height: 1.08;
+    }
+    .tbl-foot-bar .ov-btn {
+      padding: calc(0.45 * var(--px)) calc(1.8 * var(--px));
+      font-size: calc(4.6 * var(--px) * var(--user-font-scale, 1));
+      line-height: 1.05;
+    }
+    .tbl-foot-val { font-size: calc(5.6 * var(--px)); font-weight: 900; margin-left: auto; }
+    .stat-res-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: calc(0.5 * var(--px)) calc(2.5 * var(--px));
+      font-size: calc(5.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; line-height: 1.2;
+      margin-top: calc(1 * var(--px));
+    }
+    .stat-kv { display: flex; justify-content: space-between; border-bottom: 1px dotted color-mix(in srgb, var(--lcd-2) 45%, transparent); }
+    .contrast-bar { height: calc(5 * var(--px)); border: 1px solid var(--lcd-3); background: var(--lcd-0); margin: calc(3 * var(--px)) 0; }
+    .contrast-fill { height: 100%; background: var(--lcd-3); }
     .ov-btn.focus, .ov-btn.active { background: var(--lcd-3); color: var(--lcd-0); border-color: var(--lcd-3); }
     .ov-input {
       appearance: none;
@@ -5665,6 +5720,213 @@
   if (root) root.CasioEqIneqUI = CasioEqIneqUI;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
   </script>
+  <script data-module="advanced-modes.js">
+/* =============================================================================
+   MODULE: CasioAdvancedModes (Table MENU 8, Base-N Bitwise/Convert, Complex
+   Helpers, Statistics 1-Var Full Summary & 4-Page fx-580VN X SETUP Schema)
+   Works in both Browser (globalThis.CasioAdvancedModes) and Node.js
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  function defaultFmtNum(n) {
+    if (typeof n !== 'number' || !Number.isFinite(n)) return 'ERR';
+    if (Math.abs(n) < 1e-12) return '0';
+    return String(Number(n.toPrecision(10))).replace('-', '−');
+  }
+
+  /* 1. TABLE MODE (MENU 8) */
+  function buildTableRows(fExpr, gExpr, start, end, step, evalFn, formatNumFn = defaultFmtNum) {
+    const s = Number(start), e = Number(end), st = Number(step);
+    if (!Number.isFinite(s) || !Number.isFinite(e) || !Number.isFinite(st)) {
+      throw new Error('Range ERROR');
+    }
+    if (st <= 0) throw new Error('Step ERROR');
+    if (e < s) throw new Error('Range ERROR');
+    const count = Math.floor((e - s) / st + 1e-9);
+    if (count > 100) throw new Error('Range ERROR (>100)');
+
+    const hasG = Boolean(gExpr && String(gExpr).trim());
+    const rows = [];
+    for (let k = 0; k <= count; k++) {
+      const rawX = s + k * st;
+      const x = Math.abs(rawX) < 1e-12 ? 0 : Number(rawX.toPrecision(12));
+      let fxRaw = NaN, fx = 'ERR';
+      try {
+        const v = evalFn(fExpr, x);
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          fxRaw = Math.abs(v) < 1e-12 ? 0 : v;
+          fx = formatNumFn(fxRaw);
+        } else {
+          fx = 'ERR';
+        }
+      } catch (_) { fx = 'ERR'; }
+
+      let gxRaw = NaN, gx = '—';
+      if (hasG) {
+        try {
+          const gv = evalFn(gExpr, x);
+          if (typeof gv === 'number' && Number.isFinite(gv)) {
+            gxRaw = Math.abs(gv) < 1e-12 ? 0 : gv;
+            gx = formatNumFn(gxRaw);
+          } else {
+            gx = 'ERR';
+          }
+        } catch (_) { gx = 'ERR'; }
+      }
+      rows.push({ idx: k + 1, xRaw: x, x: formatNumFn(x), fxRaw, fx, gxRaw, gx });
+    }
+    return { hasG, rows };
+  }
+
+  /* 2. BASE-N STRICT CONVERT & BITWISE */
+  function computeBaseConvert(raw, radix) {
+    const s = String(raw ?? '').trim().replace(/−/g, '-');
+    if (!s) return { ok: false, value: NaN, dec: 'ERR', hex: 'ERR', bin: 'ERR', oct: 'ERR' };
+    const re = radix === 16 ? /^[+-]?[0-9a-fA-F]+$/ : radix === 2 ? /^[+-]?[01]+$/ : radix === 8 ? /^[+-]?[0-7]+$/ : /^[+-]?[0-9]+$/;
+    if (!re.test(s)) return { ok: false, value: NaN, dec: 'ERR', hex: 'ERR', bin: 'ERR', oct: 'ERR' };
+    const v = parseInt(s, radix);
+    if (!Number.isSafeInteger(v) || v < -2147483648 || v > 4294967295) {
+      return { ok: false, value: NaN, dec: 'ERR', hex: 'ERR', bin: 'ERR', oct: 'ERR' };
+    }
+    const u = v < 0 ? (v >>> 0) : v;
+    return {
+      ok: true,
+      value: v,
+      dec: v.toString(10),
+      hex: u.toString(16).toUpperCase(),
+      bin: u.toString(2),
+      oct: u.toString(8)
+    };
+  }
+
+  function evalBaseBitwise(aRaw, bRaw, radix, op) {
+    const pa = computeBaseConvert(aRaw, radix);
+    if (!pa.ok) return { ok: false, out: 'ERR' };
+    const a = pa.value | 0;
+    let res;
+    if (op === 'NOT') {
+      res = ~a;
+    } else {
+      const pb = computeBaseConvert(bRaw, radix);
+      if (!pb.ok) return { ok: false, out: 'ERR' };
+      const b = pb.value | 0;
+      if (op === 'AND') res = a & b;
+      else if (op === 'OR') res = a | b;
+      else if (op === 'XOR') res = a ^ b;
+      else if (op === 'ADD') res = (a + b) | 0;
+      else if (op === 'SUB') res = (a - b) | 0;
+      else if (op === 'MUL') res = Math.imul(a, b);
+      else if (op === 'DIV') { if (b === 0) return { ok: false, out: 'Math ERROR' }; res = Math.trunc(a / b) | 0; }
+      else return { ok: false, out: 'ERR' };
+    }
+    const u = res < 0 ? (res >>> 0) : res;
+    const out = radix === 10 ? res.toString(10) : u.toString(radix).toUpperCase();
+    return {
+      ok: true,
+      value: res,
+      out,
+      dec: res.toString(10),
+      hex: u.toString(16).toUpperCase(),
+      bin: u.toString(2),
+      oct: u.toString(8)
+    };
+  }
+
+  /* 3. COMPLEX HELPERS */
+  function computeComplexParts(re, im, angleUnit = 'DEG') {
+    const r = Number(re), i = Number(im);
+    const abs = Math.hypot(r, i);
+    const rad = Math.atan2(i, r);
+    const arg = angleUnit === 'DEG' ? rad * 180 / Math.PI : angleUnit === 'GRA' ? rad * 200 / Math.PI : rad;
+    return { re: r, im: i, abs, arg, conjRe: r, conjIm: -i };
+  }
+
+  /* 4. STATISTICS 1-VAR FULL (CASIO EXCLUSIVE MEDIAN QUARTILES) */
+  function medianOf(sorted) {
+    const m = sorted.length;
+    if (!m) return NaN;
+    return m % 2 === 1 ? sorted[(m - 1) / 2] : (sorted[m / 2 - 1] + sorted[m / 2]) / 2;
+  }
+
+  function computeStat1VarFull(xs) {
+    const arr = (xs || []).map(Number).filter(Number.isFinite);
+    const n = arr.length;
+    if (!n) return null;
+    const sorted = arr.slice().sort((a, b) => a - b);
+    const sum = arr.reduce((a, b) => a + b, 0);
+    const mean = sum / n;
+    const sumSq = arr.reduce((a, b) => a + b * b, 0);
+    const varPop = arr.reduce((a, b) => a + (b - mean) ** 2, 0) / n;
+    const varSamp = n > 1 ? arr.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : NaN;
+    const med = medianOf(sorted);
+    const mid = Math.floor(n / 2);
+    const lower = sorted.slice(0, mid);
+    const upper = n % 2 === 0 ? sorted.slice(mid) : sorted.slice(mid + 1);
+    const q1 = lower.length ? medianOf(lower) : sorted[0];
+    const q3 = upper.length ? medianOf(upper) : sorted[n - 1];
+    return {
+      n, sum, mean, sumSq,
+      varPop, sigma: Math.sqrt(varPop),
+      varSamp, sx: Number.isFinite(varSamp) ? Math.sqrt(varSamp) : NaN,
+      min: sorted[0], q1, med, q3, max: sorted[n - 1]
+    };
+  }
+
+  /* 5. AUTHENTIC 4-PAGE FX-580VN X SETUP SCHEMA */
+  const SETUP_PAGES_580 = [
+    [
+      { act: 'set_nav:settings_io', vi: 'Nhập/Xuất', en: 'Input/Output' },
+      { act: 'set_nav:settings_ang', vi: 'Đơn vị góc', en: 'Angle Unit' },
+      { act: 'set_nav:settings_fmt', vi: 'Định dạng số', en: 'Number Format' },
+      { act: 'set_nav:settings_eng', vi: 'Ký hiệu kỹ thuật', en: 'Engineer Symbol' }
+    ],
+    [
+      { act: 'set_nav:settings_frac', vi: 'Kết quả phân số', en: 'Fraction Result' },
+      { act: 'set_nav:settings_cmplx', vi: 'Số phức', en: 'Complex' },
+      { act: 'set_nav:settings_stat', vi: 'Thống kê', en: 'Statistics' },
+      { act: 'set_nav:settings_eq', vi: 'PT / Hệ PT', en: 'Equation/Func' }
+    ],
+    [
+      { act: 'set_nav:settings_tbl', vi: 'Bảng giá trị', en: 'Table' },
+      { act: 'set_nav:settings_rec', vi: 'Số thập phân TH', en: 'Recurring Dec' },
+      { act: 'set_nav:settings_dec', vi: 'Dấu thập phân', en: 'Decimal Mark' },
+      { act: 'set_nav:settings_sep', vi: 'Dấu cách 3 chữ số', en: 'Digit Separator' }
+    ],
+    [
+      { act: 'set_nav:settings_lang', vi: 'Ngôn ngữ', en: 'Language' },
+      { act: 'set_nav:settings_contrast', vi: 'Sáng/tối Mhình', en: 'Contrast' },
+      { act: 'set_nav:settings_reset', vi: 'Cài đặt lại', en: 'Reset' }
+    ]
+  ];
+
+  const SETUP_PAGE_COUNT = SETUP_PAGES_580.length;
+
+  function getSetupPage(pageIdx, lang = 'vi') {
+    const p = ((pageIdx % SETUP_PAGE_COUNT) + SETUP_PAGE_COUNT) % SETUP_PAGE_COUNT;
+    const raw = SETUP_PAGES_580[p];
+    return {
+      page: p,
+      totalPages: SETUP_PAGE_COUNT,
+      items: raw.map((it, i) => [it.act, `${i + 1}: ${lang === 'en' ? it.en : it.vi}`, ''])
+    };
+  }
+
+  const CasioAdvancedModes = {
+    buildTableRows,
+    computeBaseConvert,
+    evalBaseBitwise,
+    computeComplexParts,
+    computeStat1VarFull,
+    SETUP_PAGES_580,
+    SETUP_PAGE_COUNT,
+    getSetupPage
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioAdvancedModes;
+  if (root) root.CasioAdvancedModes = CasioAdvancedModes;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
+  </script>
   <script>
 (function () {
   'use strict';
@@ -6851,7 +7113,7 @@
     const peek = () => tokens[pos], eat = () => tokens[pos++];
     const toC = (x) => x instanceof Complex ? x : new Complex(x, 0);
     const toR = (x) => { if (x instanceof Complex) { if (Math.abs(x.im) > 1e-10) throw new Error('Math ERROR'); return x.re; } return x; };
-    const FUNCS = new Set(['sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','sqrt','cbrt','nroot','log','logb','ln','abs','arg','conj','exp','int','ddx','sum','prod','gcd','lcm','pol','rec','atwt','round','ran','ranint','intp','intg']);
+    const FUNCS = new Set(['sin','cos','tan','asin','acos','atan','sinh','cosh','tanh','sqrt','cbrt','nroot','log','logb','ln','abs','arg','conj','rep','imp','exp','int','ddx','sum','prod','gcd','lcm','pol','rec','atwt','round','ran','ranint','intp','intg']);
 
     function parseAddSub() {
       let l = parseMulDiv();
@@ -6965,6 +7227,8 @@
           if (low === 'abs') return args[0] instanceof Complex ? args[0].abs() : Math.abs(args[0]);
           if (low === 'arg') return toC(args[0]).arg(angleUnit);
           if (low === 'conj') return toC(args[0]).conj();
+          if (low === 'rep') return toC(args[0]).re;
+          if (low === 'imp') return toC(args[0]).im;
           if (low === 'gcd') return window.CasioCalcFeatures ? window.CasioCalcFeatures.computeGcd(toR(args[0]), toR(args[1])) : gcdInt(toR(args[0]), toR(args[1]));
           if (low === 'lcm') { if (window.CasioCalcFeatures) return window.CasioCalcFeatures.computeLcm(toR(args[0]), toR(args[1])); const a = Math.abs(Math.round(toR(args[0]))), b = Math.abs(Math.round(toR(args[1]))); return (!a || !b) ? 0 : (a / gcdInt(a, b)) * b; }
           if (low === 'pol') { const x = toR(args[0]), y = toR(args[1]), r = Math.hypot(x, y); return { _pair: `r=${formatNum(r)}, θ=${formatNum(fromRad(Math.atan2(y, x), angleUnit))}`, primary: r }; }
@@ -7735,11 +7999,14 @@
     ptZ: 26,
     plusAtomicTable: true,
 
+    setupPage: 0, fracFmt: 'dc', cmplxFmt: 'rect', statFreq: false, eqCmplx: true,
+    tblMode: 'fg', recDec: true, decMark: '.', digitSep: false, lcdContrast: 100,
     eqCat: 'sim', eqType: 'poly2', eqFields: [], eqStep: 0, eqResults: [], eqResDec: false, solverExpr: 'x^2-5*x+6=0',
     ineqDeg: 2, ineqOp: '>', ineqCoeffs: ['1', '-5', '6', '0', '0'], ineqCur: 0, ineqOut: '', ineqResObj: null, ineqResDec: false,
     ratioMode: 'x_num', ratioVals: ['3', '4', '20'], ratioOut: '',
     verifyLhs: '2+3×4', verifyOp: '=', verifyRhs: '14', verifyOut: '',
-    tblF: 'x^2-2*x-3', tblG: '2*x+1', tblStart: '-2', tblEnd: '4', tblStep: '1', tblCur: 0, tblRows: [], tblPage: 0,
+    tblF: 'x^2-1', tblG: '2*x', tblStart: '0', tblEnd: '4', tblStep: '1', tblCur: 0, tblCursor: 5, tblRows: [], tblPage: 0, tblRow: 0, tblCol: 0, tblHasG: true,
+    stResRows: [],
     matSize: 2, matA: [[1, 2], [3, 4]], matB: [[2, 0], [1, 2]], matOut: '',
     vecDim: 3, vecA: [1, 2, 3], vecB: [4, -5, 6], vecOut: '',
     stMode: '1var', stReg: 'lin', stX: '4, 7, 8, 5, 9, 10, 6', stY: '2, 5, 6, 3, 7, 9, 4', stOut: '',
@@ -8373,6 +8640,7 @@
     }
     const lcdScreen = document.querySelector('.lcd-screen');
     if (lcdScreen) {
+      lcdScreen.style.filter = (state.lcdContrast && state.lcdContrast !== 100) ? `contrast(${state.lcdContrast}%)` : '';
       lcdScreen.classList.toggle('is-off', state.power === 'off');
       let sp = document.getElementById('lcd-power-splash');
       if (state.power === 'off_splash') {
@@ -8606,6 +8874,14 @@
             ]
           };
         }
+        if (window.CasioAdvancedModes) {
+          const pg = window.CasioAdvancedModes.getSetupPage(state.setupPage || 0, prefs.lang);
+          return {
+            title: `${vi ? 'SETUP' : 'SETUP'} (${pg.page + 1}/${pg.totalPages})`,
+            type: 'nav',
+            items: pg.items
+          };
+        }
         return {
           title: vi ? 'Cài đặt (SETUP)' : 'SETUP',
           type: 'nav',
@@ -8613,9 +8889,7 @@
             ['set_nav:settings_io', vi ? '1: Nhập/Xuất' : '1: Input/Output', ''],
             ['set_nav:settings_ang', vi ? '2: Đơn vị góc' : '2: Angle Unit', ''],
             ['set_nav:settings_fmt', vi ? '3: Định dạng số' : '3: Number Format', ''],
-            ['set_nav:settings_eng', vi ? '4: Ký hiệu kỹ thuật' : '4: Engineer Symbol', ''],
-            ['set_nav:settings_sys', vi ? '5: Cài đặt Hệ thống' : '5: System Settings', ''],
-            ['set_nav:settings_reset', vi ? '6: Cài đặt lại' : '6: Reset', '']
+            ['set_nav:settings_eng', vi ? '4: Ký hiệu kỹ thuật' : '4: Engineer Symbol', '']
           ]
         };
       }
@@ -8686,6 +8960,96 @@
           ]
         };
       }
+      if (ov === 'settings_frac') {
+        return {
+          title: vi ? 'Kết quả phân số' : 'Fraction Result',
+          type: 'radio',
+          items: [
+            ['fracfmt:abc', 'a b/c', state.fracFmt === 'abc'],
+            ['fracfmt:dc', 'd/c', state.fracFmt !== 'abc']
+          ]
+        };
+      }
+      if (ov === 'settings_cmplx') {
+        return {
+          title: vi ? 'Số phức' : 'Complex',
+          type: 'radio',
+          items: [
+            ['cmplxfmt:rect', 'a+bi', state.cmplxFmt !== 'polar'],
+            ['cmplxfmt:polar', 'r∠θ', state.cmplxFmt === 'polar']
+          ]
+        };
+      }
+      if (ov === 'settings_stat') {
+        return {
+          title: vi ? 'Thống kê' : 'Statistics',
+          type: 'radio',
+          items: [
+            ['statfreq:on', vi ? 'Tần số: Bật' : 'Frequency: On', state.statFreq === true],
+            ['statfreq:off', vi ? 'Tần số: Tắt' : 'Frequency: Off', state.statFreq !== true]
+          ]
+        };
+      }
+      if (ov === 'settings_eq') {
+        return {
+          title: vi ? 'PT / Hệ PT' : 'Equation/Func',
+          type: 'radio',
+          items: [
+            ['eqcmplx:on', vi ? 'Nghiệm phức: Bật' : 'Complex Roots: On', state.eqCmplx !== false],
+            ['eqcmplx:off', vi ? 'Nghiệm phức: Tắt' : 'Complex Roots: Off', state.eqCmplx === false]
+          ]
+        };
+      }
+      if (ov === 'settings_tbl') {
+        return {
+          title: vi ? 'Bảng giá trị' : 'Table',
+          type: 'radio',
+          items: [
+            ['tblmode:f', 'f(x)', state.tblMode === 'f'],
+            ['tblmode:fg', 'f(x), g(x)', state.tblMode !== 'f']
+          ]
+        };
+      }
+      if (ov === 'settings_rec') {
+        return {
+          title: vi ? 'Số thập phân TH' : 'Recurring Dec',
+          type: 'radio',
+          items: [
+            ['recdec:on', vi ? 'Bật' : 'On', state.recDec !== false],
+            ['recdec:off', vi ? 'Tắt' : 'Off', state.recDec === false]
+          ]
+        };
+      }
+      if (ov === 'settings_dec') {
+        return {
+          title: vi ? 'Dấu thập phân' : 'Decimal Mark',
+          type: 'radio',
+          items: [
+            ['decmark:.', vi ? 'Dấu chấm (.)' : 'Dot (.)', state.decMark !== ','],
+            ['decmark:,', vi ? 'Dấu phẩy (,)' : 'Comma (,)', state.decMark === ',']
+          ]
+        };
+      }
+      if (ov === 'settings_sep') {
+        return {
+          title: vi ? 'Dấu cách 3 chữ số' : 'Digit Separator',
+          type: 'radio',
+          items: [
+            ['digitsep:on', vi ? 'Bật' : 'On', state.digitSep === true],
+            ['digitsep:off', vi ? 'Tắt' : 'Off', state.digitSep !== true]
+          ]
+        };
+      }
+      if (ov === 'settings_lang') {
+        return {
+          title: vi ? 'Ngôn ngữ' : 'Language',
+          type: 'radio',
+          items: [
+            ['langset:vi', 'Tiếng Việt', prefs.lang === 'vi'],
+            ['langset:en', 'English', prefs.lang === 'en']
+          ]
+        };
+      }
       if (ov === 'settings_reset') {
         return {
           title: vi ? 'Cài đặt lại' : 'Reset',
@@ -8708,6 +9072,25 @@
           <div style="font-size:9.5px;font-weight:800;">Boost Your Curiosity</div>
           <div style="font-size:8.8px;font-weight:800;">${prefs.lang === 'vi' ? 'Phiên bản' : 'Version'} ${APP_VERSION}</div>
           <div style="font-size:8.2px;opacity:0.85;">${prefs.lang === 'vi' ? 'Bấm OK hoặc ↩ để tiếp tục' : 'Press OK or ↩ to continue'}</div>
+        </div>`;
+    }
+    if (state.overlay === 'settings_contrast') {
+      const pct = Math.max(80, Math.min(130, state.lcdContrast || 100));
+      const fillPct = ((pct - 80) / 50) * 100;
+      return `
+        <div class="ov-title"><span>${prefs.lang === 'vi' ? 'Sáng/tối Mhình' : 'Contrast'}</span><span>◀ ▶ / =</span></div>
+        <div style="padding:calc(3 * var(--px)) calc(2 * var(--px));">
+          <div style="display:flex;justify-content:space-between;font-size:calc(6.5 * var(--px));font-weight:800;">
+            <span>${prefs.lang === 'vi' ? 'Nhạt' : 'Light'}</span>
+            <span>${pct}%</span>
+            <span>${prefs.lang === 'vi' ? 'Đậm' : 'Dark'}</span>
+          </div>
+          <div class="contrast-bar"><div class="contrast-fill" style="width:${fillPct}%;"></div></div>
+          <div style="display:flex;justify-content:center;gap:calc(4 * var(--px));">
+            <button type="button" class="ov-btn" data-ov="contrast:-5">◀</button>
+            <button type="button" class="ov-btn active" data-ov="contrast_ok">OK</button>
+            <button type="button" class="ov-btn" data-ov="contrast:5">▶</button>
+          </div>
         </div>`;
     }
     const setMenu = getSettingsMenu(state.overlay);
@@ -8784,6 +9167,19 @@
         return `
           <div class="ov-title"><span>${L.catalog}</span><span>▲▼+OK</span></div>
           <div class="ov-list">${cats.map(([id, label], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="cat_sub:${id}"><span>${label}</span><span>▸</span></button>`).join('')}</div>`;
+      }
+      if (!is880 && state.app === 'cmplx') {
+        const cmplxItems = [
+          ['ins:arg(', '1: Arg('],
+          ['ins:conj(', '2: Conjg('],
+          ['ins:rep(', '3: ReP('],
+          ['ins:imp(', '4: ImP('],
+          ['cmplx_to_polar', '5: ▶ r∠θ'],
+          ['cmplx_to_rect', '6: ▶ a+bi']
+        ];
+        return `
+          <div class="ov-title"><span>OPTN (CMPLX)</span><span>1~6</span></div>
+          <div class="ov-list">${cmplxItems.map(([act, l], i) => `<button type="button" class="ov-btn list-row ${i === state.ovIdx ? 'focus' : ''}" data-ov="${act}"><span>${l}</span><span>▸</span></button>`).join('')}</div>`;
       }
       const catList = getCatalogList();
       return `
@@ -9048,17 +9444,80 @@
         </div>
         <div style="font-weight:800;font-size:11px;">${escapeHtml(state.ratioOut || 'EXE')}</div>`;
     }
-    if (state.overlay === 'table_in') {
-      const rows = [['f(x)', state.tblF], ['g(x)', state.tblG], [L.tblStart, state.tblStart], [L.tblEnd, state.tblEnd], [L.tblStep, state.tblStep]];
-      return `<div class="ov-title"><span>${L.tblTitle}</span><button type="button" class="ov-btn active" data-ov="run_table">${L.go}</button></div>
-        <div style="display:flex;flex-direction:column;gap:2px;">${rows.map(([l, v], i) => `<div style="display:flex;gap:4px;align-items:center;"><span style="width:44px;font-weight:800;">${l}:</span><input data-tbl="${i}" class="ov-input ${state.tblCur === i ? 'focus' : ''}" style="flex:1;" value="${escapeHtml(v)}" /></div>`).join('')}</div>`;
+    if (state.overlay === 'table_f' || state.overlay === 'table_g') {
+      const isF = state.overlay === 'table_f';
+      const exprVal = isF ? state.tblF : state.tblG;
+      const curPos = Math.max(0, Math.min(exprVal.length, state.tblCursor ?? exprVal.length));
+      const label = isF ? 'f(x)=' : 'g(x)=';
+      const stepTxt = state.tblMode === 'f' ? '1/2' : (isF ? '1/3' : '2/3');
+      return `<div class="tbl-step-wrap">
+        <div class="ov-title"><span>${L.tblTitle} (${stepTxt})</span><span>[=]: ${prefs.lang === 'vi' ? 'Tiếp' : 'Next'}</span></div>
+        <div class="tbl-expr-line"><span>${dmText(label)}</span>${renderMathPrint(exprVal, curPos)}</div>
+        <div class="tbl-foot-bar">
+          <span>${isF ? '' : (prefs.lang === 'vi' ? 'Để trống nếu bỏ qua g(x)' : 'Leave blank to skip g(x)')}</span>
+          <button type="button" class="ov-btn active" data-ov="${isF ? 'tbl_next_g' : 'tbl_next_range'}">${prefs.lang === 'vi' ? 'Tiếp ▸' : 'Next ▸'}</button>
+        </div>
+      </div>`;
+    }
+    if (state.overlay === 'table_range' || state.overlay === 'table_in') {
+      const fields = [
+        [prefs.lang === 'vi' ? 'Bắt đầu' : 'Start', state.tblStart],
+        [prefs.lang === 'vi' ? 'Kết thúc' : 'End', state.tblEnd],
+        [prefs.lang === 'vi' ? 'Bước' : 'Step', state.tblStep]
+      ];
+      return `<div class="tbl-step-wrap">
+        <div class="ov-title"><span>${prefs.lang === 'vi' ? 'Phạm vi bảng' : 'Table Range'}</span><span>▲▼ [=]</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(1 * var(--px));">
+          ${fields.map(([lbl, v], i) => {
+            const focused = state.tblCur === i;
+            const valHtml = (focused && state.editingField)
+              ? `${escapeHtml(v)}<span class="eq-edit-caret"></span>`
+              : escapeHtml(v);
+            return `<div class="tbl-range-row ${focused ? 'focus' : ''}" data-ov="tbl_range_pick:${i}"><span>${lbl}</span><span>${valHtml}</span></div>`;
+          }).join('')}
+        </div>
+        <div class="tbl-foot-bar">
+          <button type="button" class="ov-btn" data-ov="open_table">${L.edit} f(x)</button>
+          <button type="button" class="ov-btn active" data-ov="run_table">${L.go}</button>
+        </div>
+      </div>`;
     }
     if (state.overlay === 'table_res') {
-      const maxP = Math.max(0, Math.ceil(state.tblRows.length / 4) - 1), p = Math.min(state.tblPage, maxP);
-      const sl = state.tblRows.slice(p * 4, p * 4 + 4);
-      return `<div class="ov-title"><span>${L.tblShort} (${p + 1}/${maxP + 1}) PG▲▼</span><span><button type="button" class="ov-btn active" data-ov="table_to_graph">📈 Đồ thị</button> <button type="button" class="ov-btn" data-ov="open_table">${L.edit}</button></span></div>
-        <table class="ov-table"><thead><tr><th>x</th><th>f(x)</th><th>g(x)</th></tr></thead>
-        <tbody>${sl.map(r => `<tr><td>${r.x}</td><td>${r.fx}</td><td>${r.gx}</td></tr>`).join('')}</tbody></table>`;
+      const rows = state.tblRows || [];
+      const hasG = state.tblHasG !== false;
+      const numCols = hasG ? 3 : 2;
+      const rIdx = Math.max(0, Math.min(rows.length - 1, state.tblRow || 0));
+      const cIdx = Math.max(0, Math.min(numCols - 1, state.tblCol || 0));
+      const winSize = 3;
+      let startR = Math.max(0, Math.min(rIdx - 1, Math.max(0, rows.length - winSize)));
+      const sl = rows.slice(startR, startR + winSize);
+      const selRow = rows[rIdx] || { x: '0', fx: '0', gx: '—' };
+      const colNames = ['x', 'f(x)', 'g(x)'];
+      const selVal = cIdx === 0 ? selRow.x : (cIdx === 1 ? selRow.fx : selRow.gx);
+      return `<div class="tbl-step-wrap">
+        <div class="tbl-grid-wrap">
+          <table class="tbl-grid">
+            <thead><tr><th class="tbl-rn">#</th><th>x</th><th>f(x)</th>${hasG ? '<th>g(x)</th>' : ''}</tr></thead>
+            <tbody>
+              ${sl.map((r, li) => {
+                const absR = startR + li;
+                return `<tr>
+                  <th class="tbl-rn">${absR + 1}</th>
+                  <td class="tbl-cell ${absR === rIdx && cIdx === 0 ? 'focus' : ''}" data-ov="tbl_cell:${absR}:0">${escapeHtml(r.x)}</td>
+                  <td class="tbl-cell ${absR === rIdx && cIdx === 1 ? 'focus' : ''}" data-ov="tbl_cell:${absR}:1">${escapeHtml(r.fx)}</td>
+                  ${hasG ? `<td class="tbl-cell ${absR === rIdx && cIdx === 2 ? 'focus' : ''}" data-ov="tbl_cell:${absR}:2">${escapeHtml(r.gx)}</td>` : ''}
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot-bar">
+          <span>${colNames[cIdx]}(${rIdx + 1}/${rows.length})</span>
+          <span class="tbl-foot-val">${escapeHtml(selVal)}</span>
+          <button type="button" class="ov-btn" data-ov="table_to_graph">📈</button>
+          <button type="button" class="ov-btn" data-ov="open_table">${L.edit}</button>
+        </div>
+      </div>`;
     }
     if (state.overlay === 'matrix') {
       const n = state.matSize;
@@ -9072,11 +9531,11 @@
         <div style="font-weight:800;word-break:break-word;">${escapeHtml(state.matOut)}</div>`;
     }
     if (state.overlay === 'vector') {
-      return `<div class="ov-title"><span>${L.vectorTitle} ${state.vecDim}D</span><span>${[2,3].map(d=>`<button type="button" class="ov-btn ${state.vecDim===d?'active':''}" data-ov="vec_dim:${d}">${d}D</button>`).join('')}</span></div>
-        <div style="display:flex;gap:3px;margin-bottom:2px;"><strong>A:</strong>${state.vecA.map((v,i)=>`<input data-vec="A:${i}" class="ov-input" style="width:44px;" value="${v}" />`).join('')}</div>
-        <div style="display:flex;gap:3px;margin-bottom:3px;"><strong>B:</strong>${state.vecB.map((v,i)=>`<input data-vec="B:${i}" class="ov-input" style="width:44px;" value="${v}" />`).join('')}</div>
-        <div style="display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;">${[['add','A+B'],['sub','A−B'],['dot','A·B'],['cross','A×B'],['ang','∠'],['len','|A|']].map(([o,l])=>`<button type="button" class="ov-btn" data-ov="vec_op:${o}">${l}</button>`).join('')}</div>
-        <div style="font-weight:800;">${escapeHtml(state.vecOut)}</div>`;
+      return `<div class="ov-title" style="margin-bottom:calc(0.8 * var(--px));padding-bottom:calc(0.6 * var(--px));"><span>${L.vectorTitle} ${state.vecDim}D</span><span>${[2,3].map(d=>`<button type="button" class="ov-btn ${state.vecDim===d?'active':''}" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="vec_dim:${d}">${d}D</button>`).join('')}</span></div>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(0.8 * var(--px));align-items:center;"><strong>A:</strong>${state.vecA.map((v,i)=>`<input data-vec="A:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));" value="${v}" />`).join('')}</div>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(1 * var(--px));align-items:center;"><strong>B:</strong>${state.vecB.map((v,i)=>`<input data-vec="B:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));" value="${v}" />`).join('')}</div>
+        <div style="display:flex;gap:calc(1.2 * var(--px));flex-wrap:wrap;margin-bottom:calc(0.8 * var(--px));">${[['add','A+B'],['sub','A−B'],['dot','A·B'],['cross','A×B'],['ang','∠'],['len','|A|']].map(([o,l])=>`<button type="button" class="ov-btn" style="padding:calc(0.4 * var(--px)) calc(1.8 * var(--px));font-size:calc(4.8 * var(--px));" data-ov="vec_op:${o}">${l}</button>`).join('')}</div>
+        <div style="font-weight:900;font-size:calc(6.2 * var(--px));line-height:1.15;">${escapeHtml(state.vecOut)}</div>`;
     }
     if (state.overlay === 'stat') {
       return `<div class="ov-title">
@@ -9085,7 +9544,9 @@
         ${state.stMode==='2var'?`<div style="display:flex;gap:2px;margin-bottom:2px;">${[['lin','a+bx'],['quad','ax²+bx+c'],['log','ln'],['exp','e^bx'],['pow','x^b']].map(([k,l])=>`<button type="button" class="ov-btn ${state.stReg===k?'active':''}" data-ov="st_reg:${k}">${l}</button>`).join('')}</div>`:''}
         <div style="display:flex;gap:3px;margin-bottom:2px;"><strong>x:</strong><input id="ov-st-x" class="ov-input" style="flex:1;" value="${escapeHtml(state.stX)}" /></div>
         ${state.stMode==='2var'?`<div style="display:flex;gap:3px;margin-bottom:2px;"><strong>y:</strong><input id="ov-st-y" class="ov-input" style="flex:1;" value="${escapeHtml(state.stY)}" /></div>`:''}
-        <div style="font-weight:800;">${escapeHtml(state.stOut || 'EXE')}</div>`;
+        ${(state.stMode === '1var' && state.stResRows && state.stResRows.length)
+          ? `<div class="stat-res-grid">${state.stResRows.map(([k, v]) => `<div class="stat-kv"><span>${k}</span><span>${escapeHtml(v)}</span></div>`).join('')}</div>`
+          : `<div style="font-weight:800;">${escapeHtml(state.stOut || 'EXE')}</div>`}`;
     }
     if (state.overlay === 'dist') {
       const types = [['norm_cd','NormCD'],['norm_pd','NormPD'],['inv_norm','InvN'],['binom_pd','BinPD'],['binom_cd','BinCD'],['inv_binom','InvB'],['pois_pd','PoiPD'],['pois_cd','PoiCD'],['inv_pois','InvP']];
@@ -9341,7 +9802,8 @@
   function openApp(id) {
     if (!getActiveApps().some(a => a.id === id)) return;
     state.app = id; clearMods(); state.stoPending = false; state.rclPending = false; state.ovIdx = 0;
-    const map = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
+    const map = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_f', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
+    if (id === 'table') state.tblCursor = (state.tblF || '').length;
     state.overlay = map[id] || 'none';
     render();
   }
@@ -9443,11 +9905,26 @@
     if (px.error) { state.stOut = px.error; render(); return; }
     const xs = px.vals;
     if (state.stMode === '1var') {
-      const n = xs.length, sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
-      const pv = xs.reduce((a, b) => a + (b - mean) ** 2, 0) / n, sv = n > 1 ? xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : 0;
-      const q = calcCasioQuartiles(xs);
-      state.stOut = `n=${n} x̄=${formatNum(mean)} σ=${formatNum(Math.sqrt(pv))} s=${formatNum(Math.sqrt(sv))} Q1=${formatNum(q.q1)} Med=${formatNum(q.med)} Q3=${formatNum(q.q3)}`;
+      if (window.CasioAdvancedModes) {
+        const st = window.CasioAdvancedModes.computeStat1VarFull(xs);
+        state.stResRows = [
+          ['x̄=', formatNum(st.mean)], ['Σx=', formatNum(st.sum)],
+          ['Σx²=', formatNum(st.sumSq)], ['n=', String(st.n)],
+          ['σx=', formatNum(st.sigma)], ['sx=', Number.isFinite(st.sx) ? formatNum(st.sx) : '—'],
+          ['minX=', formatNum(st.min)], ['maxX=', formatNum(st.max)],
+          ['Q₁=', formatNum(st.q1)], ['Q₃=', formatNum(st.q3)],
+          ['Med=', formatNum(st.med)]
+        ];
+        state.stOut = `n=${st.n} x̄=${formatNum(st.mean)} σx=${formatNum(st.sigma)} Med=${formatNum(st.med)}`;
+      } else {
+        state.stResRows = [];
+        const n = xs.length, sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
+        const pv = xs.reduce((a, b) => a + (b - mean) ** 2, 0) / n, sv = n > 1 ? xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1) : 0;
+        const q = calcCasioQuartiles(xs);
+        state.stOut = `n=${n} x̄=${formatNum(mean)} σ=${formatNum(Math.sqrt(pv))} s=${formatNum(Math.sqrt(sv))} Q1=${formatNum(q.q1)} Med=${formatNum(q.med)} Q3=${formatNum(q.q3)}`;
+      }
     } else {
+      state.stResRows = [];
       const py = parseStatListStrict(state.stY);
       if (py.error) { state.stOut = py.error; render(); return; }
       const ys = py.vals;
@@ -9794,8 +10271,13 @@
       state.cycles = buildFormatCycles(res, state.angle, state.fmt);
     }
     const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+    const polIdx = state.cycles.findIndex(c => c.label === 'r∠θ');
+    const mixIdx = state.cycles.findIndex(c => c.label === 'a b/c');
     const wantDec = state.shift || state.ioMode === 'math_dec' || state.ioMode === 'line_dec';
-    state.cycleIdx = wantDec ? (decIdx !== -1 ? decIdx : state.cycles.length - 1) : 0;
+    if (state.app === 'cmplx' && state.cmplxFmt === 'polar' && polIdx !== -1) state.cycleIdx = polIdx;
+    else if (wantDec) state.cycleIdx = decIdx !== -1 ? decIdx : state.cycles.length - 1;
+    else if (state.fracFmt === 'abc' && mixIdx !== -1) state.cycleIdx = mixIdx;
+    else state.cycleIdx = 0;
     const cur = state.cycles[state.cycleIdx];
     state.lastDisp = cur.text; state.lastHtml = cur.html;
     state.hint = (exactVal && exactVal.exactOrigin && cur.exact !== false) ? 'EXACT' : '';
@@ -9920,10 +10402,44 @@
     }
     if (act.startsWith('app:')) openApp(act.slice(4));
     else if (act.startsWith('set_nav:')) { state.overlay = act.slice(8); state.ovIdx = 0; render(); }
-    else if (act.startsWith('io:')) { state.ioMode = act.slice(3); saveSession(); render(); }
-    else if (act.startsWith('ang:')) { state.angle = act.slice(4); saveSession(); render(); }
-    else if (act.startsWith('fmt:')) { state.fmt = act.slice(4); saveSession(); render(); }
-    else if (act.startsWith('engsym:')) { state.engSym = act.slice(7) === 'on'; saveSession(); render(); }
+    else if (act.startsWith('io:')) { state.ioMode = act.slice(3); saveSession(); if (!is880Family()) state.overlay = 'none'; render(); }
+    else if (act.startsWith('ang:')) { state.angle = act.slice(4); saveSession(); if (!is880Family()) state.overlay = 'none'; render(); }
+    else if (act.startsWith('fmt:')) { state.fmt = act.slice(4); saveSession(); if (!is880Family()) state.overlay = 'none'; render(); }
+    else if (act.startsWith('engsym:')) { state.engSym = act.slice(7) === 'on'; saveSession(); if (!is880Family()) state.overlay = 'none'; render(); }
+    else if (act.startsWith('fracfmt:')) { state.fracFmt = act.slice(8); saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('cmplxfmt:')) { state.cmplxFmt = act.slice(9); saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('statfreq:')) { state.statFreq = act.slice(9) === 'on'; saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('eqcmplx:')) { state.eqCmplx = act.slice(8) === 'on'; saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('tblmode:')) { state.tblMode = act.slice(8); saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('recdec:')) { state.recDec = act.slice(7) === 'on'; saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('decmark:')) { state.decMark = act.slice(8); saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('digitsep:')) { state.digitSep = act.slice(9) === 'on'; saveSession(); state.overlay = 'none'; render(); }
+    else if (act.startsWith('langset:')) { setLanguage(act.slice(8)); state.overlay = 'none'; render(); }
+    else if (act.startsWith('contrast:')) {
+      const delta = parseInt(act.slice(9), 10) || 0;
+      state.lcdContrast = Math.max(80, Math.min(130, (state.lcdContrast || 100) + delta));
+      render();
+    }
+    else if (act === 'contrast_ok') { state.overlay = 'none'; render(); }
+    else if (act === 'cmplx_to_polar' || act === 'cmplx_to_rect') {
+      state.overlay = 'none';
+      if (state.lastRaw instanceof Complex) {
+        const toPol = act === 'cmplx_to_polar';
+        state.lastDisp = toPol ? state.lastRaw.toPolar(state.angle, state.fmt) : state.lastRaw.toRect(state.fmt);
+        state.hint = toPol ? 'r∠θ' : 'a+bi';
+        state.lastHtml = null;
+      }
+      render();
+    }
+    else if (act === 'tbl_next_g') { state.overlay = 'table_g'; state.tblCursor = (state.tblG || '').length; render(); }
+    else if (act === 'tbl_next_range') { state.overlay = 'table_range'; state.tblCur = 0; state.freshField = true; state.editingField = false; render(); }
+    else if (act.startsWith('tbl_range_pick:')) { state.tblCur = parseInt(act.slice(15), 10) || 0; state.freshField = true; state.editingField = false; render(); }
+    else if (act.startsWith('tbl_cell:')) {
+      const parts = act.split(':');
+      state.tblRow = parseInt(parts[1], 10) || 0;
+      state.tblCol = parseInt(parts[2], 10) || 0;
+      render();
+    }
     else if (act === 'sys_lang') { setLanguage(prefs.lang === 'vi' ? 'en' : 'vi'); render(); }
     else if (act === 'sys_ver') { showToast(`Casio ClassWiz ${APP_VERSION}`); }
     else if (act.startsWith('func_ins:')) {
@@ -10062,7 +10578,7 @@
     else if (act === 'open_eq') { state.overlay = 'eq_sel'; state.ovIdx = 0; render(); }
     else if (act === 'eq_back_in') { state.overlay = 'eq_in'; state.eqStep = 0; state.freshField = true; state.editingField = false; render(); }
     else if (act === 'eq_res_fmt') { state.eqResDec = !state.eqResDec; render(); }
-    else if (act === 'open_table') { state.overlay = 'table_in'; render(); }
+    else if (act === 'open_table') { state.overlay = 'table_f'; state.tblCursor = (state.tblF || '').length; render(); }
     else if (act === 'table_to_graph') { openExtModal('graph', { f: state.tblF, g: state.tblG, xMin: Number(state.tblStart) || -5, xMax: Number(state.tblEnd) || 5 }); }
     else if (act === 'run_fact') {
       state.overlay = 'none';
@@ -10154,16 +10670,32 @@
     }
     else if (act === 'run_table') {
       try {
-        const s = evalExpression(state.tblStart, {}, false, state.angle, state.vars), e = evalExpression(state.tblEnd, {}, false, state.angle, state.vars), st = evalExpression(state.tblStep, {}, false, state.angle, state.vars);
-        if (st <= 0 || (e - s) / st > 80) throw new Error('Step ERR');
-        const rows = [];
-        for (let x = s; x <= e + 1e-9; x += st) {
-          let fx = 'ERR', gx = '—';
-          try { fx = formatNum(evalExpression(state.tblF, { x }, false, state.angle, state.vars)); } catch (_) {}
-          if (state.tblG.trim()) try { gx = formatNum(evalExpression(state.tblG, { x }, false, state.angle, state.vars)); } catch (_) { gx = 'ERR'; }
-          rows.push({ x: formatNum(x), fx, gx });
+        const sv = evalExpression(state.tblStart || '0', {}, false, state.angle, state.vars);
+        const ev = evalExpression(state.tblEnd || '0', {}, false, state.angle, state.vars);
+        const stv = evalExpression(state.tblStep || '1', {}, false, state.angle, state.vars);
+        const gExpr = state.tblMode === 'f' ? '' : (state.tblG || '');
+        if (window.CasioAdvancedModes) {
+          const out = window.CasioAdvancedModes.buildTableRows(
+            state.tblF || 'x', gExpr, sv, ev, stv,
+            (ex, xv) => evalExpression(ex, { x: xv }, false, state.angle, state.vars),
+            (n) => formatNum(n, state.fmt)
+          );
+          state.tblRows = out.rows;
+          state.tblHasG = out.hasG;
+        } else {
+          if (stv <= 0 || (ev - sv) / stv > 80) throw new Error('Step ERR');
+          const rows = [];
+          for (let x = sv; x <= ev + 1e-9; x += stv) {
+            let fx = 'ERR', gx = '—';
+            try { fx = formatNum(evalExpression(state.tblF, { x }, false, state.angle, state.vars)); } catch (_) {}
+            if (gExpr.trim()) try { gx = formatNum(evalExpression(gExpr, { x }, false, state.angle, state.vars)); } catch (_) { gx = 'ERR'; }
+            rows.push({ x: formatNum(x), fx, gx });
+          }
+          state.tblRows = rows;
+          state.tblHasG = Boolean(gExpr.trim());
         }
-        state.tblRows = rows; state.tblPage = 0; state.overlay = 'table_res';
+        state.tblPage = 0; state.tblRow = 0; state.tblCol = 0;
+        state.overlay = 'table_res';
       } catch (err) { showToast(err.message); }
       render();
     }
@@ -10213,7 +10745,16 @@
       render();
     }
     else if (act === 'run_dist') runDistCalc();
-    else if (act.startsWith('base_b:')) { state.baseFrom = parseInt(act.slice(7), 10); state.baseOut = ''; render(); }
+    else if (act.startsWith('base_b:')) {
+      const nextBase = parseInt(act.slice(7), 10);
+      if (window.CasioAdvancedModes) {
+        const cur = window.CasioAdvancedModes.computeBaseConvert(state.baseVal, state.baseFrom);
+        if (cur.ok) {
+          state.baseVal = nextBase === 10 ? cur.dec : nextBase === 16 ? cur.hex : nextBase === 2 ? cur.bin : cur.oct;
+        }
+      }
+      state.baseFrom = nextBase; state.baseOut = ''; render();
+    }
     else if (act.startsWith('base_op:')) {
       const op = act.slice(8), a = parseBaseStrict(state.baseVal, state.baseFrom), b = parseBaseStrict(state.baseVal2, state.baseFrom);
       state.baseOut = (!Number.isFinite(a) || (op !== 'NOT' && !Number.isFinite(b))) ? 'ERR'
@@ -10377,11 +10918,11 @@
       }, 1100);
       return;
     }
-    if (key === 'HOME') { state.overlay = state.shift ? 'settings' : 'home'; state.ovIdx = 0; clearMods(); render(); return; }
+    if (key === 'HOME') { state.overlay = state.shift ? 'settings' : 'home'; state.ovIdx = 0; if (state.shift) state.setupPage = 0; clearMods(); render(); return; }
     if (key === 'SETTINGS') { state.overlay = 'settings'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'CONV_OPEN') { state.overlay = 'conv'; state.ovIdx = 0; clearMods(); render(); return; }
     if (key === 'BACK') {
-      if (['settings_io', 'settings_ang', 'settings_fmt', 'settings_eng'].includes(state.overlay)) {
+      if (['settings_io', 'settings_ang', 'settings_fmt', 'settings_eng', 'settings_frac', 'settings_cmplx', 'settings_stat', 'settings_eq', 'settings_tbl', 'settings_rec', 'settings_dec', 'settings_sep', 'settings_lang', 'settings_contrast'].includes(state.overlay)) {
         state.overlay = is880Family() ? 'settings_calc' : 'settings'; state.ovIdx = 0; clearMods(); render(); return;
       }
       if (['settings_calc', 'settings_sys', 'settings_reset', 'settings_start'].includes(state.overlay)) {
@@ -10399,7 +10940,9 @@
       else if (state.overlay === 'ineq_res') { state.overlay = 'ineq'; state.editingField = false; state.freshField = true; }
       else if (state.overlay === 'ineq') { state.overlay = 'ineq_op'; state.ovIdx = 0; }
       else if (state.overlay === 'ineq_op') { state.overlay = 'ineq_sel'; state.ovIdx = 0; }
-      else if (state.overlay === 'table_res') state.overlay = 'table_in';
+      else if (state.overlay === 'table_res') { state.overlay = 'table_range'; state.tblCur = 0; state.freshField = true; }
+      else if (state.overlay === 'table_range') { state.overlay = state.tblMode === 'f' ? 'table_f' : 'table_g'; state.tblCursor = ((state.tblMode === 'f' ? state.tblF : state.tblG) || '').length; }
+      else if (state.overlay === 'table_g') { state.overlay = 'table_f'; state.tblCursor = (state.tblF || '').length; }
       else if (state.overlay === 'catalog_sub') { state.overlay = 'catalog'; state.ovIdx = 0; }
       else if (state.overlay === 'mathbox_res') { state.overlay = 'mathbox_cfg'; state.ovIdx = 0; }
       else if (['mathbox_cfg', 'mathbox_line', 'mathbox_circle'].includes(state.overlay)) { state.overlay = 'mathbox'; state.ovIdx = 0; }
@@ -10583,7 +11126,13 @@
     }
 
     if (state.overlay !== 'none') {
+      if (key === 'SHIFT') { state.shift = !state.shift; state.alpha = false; render(); return; }
       if (key === 'PGUP' || key === 'PGDN') {
+        if (state.overlay === 'settings' && !is880Family() && window.CasioAdvancedModes) {
+          const d = key === 'PGDN' ? 1 : -1;
+          state.setupPage = (state.setupPage + d + window.CasioAdvancedModes.SETUP_PAGE_COUNT) % window.CasioAdvancedModes.SETUP_PAGE_COUNT;
+          state.ovIdx = 0; render(); return;
+        }
         handlePageScroll(key === 'PGDN' ? 1 : -1);
         return;
       }
@@ -10631,12 +11180,20 @@
         }
         if (state.overlay === 'stat') { state.stX = ''; state.stY = ''; state.stOut = ''; render(); return; }
         if (state.overlay === 'sheet') { state.sheet = state.sheet.map(r => r.map(() => '')); render(); return; }
-        if (state.overlay === 'table_in' || state.overlay === 'table_res') {
-          state.tblF = ''; state.tblG = ''; state.tblRows = []; state.tblCur = 0; state.overlay = 'table_in'; render(); return;
+        if (state.overlay === 'table_f') { state.tblF = ''; state.tblCursor = 0; render(); return; }
+        if (state.overlay === 'table_g') { state.tblG = ''; state.tblCursor = 0; render(); return; }
+        if (state.overlay === 'table_range' || state.overlay === 'table_in') {
+          const rk = ['tblStart', 'tblEnd', 'tblStep'][state.tblCur];
+          if (state.editingField && rk) { state[rk] = state.fieldBackup ?? '0'; state.editingField = false; state.freshField = true; }
+          else { state.overlay = 'table_f'; state.tblCursor = (state.tblF || '').length; }
+          render(); return;
+        }
+        if (state.overlay === 'table_res') {
+          state.overlay = 'table_f'; state.tblCursor = (state.tblF || '').length; render(); return;
         }
         if (state.overlay === 'ratio') { state.ratioVals = ['0','0','0']; state.ratioOut = ''; render(); return; }
         if (state.overlay === 'verify') { state.verifyLhs = ''; state.verifyRhs = ''; state.verifyOut = ''; render(); return; }
-        if (state.overlay === 'base') { state.baseVal = '0'; state.baseVal2 = '0'; state.baseOut = ''; render(); return; }
+        if (state.overlay === 'base') { state.baseVal = '0'; state.baseVal2 = '0'; state.baseOut = ''; casioInp.fresh = true; render(); return; }
         if (state.overlay === 'dist') { state.distOut = ''; render(); return; }
         if (state.overlay === 'mathbox') { state.mbOut = ''; render(); return; }
         if (state.overlay === 'geo_tri') { state.geoTriVals = ['0', '0', '0']; state.geoTriRes = []; render(); return; }
@@ -10679,16 +11236,47 @@
         if (key === 'EXE' || key === 'AC') { state.overlay = 'none'; clearMods(); render(); return; }
         return;
       }
+      if (state.overlay === 'settings_contrast') {
+        if (key === 'LEFT') { runOverlayAction('contrast:-5'); return; }
+        if (key === 'RIGHT') { runOverlayAction('contrast:5'); return; }
+        if (key === 'EXE') { runOverlayAction('contrast_ok'); return; }
+        render(); return;
+      }
       if (state.overlay.startsWith('settings')) {
+        if (state.overlay === 'settings' && !is880Family() && window.CasioAdvancedModes) {
+          const pg = window.CasioAdvancedModes.getSetupPage(state.setupPage || 0, prefs.lang);
+          const acts = pg.items.map(it => it[0]);
+          const n = acts.length;
+          if (key === 'DOWN') {
+            if (state.ovIdx < n - 1) state.ovIdx++;
+            else { state.setupPage = (state.setupPage + 1) % window.CasioAdvancedModes.SETUP_PAGE_COUNT; state.ovIdx = 0; }
+          } else if (key === 'UP') {
+            if (state.ovIdx > 0) state.ovIdx--;
+            else {
+              state.setupPage = (state.setupPage + window.CasioAdvancedModes.SETUP_PAGE_COUNT - 1) % window.CasioAdvancedModes.SETUP_PAGE_COUNT;
+              state.ovIdx = window.CasioAdvancedModes.getSetupPage(state.setupPage, prefs.lang).items.length - 1;
+            }
+          } else if (key === 'RIGHT' || key === 'EXE') { runOverlayAction(acts[state.ovIdx] || acts[0]); return; }
+          else if (key === 'LEFT') { handleKey('BACK'); return; }
+          else if (/^[1-4]$/.test(key) && parseInt(key, 10) <= n) { runOverlayAction(acts[parseInt(key, 10) - 1]); return; }
+          render(); return;
+        }
         const map = {
-          settings: is880Family()
-            ? ['set_nav:settings_calc', 'set_nav:settings_sys', 'set_nav:settings_reset', 'set_nav:settings_start']
-            : ['set_nav:settings_io', 'set_nav:settings_ang', 'set_nav:settings_fmt', 'set_nav:settings_eng', 'set_nav:settings_sys', 'set_nav:settings_reset'],
+          settings: ['set_nav:settings_calc', 'set_nav:settings_sys', 'set_nav:settings_reset', 'set_nav:settings_start'],
           settings_calc: ['set_nav:settings_io', 'set_nav:settings_ang', 'set_nav:settings_fmt', 'set_nav:settings_eng'],
           settings_io: ['io:math_math', 'io:math_dec', 'io:line_line', 'io:line_dec'],
           settings_ang: ['ang:DEG', 'ang:RAD', 'ang:GRA'],
           settings_fmt: ['fmt:NORM', 'fmt:FIX2', 'fmt:SCI'],
           settings_eng: ['engsym:on', 'engsym:off'],
+          settings_frac: ['fracfmt:abc', 'fracfmt:dc'],
+          settings_cmplx: ['cmplxfmt:rect', 'cmplxfmt:polar'],
+          settings_stat: ['statfreq:on', 'statfreq:off'],
+          settings_eq: ['eqcmplx:on', 'eqcmplx:off'],
+          settings_tbl: ['tblmode:f', 'tblmode:fg'],
+          settings_rec: ['recdec:on', 'recdec:off'],
+          settings_dec: ['decmark:.', 'decmark:,'],
+          settings_sep: ['digitsep:on', 'digitsep:off'],
+          settings_lang: ['langset:vi', 'langset:en'],
           settings_sys: ['sys_lang', 'snd:toggle', 'sys_ver'],
           settings_reset: ['rst:settings', 'rst:vars', 'rst:all']
         };
@@ -10791,6 +11379,14 @@
           else if (key === 'LEFT' || key === 'UP') state.ovIdx = (state.ovIdx + cats.length - 1) % cats.length;
           else if (key === 'EXE') { runOverlayAction('cat_sub:' + cats[state.ovIdx][0]); return; }
           else if (/^[1-9]$/.test(key) && parseInt(key, 10) <= cats.length) { runOverlayAction('cat_sub:' + cats[parseInt(key, 10) - 1][0]); return; }
+          render(); return;
+        }
+        if (!is880Family() && state.app === 'cmplx') {
+          const cmplxActs = ['ins:arg(', 'ins:conj(', 'ins:rep(', 'ins:imp(', 'cmplx_to_polar', 'cmplx_to_rect'];
+          if (key === 'RIGHT' || key === 'DOWN') state.ovIdx = (state.ovIdx + 1) % cmplxActs.length;
+          else if (key === 'LEFT' || key === 'UP') state.ovIdx = (state.ovIdx + cmplxActs.length - 1) % cmplxActs.length;
+          else if (key === 'EXE') { runOverlayAction(cmplxActs[state.ovIdx] || cmplxActs[0]); return; }
+          else if (/^[1-6]$/.test(key)) { runOverlayAction(cmplxActs[parseInt(key, 10) - 1]); return; }
           render(); return;
         }
         const list = getCatalogList();
@@ -10988,10 +11584,78 @@
         if (key === 'EXE') { runOverlayAction(state.ovIdx === 0 ? 'rst580_exec' : 'rst580_cancel'); return; }
         return;
       }
+      if (state.overlay === 'table_f' || state.overlay === 'table_g') {
+        const prop = state.overlay === 'table_f' ? 'tblF' : 'tblG';
+        let cur = state[prop] || '';
+        let pos = Math.max(0, Math.min(cur.length, state.tblCursor ?? cur.length));
+        if (key === 'ALPHA') { state.alpha = !state.alpha; state.shift = false; render(); return; }
+        if (key === 'EXE') {
+          clearMods();
+          runOverlayAction(state.overlay === 'table_f' ? (state.tblMode === 'f' ? 'tbl_next_range' : 'tbl_next_g') : 'tbl_next_range');
+          return;
+        }
+        if (key === 'LEFT' || key === 'RIGHT') {
+          if (window.CasioMathPrintEditor) { pos = window.CasioMathPrintEditor.moveCursor(cur, pos, key).cursor; }
+          else { pos = key === 'LEFT' ? (pos > 0 ? pos - 1 : cur.length) : (pos < cur.length ? pos + 1 : 0); }
+          state.tblCursor = pos; render(); return;
+        }
+        if (key === 'DEL') {
+          if (pos > 0 && window.CasioMathPrintEditor) {
+            const d = window.CasioMathPrintEditor.deleteAtCursor(cur, pos);
+            state[prop] = d.expr; state.tblCursor = d.cursor;
+          } else if (pos > 0) {
+            state[prop] = cur.slice(0, pos - 1) + cur.slice(pos); state.tblCursor = pos - 1;
+          }
+          clearMods(); render(); return;
+        }
+        if (window.CasioMathPrintEditor && !state.shift && !state.alpha && ['FRAC','SQRT','POW','LOGB'].includes(key)) {
+          const ins = window.CasioMathPrintEditor.insertTemplate(cur, pos, key);
+          state[prop] = ins.expr; state.tblCursor = ins.cursor; clearMods(); render(); return;
+        }
+        const tMap = {
+          '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
+          DOT:'.', ADD:'+', SUB:'-', MUL:'*', DIV:'/', NEG:'-', LPAREN:'(', RPAREN:')',
+          VAR:'x', SQ:'^2', LN:'ln(', SIN:'sin(', COS:'cos(', TAN:'tan(', PI:'π', INV:'^(-1)'
+        };
+        const sMapT = { SQRT:'cbrt(', POW:'nroot(', SQ:'^3', EXP:'π', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'abs(' };
+        const insStr = state.shift ? sMapT[key] : (state.alpha && key === 'RPAREN' ? 'x' : tMap[key]);
+        if (insStr) {
+          state[prop] = cur.slice(0, pos) + insStr + cur.slice(pos);
+          state.tblCursor = pos + insStr.length;
+        }
+        clearMods(); render(); return;
+      }
+      if (state.overlay === 'table_range') {
+        const keys = ['tblStart', 'tblEnd', 'tblStep'];
+        const curProp = keys[state.tblCur] || 'tblStart';
+        if (key === 'UP') { commitCurrentField([state[curProp]], 0); state.tblCur = (state.tblCur + 2) % 3; state.freshField = true; state.editingField = false; render(); return; }
+        if (key === 'DOWN') { commitCurrentField([state[curProp]], 0); state.tblCur = (state.tblCur + 1) % 3; state.freshField = true; state.editingField = false; render(); return; }
+        if (key === 'EXE') {
+          if (state.tblCur < 2) {
+            state.editingField = false; state.freshField = true; state.tblCur++; render(); return;
+          }
+          if (state.editingField) {
+            state.editingField = false; state.freshField = true; render(); return;
+          }
+          runOverlayAction('run_table'); return;
+        }
+        const nv = editDigitField(state[curProp], key);
+        if (nv !== null) { state[curProp] = nv; render(); }
+        return;
+      }
       if (state.overlay === 'table_res') {
-        const maxP = Math.max(0, Math.ceil(state.tblRows.length / 4) - 1);
-        if (key === 'DOWN') { state.tblPage = Math.min(maxP, state.tblPage + 1); render(); return; }
-        if (key === 'UP') { state.tblPage = Math.max(0, state.tblPage - 1); render(); return; }
+        const totalR = (state.tblRows || []).length;
+        const numC = state.tblHasG !== false ? 3 : 2;
+        if (key === 'DOWN' && totalR) { state.tblRow = Math.min(totalR - 1, (state.tblRow || 0) + 1); render(); return; }
+        if (key === 'UP' && totalR) { state.tblRow = Math.max(0, (state.tblRow || 0) - 1); render(); return; }
+        if (key === 'RIGHT') { state.tblCol = ((state.tblCol || 0) + 1) % numC; render(); return; }
+        if (key === 'LEFT') { state.tblCol = ((state.tblCol || 0) + numC - 1) % numC; render(); return; }
+        if (key === 'EXE') { state.overlay = 'table_f'; state.tblCursor = (state.tblF || '').length; render(); return; }
+        return;
+      }
+      if (state.overlay === 'base' && !is880Family() && !state.shift && !state.alpha) {
+        const bKey = { SQ: 10, POW: 16, LOGB: 2, LN: 8 }[key];
+        if (bKey) { runOverlayAction('base_b:' + bKey); return; }
       }
       if (state.overlay === 'stat' && key === 'EXE') { runStatCalc(); return; }
       if (state.overlay === 'dist' && key === 'EXE') { runDistCalc(); return; }
@@ -11082,6 +11746,9 @@
       saveSession(); clearMods(); render(); return;
     }
 
+    if (key === 'ENG' && !state.alpha && !state.shift && state.app === 'cmplx' && !is880Family()) {
+      insertStr('i'); clearMods(); render(); return;
+    }
     if (key === 'ENG' && !state.alpha && !state.shift) {
       if (typeof state.lastRaw === 'number' && Number.isFinite(state.lastRaw) && state.lastRaw !== 0) {
         if (state.engExp === null) state.engExp = Math.floor(Math.log10(Math.abs(state.lastRaw)) / 3) * 3;
@@ -11167,7 +11834,7 @@
       }
       if (state.cycles.length > 1) {
         const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
-        const recIdx = state.cycles.findIndex(c => c.label === '0.(a)');
+        const recIdx = state.recDec !== false ? state.cycles.findIndex(c => c.label === '0.(a)') : -1;
         if (!is880Family() && decIdx !== -1) {
           if (state.cycleIdx === 0) state.cycleIdx = decIdx;
           else if (state.cycleIdx === decIdx && recIdx !== -1) state.cycleIdx = recIdx;
