@@ -8670,11 +8670,11 @@
     verifyLhs: '2+3×4', verifyOp: '=', verifyRhs: '14', verifyOut: '',
     tblF: 'x^2-1', tblG: '2*x', tblStart: '0', tblEnd: '4', tblStep: '1', tblCur: 0, tblCursor: 5, tblRows: [], tblPage: 0, tblRow: 0, tblCol: 0, tblHasG: true,
     stResRows: [],
-    matSize: 2, matA: [[1, 2], [3, 4]], matB: [[2, 0], [1, 2]], matOut: '',
-    vecDim: 3, vecA: [1, 2, 3], vecB: [4, -5, 6], vecOut: '',
+    matSize: 2, matA: [[1, 2], [3, 4]], matB: [[2, 0], [1, 2]], matOut: '', matLastOp: 'det',
+    vecDim: 3, vecA: [1, 2, 3], vecB: [4, -5, 6], vecOut: '', vecLastOp: 'dot',
     stMode: '1var', stReg: 'lin', stX: '4, 7, 8, 5, 9, 10, 6', stY: '2, 5, 6, 3, 7, 9, 4', stOut: '',
     distType: 'norm_cd', distP1: -1, distP2: 1, distP3: 0, distP4: 1, distOut: '',
-    baseFrom: 10, baseVal: '255', baseVal2: '15', baseOut: '',
+    baseFrom: 10, baseVal: '255', baseVal2: '15', baseOut: '', baseLastOp: '',
     sheet: [['10', '20', '=A1+B1'], ['15', '25', '=A2+B2'], ['25', '45', '=SUM(C1:C2)'], ['=AVG(A1:A3)', '=MIN(B1:B3)', '=MAX(C1:C3)']],
     catSub: null,
     mbType: 'dice', mbCount: 1, mbTrials: 5, mbSame: false, mbRows: [], mbOut: '',
@@ -9004,6 +9004,8 @@
     }
   }
 
+  const REPLACE_ON_NAV_OVERLAYS = new Set(['matrix', 'vector', 'ratio', 'dist', 'base']);
+
   function syncOverlayActiveField() {
     const ov = document.getElementById('lcd-overlay');
     if (!ov || ov.classList.contains('hidden')) return;
@@ -9015,7 +9017,7 @@
       casioInp.overlayKey = key;
       casioInp.activeIdx = 0;
       casioInp.caret = (inputs[0].value || '').length;
-      casioInp.fresh = false;
+      casioInp.fresh = REPLACE_ON_NAV_OVERLAYS.has(state.overlay);
     }
     if (casioInp.activeIdx >= inputs.length) casioInp.activeIdx = inputs.length - 1;
     if (casioInp.activeIdx < 0) casioInp.activeIdx = 0;
@@ -9051,7 +9053,12 @@
     else if (ov === 'verify') runVerifyCalc();
     else if (ov === 'geo_tri') solveGeoTri();
     else if (ov === 'geo_circle') solveGeoCircle();
-    else if (ov === 'base') { updateBaseReadoutInPlace(); }
+    else if (ov === 'matrix') runOverlayAction('mat_op:' + (state.matLastOp || 'det'));
+    else if (ov === 'vector') runOverlayAction('vec_op:' + (state.vecLastOp || 'dot'));
+    else if (ov === 'base') {
+      updateBaseReadoutInPlace();
+      if (state.baseLastOp && casioInp.activeIdx === 1) runOverlayAction('base_op:' + state.baseLastOp);
+    }
     else if (ov === 'sheet') { render(); }
   }
 
@@ -9068,11 +9075,13 @@
     const cols = getOverlayGridCols(inputs.length);
     const isGridMode = ['matrix', 'vector', 'sheet'].includes(state.overlay);
 
+    const replaceOnNav = REPLACE_ON_NAV_OVERLAYS.has(state.overlay);
+
     if (key === 'UP' || key === 'DOWN') {
       const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, key);
       casioInp.activeIdx = next;
       casioInp.caret = (inputs[next].value || '').length;
-      casioInp.fresh = false;
+      casioInp.fresh = replaceOnNav;
       syncOverlayActiveField();
       return true;
     }
@@ -9082,10 +9091,11 @@
         const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, 'PREV');
         casioInp.activeIdx = next;
         casioInp.caret = (inputs[next].value || '').length;
+        casioInp.fresh = replaceOnNav;
       } else {
         casioInp.caret = Math.max(0, casioInp.caret - 1);
+        casioInp.fresh = false;
       }
-      casioInp.fresh = false;
       syncOverlayActiveField();
       return true;
     }
@@ -9096,10 +9106,11 @@
         const next = window.CasioInputManager.computeGridMove(idx, inputs.length, cols, 'NEXT');
         casioInp.activeIdx = next;
         casioInp.caret = (inputs[next].value || '').length;
+        casioInp.fresh = replaceOnNav;
       } else {
         casioInp.caret = Math.min(len, casioInp.caret + 1);
+        casioInp.fresh = false;
       }
-      casioInp.fresh = false;
       syncOverlayActiveField();
       return true;
     }
@@ -9109,7 +9120,7 @@
       if (['matrix', 'vector', 'sheet', 'dist', 'ratio', 'table_in', 'geo_tri', 'geo_circle'].includes(state.overlay) && idx < inputs.length - 1) {
         casioInp.activeIdx = idx + 1;
         casioInp.caret = (inputs[idx + 1].value || '').length;
-        casioInp.fresh = false;
+        casioInp.fresh = replaceOnNav;
         syncOverlayActiveField();
         return true;
       }
@@ -9364,20 +9375,25 @@
       lcdOv.innerHTML = buildOverlayHtml();
       lcdOv.dataset.lastOverlay = state.overlay;
       lcdOv.scrollTop = prevScroll;
-      const focused = lcdOv.querySelector('.focus');
+      const focused = lcdOv.querySelector('.focus, .casio-active-field');
       if (focused) {
-        const titleEl = lcdOv.querySelector('.ov-title');
-        const stickyH = titleEl ? (titleEl.offsetHeight + 4) : 0;
-        const elTop = focused.offsetTop;
-        const elBottom = elTop + focused.offsetHeight;
-        if (lcdOv.clientHeight > 0) {
-          if (elTop < lcdOv.scrollTop + stickyH) {
-            lcdOv.scrollTop = Math.max(0, elTop - stickyH);
-          } else if (elBottom > lcdOv.scrollTop + lcdOv.clientHeight) {
-            lcdOv.scrollTop = Math.max(0, elBottom - lcdOv.clientHeight + 3);
-          }
-        } else if (typeof focused.scrollIntoView === 'function') {
+        const innerGrid = focused.closest('.menu-580-grid');
+        if (innerGrid && typeof focused.scrollIntoView === 'function') {
           focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+        } else {
+          const titleEl = lcdOv.querySelector('.ov-title');
+          const stickyH = titleEl ? (titleEl.offsetHeight + 4) : 0;
+          const elTop = focused.offsetTop;
+          const elBottom = elTop + focused.offsetHeight;
+          if (lcdOv.clientHeight > 0) {
+            if (elTop < lcdOv.scrollTop + stickyH) {
+              lcdOv.scrollTop = Math.max(0, elTop - stickyH);
+            } else if (elBottom > lcdOv.scrollTop + lcdOv.clientHeight) {
+              lcdOv.scrollTop = Math.max(0, elBottom - lcdOv.clientHeight + 3);
+            }
+          } else if (typeof focused.scrollIntoView === 'function') {
+            focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
+          }
         }
         if (focused.classList && focused.classList.contains('eq-coef') && typeof focused.scrollIntoView === 'function') {
           focused.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
@@ -10037,9 +10053,9 @@
     }
     if (state.overlay === 'solver') {
       return `<div class="ov-title"><span>${L.solverTitle}</span><button type="button" class="ov-btn active" data-ov="run_solver">${L.solve}</button></div>
-        <div style="font-size:8.5px;font-weight:700;color:var(--lcd-2);margin-bottom:2px;">${L.inputEq}</div>
-        <div style="margin-bottom:4px;"><input id="ov-solver-in" class="ov-input focus" style="width:100%;" placeholder="${escapeHtml(L.inputEq)}" value="${escapeHtml(state.solverExpr)}" /></div>
-        <div style="font-weight:800;font-size:10.5px;">${escapeHtml(state.eqResults[0] || 'f(x)=g(x) → EXE')}</div>`;
+        <div style="font-size:calc(4.7 * var(--px));font-weight:700;color:var(--lcd-2);margin-bottom:calc(1 * var(--px));">${L.inputEq}</div>
+        <div style="margin-bottom:calc(1.6 * var(--px));"><input id="ov-solver-in" class="ov-input" style="width:100%;" placeholder="${escapeHtml(L.inputEq)}" value="${escapeHtml(state.solverExpr)}" /></div>
+        <div style="font-weight:800;font-size:calc(6.2 * var(--px));">${escapeHtml(state.eqResults[0] || 'f(x)=g(x) → EXE')}</div>`;
     }
     if (state.overlay === 'ineq_sel') {
       const forms = { 2: 'ax²+bx+c', 3: 'ax³+bx²+cx+d', 4: 'ax⁴+bx³+cx²+dx+e' };
@@ -10100,12 +10116,12 @@
       return `<div class="ov-title">
         <span><button type="button" class="ov-btn ${m==='x_num'?'active':''}" data-ov="rat_m:x_num">a:b=x:d</button> <button type="button" class="ov-btn ${m==='x_den'?'active':''}" data-ov="rat_m:x_den">a:b=c:x</button></span>
         <button type="button" class="ov-btn active" data-ov="run_ratio">${L.solve}</button></div>
-        <div style="display:flex;gap:4px;margin-bottom:4px;">
-          <span>a:<input data-rat="0" class="ov-input" style="width:44px;" value="${escapeHtml(state.ratioVals[0])}" /></span>
-          <span>b:<input data-rat="1" class="ov-input" style="width:44px;" value="${escapeHtml(state.ratioVals[1])}" /></span>
-          <span>${m==='x_num'?'d':'c'}:<input data-rat="2" class="ov-input" style="width:44px;" value="${escapeHtml(state.ratioVals[2])}" /></span>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(1.6 * var(--px));align-items:center;flex-wrap:wrap;">
+          <span>a:<input data-rat="0" class="ov-input" style="width:calc(26 * var(--px));" value="${escapeHtml(state.ratioVals[0])}" /></span>
+          <span>b:<input data-rat="1" class="ov-input" style="width:calc(26 * var(--px));" value="${escapeHtml(state.ratioVals[1])}" /></span>
+          <span>${m==='x_num'?'d':'c'}:<input data-rat="2" class="ov-input" style="width:calc(26 * var(--px));" value="${escapeHtml(state.ratioVals[2])}" /></span>
         </div>
-        <div style="font-weight:800;font-size:11px;">${escapeHtml(state.ratioOut || 'EXE')}</div>`;
+        <div style="font-weight:800;font-size:calc(6.4 * var(--px));">${escapeHtml(state.ratioOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'table_f' || state.overlay === 'table_g') {
       const isF = state.overlay === 'table_f';
@@ -10184,32 +10200,35 @@
     }
     if (state.overlay === 'matrix') {
       const n = state.matSize;
-      const w = n >= 6 ? 18 : (n >= 4 ? 22 : 30);
-      return `<div class="ov-title"><span>${L.matrixTitle} ${n}×${n}</span><span>${[2,3,4,5,6,7].map(sz => `<button type="button" class="ov-btn ${n===sz?'active':''}" data-ov="mat_sz:${sz}">${sz}</button>`).join('')}</span></div>
-        <div style="display:flex;gap:5px;margin-bottom:3px;overflow-x:auto;">
-          <div><strong>A:</strong>${state.matA.map((r,ri)=>`<div style="display:flex;gap:1px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="A:${ri}:${ci}" class="ov-input" style="width:${w}px;padding:1px 2px;font-size:10px;" value="${v}" />`).join('')}</div>`).join('')}</div>
-          <div><strong>B:</strong>${state.matB.map((r,ri)=>`<div style="display:flex;gap:1px;margin-bottom:1px;">${r.map((v,ci)=>`<input data-mat="B:${ri}:${ci}" class="ov-input" style="width:${w}px;padding:1px 2px;font-size:10px;" value="${v}" />`).join('')}</div>`).join('')}</div>
+      const wPx = n >= 6 ? 13 : (n >= 4 ? 17 : (n === 3 ? 21 : 25));
+      const fPx = n >= 5 ? 4.3 : 4.9;
+      const curOp = state.matLastOp || 'det';
+      return `<div class="ov-title" style="margin-bottom:calc(0.7 * var(--px));padding-bottom:calc(0.5 * var(--px));"><span>${L.matrixTitle} ${n}×${n}</span><span>${[2,3,4,5,6,7].map(sz => `<button type="button" class="ov-btn ${n===sz?'active':''}" style="padding:0 calc(1.4 * var(--px));font-size:calc(4.4 * var(--px));" data-ov="mat_sz:${sz}">${sz}</button>`).join('')}</span></div>
+        <div style="display:flex;gap:calc(3 * var(--px));margin-bottom:calc(0.9 * var(--px));overflow-x:auto;scrollbar-width:none;">
+          <div><strong style="font-size:calc(4.6 * var(--px));">A:</strong>${state.matA.map((r,ri)=>`<div style="display:flex;gap:calc(0.8 * var(--px));margin-bottom:calc(0.6 * var(--px));">${r.map((v,ci)=>`<input data-mat="A:${ri}:${ci}" class="ov-input" style="width:calc(${wPx} * var(--px));padding:calc(0.35 * var(--px)) calc(1 * var(--px));font-size:calc(${fPx} * var(--px));text-align:right;" value="${v}" />`).join('')}</div>`).join('')}</div>
+          <div><strong style="font-size:calc(4.6 * var(--px));">B:</strong>${state.matB.map((r,ri)=>`<div style="display:flex;gap:calc(0.8 * var(--px));margin-bottom:calc(0.6 * var(--px));">${r.map((v,ci)=>`<input data-mat="B:${ri}:${ci}" class="ov-input" style="width:calc(${wPx} * var(--px));padding:calc(0.35 * var(--px)) calc(1 * var(--px));font-size:calc(${fPx} * var(--px));text-align:right;" value="${v}" />`).join('')}</div>`).join('')}</div>
         </div>
-        <div style="display:flex;gap:2px;flex-wrap:wrap;margin-bottom:2px;">${[['add','A+B'],['sub','A−B'],['mul','A×B'],['det','det(A)'],['inv','A⁻¹'],['tr','Aᵀ'],['axb','Ax=B₁']].map(([o,l])=>`<button type="button" class="ov-btn" data-ov="mat_op:${o}">${l}</button>`).join('')}</div>
-        <div style="font-weight:800;word-break:break-word;">${escapeHtml(state.matOut)}</div>`;
+        <div style="display:flex;gap:calc(1 * var(--px));flex-wrap:wrap;margin-bottom:calc(0.7 * var(--px));">${[['add','A+B'],['sub','A−B'],['mul','A×B'],['det','det(A)'],['inv','A⁻¹'],['tr','Aᵀ'],['axb','Ax=B₁']].map(([o,l])=>`<button type="button" class="ov-btn ${curOp===o?'active':''}" style="padding:calc(0.3 * var(--px)) calc(1.5 * var(--px));font-size:calc(4.5 * var(--px));" data-ov="mat_op:${o}">${l}</button>`).join('')}</div>
+        <div style="font-weight:900;font-size:calc(5.6 * var(--px));line-height:1.15;word-break:break-word;">${escapeHtml(state.matOut)}</div>`;
     }
     if (state.overlay === 'vector') {
+      const curOp = state.vecLastOp || 'dot';
       return `<div class="ov-title" style="margin-bottom:calc(0.8 * var(--px));padding-bottom:calc(0.6 * var(--px));"><span>${L.vectorTitle} ${state.vecDim}D</span><span>${[2,3].map(d=>`<button type="button" class="ov-btn ${state.vecDim===d?'active':''}" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="vec_dim:${d}">${d}D</button>`).join('')}</span></div>
-        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(0.8 * var(--px));align-items:center;"><strong>A:</strong>${state.vecA.map((v,i)=>`<input data-vec="A:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));" value="${v}" />`).join('')}</div>
-        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(1 * var(--px));align-items:center;"><strong>B:</strong>${state.vecB.map((v,i)=>`<input data-vec="B:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));" value="${v}" />`).join('')}</div>
-        <div style="display:flex;gap:calc(1.2 * var(--px));flex-wrap:wrap;margin-bottom:calc(0.8 * var(--px));">${[['add','A+B'],['sub','A−B'],['dot','A·B'],['cross','A×B'],['ang','∠'],['len','|A|']].map(([o,l])=>`<button type="button" class="ov-btn" style="padding:calc(0.4 * var(--px)) calc(1.8 * var(--px));font-size:calc(4.8 * var(--px));" data-ov="vec_op:${o}">${l}</button>`).join('')}</div>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(0.8 * var(--px));align-items:center;"><strong>A:</strong>${state.vecA.map((v,i)=>`<input data-vec="A:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));text-align:right;" value="${v}" />`).join('')}</div>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(1 * var(--px));align-items:center;"><strong>B:</strong>${state.vecB.map((v,i)=>`<input data-vec="B:${i}" class="ov-input" style="width:calc(28 * var(--px));padding:0 calc(1.5 * var(--px));font-size:calc(5.2 * var(--px));text-align:right;" value="${v}" />`).join('')}</div>
+        <div style="display:flex;gap:calc(1.2 * var(--px));flex-wrap:wrap;margin-bottom:calc(0.8 * var(--px));">${[['add','A+B'],['sub','A−B'],['dot','A·B'],['cross','A×B'],['ang','∠'],['len','|A|']].map(([o,l])=>`<button type="button" class="ov-btn ${curOp===o?'active':''}" style="padding:calc(0.4 * var(--px)) calc(1.8 * var(--px));font-size:calc(4.8 * var(--px));" data-ov="vec_op:${o}">${l}</button>`).join('')}</div>
         <div style="font-weight:900;font-size:calc(6.2 * var(--px));line-height:1.15;">${escapeHtml(state.vecOut)}</div>`;
     }
     if (state.overlay === 'stat') {
-      return `<div class="ov-title">
-        <span><button type="button" class="ov-btn ${state.stMode==='1var'?'active':''}" data-ov="st_m:1var">${L.stat1Var}</button> <button type="button" class="ov-btn ${state.stMode==='2var'?'active':''}" data-ov="st_m:2var">${L.stat2Var}</button></span>
-        <button type="button" class="ov-btn active" data-ov="run_stat">${L.calcBtn}</button></div>
-        ${state.stMode==='2var'?`<div style="display:flex;gap:2px;margin-bottom:2px;">${[['lin','a+bx'],['quad','ax²+bx+c'],['log','ln'],['exp','e^bx'],['pow','x^b']].map(([k,l])=>`<button type="button" class="ov-btn ${state.stReg===k?'active':''}" data-ov="st_reg:${k}">${l}</button>`).join('')}</div>`:''}
-        <div style="display:flex;gap:3px;margin-bottom:2px;"><strong>x:</strong><input id="ov-st-x" class="ov-input" style="flex:1;" value="${escapeHtml(state.stX)}" /></div>
-        ${state.stMode==='2var'?`<div style="display:flex;gap:3px;margin-bottom:2px;"><strong>y:</strong><input id="ov-st-y" class="ov-input" style="flex:1;" value="${escapeHtml(state.stY)}" /></div>`:''}
+      return `<div class="ov-title" style="margin-bottom:calc(0.8 * var(--px));padding-bottom:calc(0.5 * var(--px));">
+        <span><button type="button" class="ov-btn ${state.stMode==='1var'?'active':''}" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="st_m:1var">${L.stat1Var}</button> <button type="button" class="ov-btn ${state.stMode==='2var'?'active':''}" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="st_m:2var">${L.stat2Var}</button></span>
+        <button type="button" class="ov-btn active" style="padding:0 calc(2 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="run_stat">${L.calcBtn}</button></div>
+        ${state.stMode==='2var'?`<div style="display:flex;gap:calc(1 * var(--px));margin-bottom:calc(0.8 * var(--px));flex-wrap:wrap;">${[['lin','a+bx'],['quad','ax²+bx+c'],['log','ln'],['exp','e^bx'],['pow','x^b']].map(([k,l])=>`<button type="button" class="ov-btn ${state.stReg===k?'active':''}" style="padding:0 calc(1.5 * var(--px));font-size:calc(4.4 * var(--px));" data-ov="st_reg:${k}">${l}</button>`).join('')}</div>`:''}
+        <div style="display:flex;gap:calc(1.5 * var(--px));margin-bottom:calc(0.8 * var(--px));align-items:center;"><strong>x:</strong><input id="ov-st-x" class="ov-input" style="flex:1;min-width:0;" placeholder="2,4,6,8 (SHIFT+))" value="${escapeHtml(state.stX)}" /></div>
+        ${state.stMode==='2var'?`<div style="display:flex;gap:calc(1.5 * var(--px));margin-bottom:calc(0.8 * var(--px));align-items:center;"><strong>y:</strong><input id="ov-st-y" class="ov-input" style="flex:1;min-width:0;" value="${escapeHtml(state.stY)}" /></div>`:''}
         ${(state.stMode === '1var' && state.stResRows && state.stResRows.length)
           ? `<div class="stat-res-grid">${state.stResRows.map(([k, v]) => `<div class="stat-kv"><span>${k}</span><span>${escapeHtml(v)}</span></div>`).join('')}</div>`
-          : `<div style="font-weight:800;">${escapeHtml(state.stOut || 'EXE')}</div>`}`;
+          : `<div style="font-weight:800;font-size:calc(5.2 * var(--px));">${escapeHtml(state.stOut || 'EXE (SHIFT+) = ,)')}</div>`}`;
     }
     if (state.overlay === 'dist') {
       const types = [['norm_cd','NormCD'],['norm_pd','NormPD'],['inv_norm','InvN'],['binom_pd','BinPD'],['binom_cd','BinCD'],['inv_binom','InvB'],['pois_pd','PoiPD'],['pois_cd','PoiCD'],['inv_pois','InvP']];
@@ -10223,17 +10242,18 @@
         : (state.distType === 'norm_pd' || state.distType === 'inv_norm') ? [state.distP1, state.distP3, state.distP4]
         : (state.distType === 'binom_pd' || state.distType === 'binom_cd' || state.distType === 'inv_binom') ? [state.distP1, state.distP2, state.distP3]
         : [state.distP1, state.distP2];
-      return `<div class="ov-title"><span>${L.distTitle}</span><button type="button" class="ov-btn active" data-ov="run_dist">${L.calcBtn}</button></div>
-        <div style="display:flex;gap:2px;margin-bottom:3px;flex-wrap:wrap;">${types.map(([k,l])=>`<button type="button" class="ov-btn ${state.distType===k?'active':''}" data-ov="dist_t:${k}">${l}</button>`).join('')}</div>
-        <div style="display:flex;gap:3px;margin-bottom:3px;flex-wrap:wrap;">${lbls.map((l,i)=>`<span>${l}:<input data-dist="${i}" class="ov-input" style="width:38px;" value="${vals[i]}" /></span>`).join('')}</div>
-        <div style="font-weight:800;">${escapeHtml(state.distOut || 'EXE')}</div>`;
+      return `<div class="ov-title"><span>${L.distTitle}</span><button type="button" class="ov-btn active" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="run_dist">${L.calcBtn}</button></div>
+        <div style="display:flex;gap:calc(1 * var(--px));margin-bottom:calc(1 * var(--px));flex-wrap:wrap;">${types.map(([k,l])=>`<button type="button" class="ov-btn ${state.distType===k?'active':''}" style="padding:0 calc(1.4 * var(--px));font-size:calc(4.4 * var(--px));" data-ov="dist_t:${k}">${l}</button>`).join('')}</div>
+        <div style="display:flex;gap:calc(1.6 * var(--px));margin-bottom:calc(1 * var(--px));flex-wrap:wrap;align-items:center;">${lbls.map((l,i)=>`<span>${l}:<input data-dist="${i}" class="ov-input" style="width:calc(24 * var(--px));text-align:right;" value="${vals[i]}" /></span>`).join('')}</div>
+        <div style="font-weight:800;font-size:calc(5.6 * var(--px));">${escapeHtml(state.distOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'base') {
       const bc = formatBaseConversions(state.baseVal, state.baseFrom);
-      return `<div class="ov-title"><span>${L.baseTitle}</span><span>${[[10,'DEC'],[16,'HEX'],[2,'BIN'],[8,'OCT']].map(([b,l])=>`<button type="button" class="ov-btn ${state.baseFrom===b?'active':''}" data-ov="base_b:${b}">${l}</button>`).join('')}</span></div>
-        <div style="display:flex;gap:4px;margin-bottom:3px;"><input id="ov-base-v1" class="ov-input focus" style="flex:1;" value="${escapeHtml(state.baseVal)}" /><input id="ov-base-v2" class="ov-input" style="width:52px;" value="${escapeHtml(state.baseVal2)}" /></div>
-        <div class="ov-grid-2" style="font-weight:800;margin-bottom:3px;"><div id="base-out-dec">DEC:${bc.dec}</div><div id="base-out-hex">HEX:${bc.hex}</div><div id="base-out-bin">BIN:${bc.bin}</div><div id="base-out-oct">OCT:${bc.oct}</div></div>
-        <div style="display:flex;gap:3px;align-items:center;">${['AND','OR','XOR','NOT'].map(o=>`<button type="button" class="ov-btn" data-ov="base_op:${o}">${o}</button>`).join('')}<strong id="base-out-op" style="margin-left:4px;">${escapeHtml(state.baseOut)}</strong></div>`;
+      const curOp = state.baseLastOp || '';
+      return `<div class="ov-title" style="margin-bottom:calc(0.8 * var(--px));padding-bottom:calc(0.5 * var(--px));"><span>${L.baseTitle}</span><span>${[[10,'DEC'],[16,'HEX'],[2,'BIN'],[8,'OCT']].map(([b,l])=>`<button type="button" class="ov-btn ${state.baseFrom===b?'active':''}" style="padding:0 calc(1.5 * var(--px));font-size:calc(4.5 * var(--px));" data-ov="base_b:${b}">${l}</button>`).join('')}</span></div>
+        <div style="display:flex;gap:calc(2 * var(--px));margin-bottom:calc(1 * var(--px));"><input id="ov-base-v1" class="ov-input" style="flex:1;min-width:0;text-align:right;" value="${escapeHtml(state.baseVal)}" /><input id="ov-base-v2" class="ov-input" style="width:calc(36 * var(--px));text-align:right;" value="${escapeHtml(state.baseVal2)}" /></div>
+        <div class="ov-grid-2" style="font-weight:800;font-size:calc(4.9 * var(--px));gap:calc(0.8 * var(--px)) calc(2.5 * var(--px));margin-bottom:calc(1 * var(--px));"><div id="base-out-dec">DEC:${bc.dec}</div><div id="base-out-hex">HEX:${bc.hex}</div><div id="base-out-bin" style="word-break:break-all;">BIN:${bc.bin}</div><div id="base-out-oct">OCT:${bc.oct}</div></div>
+        <div style="display:flex;gap:calc(1.2 * var(--px));align-items:center;flex-wrap:wrap;">${['AND','OR','XOR','NOT'].map(o=>`<button type="button" class="ov-btn ${curOp===o?'active':''}" style="padding:calc(0.3 * var(--px)) calc(1.5 * var(--px));font-size:calc(4.5 * var(--px));" data-ov="base_op:${o}">${o}</button>`).join('')}<strong id="base-out-op" style="margin-left:auto;font-size:calc(5.2 * var(--px));">${escapeHtml(state.baseOut)}</strong></div>`;
     }
     if (state.overlay === 'reset_menu') {
       const vi = prefs.lang === 'vi';
@@ -10262,14 +10282,14 @@
     }
     if (state.overlay === 'verify') {
       const ops = ['=', '≠', '<', '≤', '>', '≥'];
-      return `<div class="ov-title"><span>${L.verifyTitle || 'VERIFY'}</span><button type="button" class="ov-btn active" data-ov="run_verify">${L.verifyBtn || 'Check'}</button></div>
-        <div style="display:flex;gap:2px;margin-bottom:3px;flex-wrap:wrap;">${ops.map(op => `<button type="button" class="ov-btn ${state.verifyOp === op ? 'active' : ''}" data-ov="ver_op:${op}">${op}</button>`).join('')}</div>
-        <div style="display:flex;align-items:center;gap:3px;margin-bottom:3px;">
-          <input id="ov-ver-lhs" class="ov-input focus" style="flex:1;min-width:0;" value="${escapeHtml(state.verifyLhs)}" />
-          <strong style="padding:0 2px;">${escapeHtml(state.verifyOp)}</strong>
+      return `<div class="ov-title"><span>${L.verifyTitle || 'VERIFY'}</span><button type="button" class="ov-btn active" style="padding:0 calc(1.8 * var(--px));font-size:calc(4.6 * var(--px));" data-ov="run_verify">${L.verifyBtn || 'Check'}</button></div>
+        <div style="display:flex;gap:calc(1 * var(--px));margin-bottom:calc(1.2 * var(--px));flex-wrap:wrap;">${ops.map(op => `<button type="button" class="ov-btn ${state.verifyOp === op ? 'active' : ''}" style="padding:0 calc(1.6 * var(--px));font-size:calc(4.8 * var(--px));" data-ov="ver_op:${op}">${op}</button>`).join('')}</div>
+        <div style="display:flex;align-items:center;gap:calc(1.5 * var(--px));margin-bottom:calc(1.2 * var(--px));">
+          <input id="ov-ver-lhs" class="ov-input" style="flex:1;min-width:0;" value="${escapeHtml(state.verifyLhs)}" />
+          <strong style="padding:0 calc(1 * var(--px));">${escapeHtml(state.verifyOp)}</strong>
           <input id="ov-ver-rhs" class="ov-input" style="flex:1;min-width:0;" value="${escapeHtml(state.verifyRhs)}" />
         </div>
-        <div style="font-weight:900;">${escapeHtml(state.verifyOut || 'EXE')}</div>`;
+        <div style="font-weight:900;font-size:calc(5.6 * var(--px));">${escapeHtml(state.verifyOut || 'EXE')}</div>`;
     }
     if (state.overlay === 'sheet') {
       return `<div class="ov-title"><span>${L.sheetTitle} (A1..C4)</span><button type="button" class="ov-btn active" data-ov="run_sheet">${L.recalc}</button></div>
@@ -11450,6 +11470,7 @@
     }
     else if (act.startsWith('mat_op:')) {
       const op = act.slice(7), A = state.matA.map(r => r.map(v => Number(v) || 0)), B = state.matB.map(r => r.map(v => Number(v) || 0)), n = state.matSize;
+      state.matLastOp = op;
       const fm = (M) => M.map(r => '[' + r.map(v => formatNum(v)).join(' ') + ']').join(' ');
       if (op === 'det') state.matOut = `det(A) = ${formatNum(matDet(A))}`;
       else if (op === 'inv') { const iv = matInv(A); state.matOut = iv ? `A⁻¹ = ${fm(iv)}` : 'det=0'; }
@@ -11467,6 +11488,7 @@
     else if (act.startsWith('vec_dim:')) { const d = parseInt(act.slice(8), 10); state.vecDim = d; state.vecA = d === 2 ? [3, 4] : [1, 2, 3]; state.vecB = d === 2 ? [1, 2] : [4, -5, 6]; state.vecOut = ''; render(); }
     else if (act.startsWith('vec_op:')) {
       const op = act.slice(7), A = state.vecA.map(v => Number(v) || 0), B = state.vecB.map(v => Number(v) || 0), dot = A.reduce((s, v, i) => s + v * B[i], 0), lA = Math.hypot(...A), lB = Math.hypot(...B);
+      state.vecLastOp = op;
       if (op === 'add') state.vecOut = `(${A.map((v,i)=>formatNum(v+B[i])).join(', ')})`;
       else if (op === 'sub') state.vecOut = `(${A.map((v,i)=>formatNum(v-B[i])).join(', ')})`;
       else if (op === 'dot') state.vecOut = `A·B = ${formatNum(dot)}`;
@@ -11500,6 +11522,7 @@
     }
     else if (act.startsWith('base_op:')) {
       const op = act.slice(8), a = parseBaseStrict(state.baseVal, state.baseFrom), b = parseBaseStrict(state.baseVal2, state.baseFrom);
+      state.baseLastOp = op;
       state.baseOut = (!Number.isFinite(a) || (op !== 'NOT' && !Number.isFinite(b))) ? 'ERR'
         : `${op}=${((op === 'AND' ? a & b : op === 'OR' ? a | b : op === 'XOR' ? a ^ b : ~a) >>> 0).toString(state.baseFrom).toUpperCase()}`;
       render();
@@ -11962,7 +11985,7 @@
         if (state.overlay === 'func_edit') { state.funcEditBuf = ''; render(); return; }
         if (['eq_sel','eq_sub','ineq_sel','ineq_op'].includes(state.overlay)) { state.ovIdx = 0; render(); return; }
         // Popup menus (HOME/MENU, SETTINGS, CATALOG, TOOLS, CONSTS, CONV, PTABLE): close popup and stay in current app!
-        const appOvMap = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_in', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
+        const appOvMap = { calc: 'none', cmplx: 'none', eq: 'eq_sel', ineq: 'ineq_sel', verify: 'verify', ratio: 'ratio', table: 'table_f', matrix: 'matrix', vector: 'vector', stat: 'stat', dist: 'dist', base: 'base', sheet: 'sheet', mathbox: 'mathbox', geometry: 'geometry' };
         state.overlay = appOvMap[state.app] || 'none';
         render(); return;
       }
@@ -12310,6 +12333,8 @@
         const cnt = state.ineqDeg + 1;
         if (key === 'RIGHT') { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = (state.ineqCur + 1) % cnt; state.ineqOut = ''; render(); return; }
         if (key === 'LEFT') { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = (state.ineqCur + cnt - 1) % cnt; state.ineqOut = ''; render(); return; }
+        if (key === 'DOWN' && cnt >= 4 && state.ineqCur < 3) { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = Math.min(cnt - 1, state.ineqCur + 3); state.ineqOut = ''; render(); return; }
+        if (key === 'UP' && cnt >= 4 && state.ineqCur >= 3) { commitCurrentField(state.ineqCoeffs, state.ineqCur); state.ineqCur = Math.max(0, state.ineqCur - 3); state.ineqOut = ''; render(); return; }
         if (key === 'EXE') {
           if (window.CasioEqIneqUI) {
             const mv = window.CasioEqIneqUI.advanceGridOnEnter(state.ineqCur, cnt, state.editingField);
@@ -12384,9 +12409,9 @@
         const tMap = {
           '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
           DOT:'.', ADD:'+', SUB:'-', MUL:'*', DIV:'/', NEG:'-', LPAREN:'(', RPAREN:')',
-          VAR:'x', SQ:'^2', LN:'ln(', SIN:'sin(', COS:'cos(', TAN:'tan(', PI:'π', INV:'^(-1)'
+          VAR:'x', SQ:'^2', LN:'ln(', SIN:'sin(', COS:'cos(', TAN:'tan(', PI:'π', INV:'^(-1)', EXP:'*10^('
         };
-        const sMapT = { SQRT:'cbrt(', POW:'nroot(', SQ:'^3', EXP:'π', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'abs(' };
+        const sMapT = { SQRT:'cbrt(', POW:'nroot(', SQ:'^3', EXP:'π', LOGB:'10^(', LN:'e^(', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'abs(' };
         const insStr = state.shift ? sMapT[key] : (state.alpha ? ({ LPAREN:'x', RPAREN:'y' }[key]) : tMap[key]);
         if (insStr) {
           state[prop] = cur.slice(0, pos) + insStr + cur.slice(pos);
