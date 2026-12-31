@@ -7730,9 +7730,9 @@
           tokens.push({ t: 'op', v: ch }); i++; continue;
         }
       }
-      if (/[a-zA-Z_]/.test(ch)) {
+        if (/[a-zA-Z_]/.test(ch)) {
         let id = ''; while (i < expr.length && /[a-zA-Z0-9_]/.test(expr[i])) id += expr[i++];
-        if (id === 'P' || id === 'C') tokens.push({ t: 'op', v: id }); else tokens.push({ t: 'id', v: id });
+        tokens.push({ t: 'id', v: id });
         continue;
       }
       if ('+-*/^(),!%'.includes(ch)) { tokens.push({ t: ch === '(' || ch === ')' || ch === ',' ? ch : 'op', v: ch }); i++; continue; }
@@ -8654,6 +8654,7 @@
     solveExpr: '', solveVars: [], solveIdx: 0, solveBuf: '', solveEditing: false, solveConfirmed: false, solveOut: null,
     history: [],
     histIdx: -1,
+    undoStack: [],
     ovIdx: 0,
     freshField: true,
     editingField: false,
@@ -10452,9 +10453,48 @@
      MODULE 8: ACTIONS & HARDWARE KEY HANDLER
      ========================================================================= */
   function clearMods() { state.shift = false; state.alpha = false; state.hypMode = false; }
+  function pushUndo() {
+    if (!Array.isArray(state.undoStack)) state.undoStack = [];
+    const top = state.undoStack[state.undoStack.length - 1];
+    if (top && top.expr === state.expr && top.cursor === state.cursor && top.justEval === state.justEval) return;
+    state.undoStack.push({
+      expr: state.expr,
+      cursor: state.cursor,
+      lastDisp: state.lastDisp,
+      lastHtml: state.lastHtml,
+      justEval: state.justEval
+    });
+    if (state.undoStack.length > 30) state.undoStack.shift();
+  }
+  function performUndo() {
+    if (!Array.isArray(state.undoStack) || !state.undoStack.length) {
+      showToast(prefs.lang === 'en' ? 'Nothing to undo' : 'Không có bước để hoàn tác');
+      clearMods(); render(); return false;
+    }
+    const snap = state.undoStack.pop();
+    state.expr = snap.expr;
+    state.cursor = Math.max(0, Math.min(snap.expr.length, snap.cursor ?? snap.expr.length));
+    state.lastDisp = snap.lastDisp;
+    state.lastHtml = snap.lastHtml;
+    state.justEval = Boolean(snap.justEval);
+    state.histIdx = -1;
+    state.hint = 'UNDO';
+    clearMods(); render();
+    return true;
+  }
+  function autoCloseTrailingParens(raw) {
+    const s = String(raw || '');
+    let open = 0, close = 0;
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] === '(') open++;
+      else if (s[i] === ')') close++;
+    }
+    return open > close ? s + ')'.repeat(open - close) : s;
+  }
   function insertStr(str) {
+    pushUndo();
     if (state.justEval) {
-      state.expr = /^[+\-*/^!%]/.test(str) ? 'Ans' : '';
+      state.expr = /^(?:[+\-*/^!%÷]|P$|C$)/.test(str) ? 'Ans' : '';
       state.cursor = state.expr.length; state.justEval = false;
     }
     state.histIdx = -1;
@@ -10933,18 +10973,19 @@
   }
 
   function evalAndStoreResult(exprStr, pushHistory = true) {
+    const evalExprStr = autoCloseTrailingParens(exprStr);
     let exactVal = null;
     let exactCycles = null;
-    if (state.app !== 'cmplx' && window.CasioMathParser && window.CasioFormatter && !exprStr.includes('÷R')) {
+    if (state.app !== 'cmplx' && window.CasioMathParser && window.CasioFormatter && !evalExprStr.includes('÷R')) {
       try {
-        const ast = window.CasioMathParser.parseToAST(exprStr);
+        const ast = window.CasioMathParser.parseToAST(evalExprStr);
         exactVal = window.CasioMathParser.evalASTExact(ast, { angleUnit: state.angle, varsMap: mergeVarsWithExact() });
         if (exactVal) exactCycles = window.CasioFormatter.buildExactCycles(exactVal, state.fmt, state.ioMode);
       } catch (exErr) {
         if (/Chia cho 0|Length ERROR|Stack ERROR|Syntax ERROR/i.test(exErr.message || '')) throw exErr;
       }
     }
-    const res = exactVal ? exactVal.toNumber() : evalExpression(exprStr, {}, state.app === 'cmplx', state.angle, state.vars);
+    const res = exactVal ? exactVal.toNumber() : evalExpression(evalExprStr, {}, state.app === 'cmplx', state.angle, state.vars);
     state.lastRaw = res; state.engExp = null;
     state.vars.PreAns = state.vars.Ans;
     state.vars.Ans = (res && res._pair) ? res.primary : res;
@@ -11763,15 +11804,17 @@
         }
         return;
       }
+      if (key === 'SHIFT') { state.shift = !state.shift; state.alpha = false; render(); return; }
       const promptMap = {
         '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
         DOT:'.', NEG:'-', SUB:'-', ADD:'+', MUL:'*', DIV:'/', FRAC:'/',
-        LPAREN:'(', RPAREN:')', PI:'π', ANS:'Ans'
+        LPAREN:'(', RPAREN:')', PI:'π', ANS:'Ans', SQRT:'sqrt(', POW:'^', EXP:'*10^('
       };
-      if (promptMap[key]) {
-        const ch = promptMap[key];
+      const ch = (state.shift && key === 'EXP') ? 'π' : promptMap[key];
+      if (ch) {
         if (!state[editKey]) { state[bufKey] = ch; state[editKey] = true; state[confKey] = false; }
         else state[bufKey] += ch;
+        state.shift = false;
         render(); return;
       }
       return;
@@ -11803,6 +11846,16 @@
     }
 
     if (state.overlay === 'solve_res') {
+      if (key === 'FORMAT') {
+        if (state.cycles.length > 1) {
+          const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+          if (decIdx !== -1) state.cycleIdx = state.cycleIdx === 0 ? decIdx : 0;
+          else state.cycleIdx = (state.cycleIdx + 1) % state.cycles.length;
+          const c = state.cycles[state.cycleIdx];
+          state.lastDisp = c.text; state.lastHtml = c.html; state.hint = c.exact ? 'EXACT' : '';
+        }
+        render(); return;
+      }
       if (key === 'EXE') {
         const targetIdx = Math.max(0, state.solveVars.length - 1);
         state.solveIdx = targetIdx; state.solveEditing = false; state.solveConfirmed = false; state.solveBuf = '';
@@ -11827,7 +11880,7 @@
       if (key === 'UP') { state.ovIdx = (state.ovIdx - 2 >= 0) ? state.ovIdx - 2 : (state.ovIdx % 2 === 0 ? 8 : 9); render(); return; }
       if (key === 'EXE') { runOverlayAction('rcl_pick:' + order[state.ovIdx]); return; }
       if (key === 'AC' || key === 'STO') { state.overlay = 'none'; clearMods(); render(); return; }
-      const shortcut = { NEG:'A', DMS:'B', INV:'C', SIN:'D', COS:'E', TAN:'F', MPLUS:'M', RPAREN:'x', FORMAT:'y' };
+      const shortcut = { NEG:'A', DMS:'B', INV:'C', SIN:'D', COS:'E', TAN:'F', MPLUS:'M', LPAREN:'x', VAR:'x', RPAREN:'y', FORMAT:'z' };
       if (shortcut[key]) { runOverlayAction('rcl_pick:' + shortcut[key]); return; }
       return;
     }
@@ -12334,7 +12387,7 @@
           VAR:'x', SQ:'^2', LN:'ln(', SIN:'sin(', COS:'cos(', TAN:'tan(', PI:'π', INV:'^(-1)'
         };
         const sMapT = { SQRT:'cbrt(', POW:'nroot(', SQ:'^3', EXP:'π', SIN:'asin(', COS:'acos(', TAN:'atan(', LPAREN:'abs(' };
-        const insStr = state.shift ? sMapT[key] : (state.alpha && key === 'RPAREN' ? 'x' : tMap[key]);
+        const insStr = state.shift ? sMapT[key] : (state.alpha ? ({ LPAREN:'x', RPAREN:'y' }[key]) : tMap[key]);
         if (insStr) {
           state[prop] = cur.slice(0, pos) + insStr + cur.slice(pos);
           state.tblCursor = pos + insStr.length;
@@ -12405,7 +12458,7 @@
     const varKeyMap = {
       '4':'A', '5':'B', '6':'C', '1':'D', '2':'E', '3':'F', '0':'x', DOT:'y', EXP:'z',
       SQ:'A', LOGB:'B', LN:'C', NEG:'A', DMS:'B', INV:'C', HYP:'C', SIN:'D', COS:'E', TAN:'F',
-      VAR:'x', RPAREN:'x', FORMAT:'y', FRAC:'z', MPLUS:'M'
+      LPAREN:'x', RPAREN:'y', FORMAT:'z', VAR:'x', FRAC:'z', MPLUS:'M'
     };
     if (state.stoPending) {
       const target = varKeyMap[key]; state.stoPending = false;
@@ -12528,8 +12581,10 @@
       }
       return;
     }
-    if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.histIdx = -1; state.hint = ''; clearMods(); render(); return; }
+    if (key === 'AC') { pushUndo(); state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.histIdx = -1; state.hint = ''; clearMods(); render(); return; }
     if (key === 'DEL') {
+      if (state.alpha) { performUndo(); return; }
+      pushUndo();
       state.histIdx = -1;
       if (state.cursor > 0 && window.CasioMathPrintEditor) {
         const res = window.CasioMathPrintEditor.deleteAtCursor(state.expr, state.cursor);
@@ -12644,15 +12699,18 @@
       clearMods(); render(); return;
     }
     if (state.alpha) {
+      if (key === 'DEL') { performUndo(); return; }
       if (key === 'VAR' && window.CasioMathPrintEditor) {
+        pushUndo();
         if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
         const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, 'PROD');
         state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
       }
       const aMap = {
         TOOLS:'=', SQ:'A', LOGB:'B', LN:'C', NEG:'A', DMS:'B', INV:'C', HYP:'C',
-        SIN:'D', COS:'E', TAN:'F', RPAREN:'x', FORMAT:'y', MPLUS:'M',
-        FRAC:'÷R', INT:':', ENG:'i', VAR:'prod(', EXP:'e', MUL:'GCD(', DIV:'LCM('
+        SIN:'D', COS:'E', TAN:'F', LPAREN:'x', RPAREN:'y', FORMAT:'z', MPLUS:'M',
+        FRAC:'÷R', INT:':', ENG:'i', VAR:'prod(', EXP:'e', MUL:'GCD(', DIV:'LCM(',
+        ADD:'intp(', SUB:'intg(', DOT:'ranint(', ANS:'PreAns'
       };
       if (aMap[key]) insertStr(aMap[key]);
       clearMods(); render(); return;
@@ -12681,6 +12739,7 @@
       if (window.CasioMathPrintEditor) {
         const sTpl = { SQRT: 'CBRT', POW: 'NROOT', INT: 'DDX', VAR: 'SUM', SUM: 'PROD', LOGB: 'POW10', LN: 'EXPE', LPAREN: 'ABS' };
         if (sTpl[key]) {
+          pushUndo();
           if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
           state.histIdx = -1;
           const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, sTpl[key]);
@@ -12707,6 +12766,7 @@
 
     // 2D MathPrint smart template insertion with cursor placement inside □ slots
     if (window.CasioMathPrintEditor && ['FRAC', 'SQRT', 'POW', 'LOGB', 'INT', 'SUM'].includes(key)) {
+      pushUndo();
       if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
       state.histIdx = -1;
       const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, key);
@@ -13062,11 +13122,55 @@
   window.addEventListener('beforeunload', () => { if (prefs.exitBehavior === 'clear') storage.del('casio_suite_session'); else saveSession(); });
   window.addEventListener('keydown', (e) => {
     if (document.getElementById('app-container').classList.contains('hidden')) return;
-    if (!document.getElementById('prefs-modal').classList.contains('hidden')) { if (e.key === 'Escape') document.getElementById('prefs-modal').classList.add('hidden'); return; }
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) { if (e.key === 'Enter') { e.preventDefault(); handleKey('EXE'); } return; }
-    const map = { Enter:'EXE', '=':'EXE', Backspace:'DEL', Delete:'AC', Escape:'BACK', ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT', '+':'ADD', '-':'SUB', '*':'MUL', '/':'DIV', '.':'DOT', '(':'LPAREN', ')':'RPAREN', '^':'POW' };
-    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); handleKey(e.key); }
-    else if (map[e.key]) { e.preventDefault(); handleKey(map[e.key]); }
+    if (!document.getElementById('prefs-modal').classList.contains('hidden')) {
+      if (e.key === 'Escape') document.getElementById('prefs-modal').classList.add('hidden');
+      return;
+    }
+    const extEl = document.getElementById('ext-modal');
+    if (extEl && !extEl.classList.contains('hidden')) {
+      if (e.key === 'Escape') { extEl.classList.add('hidden'); return; }
+      return;
+    }
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      if (e.key === 'Enter') { e.preventDefault(); handleKey('EXE'); }
+      return;
+    }
+    // Undo shortcut: Ctrl+Z / Cmd+Z
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'z') {
+      if (state.overlay === 'none') { e.preventDefault(); performUndo(); }
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === 'F1') { e.preventDefault(); handleKey('SHIFT'); return; }
+    if (e.key === 'F2') { if (!is880Family()) { e.preventDefault(); handleKey('ALPHA'); } return; }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      handleKey((state.overlay === 'none' || state.overlay === 'error') ? 'AC' : 'BACK');
+      return;
+    }
+    if (e.key === ',' && state.overlay === 'none') { e.preventDefault(); insertStr(','); clearMods(); render(); return; }
+    if (e.key === '!' && state.overlay === 'none') { e.preventDefault(); state.shift = true; state.alpha = false; handleKey('INV'); return; }
+    if (e.key === '%' && state.overlay === 'none') { e.preventDefault(); state.shift = true; state.alpha = false; handleKey('ANS'); return; }
+
+    const map = {
+      Enter:'EXE', '=':'EXE', Backspace:'DEL', Delete:'AC',
+      ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
+      '+':'ADD', '-':'SUB', '*':'MUL', '/':'DIV', '.':'DOT',
+      '(':'LPAREN', ')':'RPAREN', '^':'POW', ',':'COMMA'
+    };
+    if (/^[0-9]$/.test(e.key)) { e.preventDefault(); handleKey(e.key); return; }
+    if (map[e.key]) { e.preventDefault(); handleKey(map[e.key]); return; }
+
+    const lk = e.key.toLowerCase();
+    if (lk === 'p' && state.overlay === 'none') { e.preventDefault(); insertStr('π'); clearMods(); render(); return; }
+    const alphaKeyMap = {
+      m:'HOME', d:'FORMAT', c:'TOOLS', o:'CATALOG',
+      s:'SIN', k:'COS', t:'TAN', l:'LOGB', n:'LN',
+      r:'SQRT', q:'SQ', f:'FRAC', e:'EXP',
+      x:'VAR', a:'ANS', g:'STO'
+    };
+    if (alphaKeyMap[lk]) { e.preventDefault(); handleKey(alphaKeyMap[lk]); }
   });
 
   window.__CASIO_SUITE__ = {
