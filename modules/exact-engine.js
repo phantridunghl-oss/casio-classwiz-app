@@ -318,14 +318,57 @@
       return s;
     }
 
-    // Format single term (exact text & HTML)
+    // Format single or combined-denominator exact expression (text & HTML)
     toDisplay() {
       if (this.isZero()) return { text: '0', html: '0', isExact: true };
+      const keys = [...this.terms.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+      const termCount = keys.length + (this.piCoeff ? 1 : 0);
+
+      // Combine multiple terms over a common denominator (authentic Casio e.g. (1+2√3)/2)
+      if (termCount > 1) {
+        let commonD = 1n;
+        for (const k of keys) commonD = lcmBig(commonD, this.terms.get(k).d);
+        if (this.piCoeff) commonD = lcmBig(commonD, this.piCoeff.d);
+        if (commonD > 1n && commonD <= 100000n) {
+          const numT = [];
+          const numH = [];
+          const pushIntTerm = (scaledN, symT, symH) => {
+            if (scaledN === 0n) return;
+            const neg = scaledN < 0n;
+            const absN = absBig(scaledN);
+            const sign = neg ? '−' : (numT.length === 0 ? '' : '+');
+            if (!symT) {
+              numT.push(`${sign}${absN}`);
+              numH.push(`${sign}${absN}`);
+            } else {
+              const mag = absN === 1n ? '' : absN.toString();
+              numT.push(`${sign}${mag}${symT}`);
+              numH.push(`${sign}${mag}${symH}`);
+            }
+          };
+          const radSvg = (k) => `<span class="mp-sqrt"><svg class="mp-rad-svg" viewBox="0 0 8 14" preserveAspectRatio="none"><path d="M0.6 8.2 L2.1 8.2 L3.7 13.2 L6.6 0.8 L8 0.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><span class="mp-rad-body">${k}</span></span>`;
+          for (const k of keys) {
+            const c = this.terms.get(k);
+            const scaledN = c.n * (commonD / c.d);
+            if (k === 1n) pushIntTerm(scaledN, '', '');
+            else pushIntTerm(scaledN, `√${k}`, radSvg(k));
+          }
+          if (this.piCoeff) {
+            const scaledN = this.piCoeff.n * (commonD / this.piCoeff.d);
+            pushIntTerm(scaledN, 'π', 'π');
+          }
+          const topText = numT.join('');
+          const topHtml = numH.join('');
+          return {
+            text: `(${topText})/${commonD}`,
+            html: `<span class="mp-frac"><span class="mp-num">${topHtml}</span><span class="mp-den">${commonD}</span></span>`,
+            isExact: true
+          };
+        }
+      }
+
       const partsT = [];
       const partsH = [];
-
-      // Order: rational part first (if present), then radicals sorted ascending, then pi
-      const keys = [...this.terms.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
       const pushTerm = (coeff, symT, symH) => {
         const neg = coeff.isNeg();

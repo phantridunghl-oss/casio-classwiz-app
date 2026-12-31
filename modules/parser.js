@@ -616,6 +616,43 @@
         const a = evalASTExact(node.args[0], ctx);
         return a ? a.sqrt() : null;
       }
+      if ((nm === 'cbrt' && node.args.length === 1) || (nm === 'nroot' && node.args.length === 2)) {
+        let deg = 3n;
+        let valNode = node.args[0];
+        if (nm === 'nroot') {
+          const degEv = evalASTExact(node.args[0], ctx);
+          if (!degEv || !degEv.isPureRational()) return null;
+          const df = degEv.getRational();
+          if (!df.isInt() || df.n < 2n || df.n > 20n) return null;
+          deg = df.n;
+          valNode = node.args[1];
+        }
+        const a = evalASTExact(valNode, ctx);
+        if (!a || !a.isPureRational()) return null;
+        const rf = a.getRational();
+        const isNeg = rf.n < 0n;
+        if (isNeg && deg % 2n === 0n) throw new Error('Math ERROR');
+        const nthRootInt = (target, k) => {
+          if (target === 0n) return 0n;
+          if (target === 1n) return 1n;
+          let lo = 1n, hi = target;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1n;
+            const p = mid ** k;
+            if (p === target) return mid;
+            if (p < target) lo = mid + 1n;
+            else hi = mid - 1n;
+          }
+          return null;
+        };
+        const absN = rf.n < 0n ? -rf.n : rf.n;
+        const rn = nthRootInt(absN, deg);
+        const rd = nthRootInt(rf.d, deg);
+        if (rn !== null && rd !== null) {
+          return ExactVal.fromFrac(new ExactFrac(isNeg ? -rn : rn, rd), a.exactOrigin);
+        }
+        return null;
+      }
       if (nm === 'abs' && node.args.length === 1) {
         const a = evalASTExact(node.args[0], ctx);
         if (a && a.isPureRational()) return ExactVal.fromFrac(a.getRational().abs(), a.exactOrigin);

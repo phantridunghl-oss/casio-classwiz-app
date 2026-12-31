@@ -582,7 +582,7 @@
     }
     .dm-g-tall {
       display: inline-block;
-      height: 1.48em;
+      height: 1.24em;
       width: auto;
       vertical-align: middle;
       fill: currentColor;
@@ -639,13 +639,13 @@
     }
     .lcd-pwr-ico svg { width: calc(7.8 * var(--px)); height: calc(4.6 * var(--px)); display: block; }
 
-    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(1.5 * var(--px)); min-height: 0; position: relative; z-index: 2; }
+    .lcd-main { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: calc(0.6 * var(--px)); min-height: 0; position: relative; z-index: 2; }
     .lcd-expr {
       flex: 1 1 auto;
-      font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.18;
-      min-height: 0; max-height: calc(29 * var(--px)); overflow: auto; word-break: break-all;
-      display: flex; align-items: flex-end; align-content: flex-start; flex-wrap: wrap; gap: calc(1 * var(--px));
-      padding-top: calc(1.5 * var(--px)); padding-bottom: calc(1 * var(--px));
+      font-size: calc(9.0 * var(--px) * var(--user-font-scale, 1)); font-weight: 700; line-height: 1.12;
+      min-height: 0; max-height: calc(35 * var(--px)); overflow: auto; word-break: break-all;
+      display: flex; align-items: center; align-content: flex-start; flex-wrap: wrap; gap: calc(0.8 * var(--px));
+      padding-top: calc(1 * var(--px)); padding-bottom: calc(1.8 * var(--px));
       text-align: left;
       scrollbar-width: none; -ms-overflow-style: none;
     }
@@ -662,7 +662,7 @@
       animation: blink 1s step-end infinite;
     }
     @keyframes blink { 50% { opacity: 0; } }
-    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--px)); min-height: calc(15 * var(--px)); padding-top: calc(0.8 * var(--px)); flex-shrink: 0; }
+    .lcd-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--px)); min-height: calc(12 * var(--px)); padding-top: calc(0.3 * var(--px)); flex-shrink: 0; }
     .lcd-hint { font-size: calc(5.2 * var(--px)); color: var(--lcd-2); font-weight: 700; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-bottom: calc(0.8 * var(--px)); }
     .lcd-result {
       font-size: calc(11.4 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; text-align: right; line-height: 1.08;
@@ -708,11 +708,25 @@
       font-size: 0.68em; line-height: 0;
       position: relative; top: -0.44em; vertical-align: baseline;
     }
-    .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 calc(1 * var(--px)); gap: calc(0.6 * var(--px)); }
-    .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; line-height: 0.85; }
-    .mp-bigop-sym { font-size: 1.2em; line-height: 0.9; font-weight: 400; }
-    .mp-bigop-lim { font-size: 0.56em; line-height: 1; }
-    .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: 1px solid var(--lcd-3); padding-left: calc(1 * var(--px)); margin-left: calc(0.6 * var(--px)); font-size: 0.62em; }
+    .mp-bigop { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 calc(1.0 * var(--px)); gap: calc(0.8 * var(--px)); }
+    .mp-bigop-stack { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.92; gap: calc(0.15 * var(--px)); }
+    .mp-bigop-sym { font-size: 1.05em; line-height: 0.9; font-weight: 400; display: inline-flex; align-items: center; justify-content: center; }
+    .mp-bigop-lim { font-size: 0.56em; line-height: 1.0; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+    .mp-bigop-lim .mp-box { min-width: 0.78em; height: 0.88em; }
+    .mp-ddx-bar { display: inline-flex; align-items: flex-end; border-left: max(1px, calc(0.72 * var(--px))) solid var(--lcd-3); padding-left: calc(1.2 * var(--px)); margin-left: calc(0.8 * var(--px)); font-size: 0.66em; line-height: 1.08; }
+    .mp-paren-wrap { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 calc(0.4 * var(--px)); }
+    .mp-paren-svg { width: calc(3.2 * var(--px)); height: auto; flex-shrink: 0; display: block; color: var(--lcd-3); }
+    .mp-paren-inner { display: inline-flex; align-items: center; padding: 0 calc(0.4 * var(--px)); }
+    .lcd-math-ico { width: calc(8.4 * var(--px)); height: calc(6.2 * var(--px)); display: inline-block; vertical-align: middle; }
+    .lcd-err-box {
+      display: flex; flex-direction: column; justify-content: center; gap: calc(3 * var(--px));
+      height: 100%; padding: calc(2 * var(--px)) calc(3 * var(--px));
+      font-size: calc(8.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; color: var(--lcd-3);
+      line-height: 1.25;
+    }
+    .lcd-err-title { font-size: calc(9.2 * var(--px) * var(--user-font-scale, 1)); font-weight: 900; letter-spacing: 0.01em; }
+    .lcd-err-line { font-size: calc(7.4 * var(--px) * var(--user-font-scale, 1)); font-weight: 800; white-space: pre; }
+    .lcd-err-hint { font-size: calc(5.2 * var(--px) * var(--user-font-scale, 1)); color: var(--lcd-2); font-weight: 700; margin-top: auto; }
     .mp-mat {
       display: inline-flex; align-items: stretch; vertical-align: middle; position: relative;
       margin: 0 calc(1.2 * var(--px));
@@ -741,17 +755,25 @@
     .pt-cell.focus { background: var(--lcd-3); border-color: var(--lcd-3); transform: scale(1.25); z-index: 2; }
     .pt-gap { height: calc(4.2 * var(--px)); }
     .mp-box {
-      display: inline-block;
-      min-width: 0.66em; height: 0.84em;
-      border: 1px dashed var(--lcd-2);
-      background: color-mix(in srgb, var(--lcd-1) 65%, transparent);
-      color: var(--lcd-1);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 0.68em; height: 0.86em;
+      border: max(1px, calc(0.65 * var(--px))) solid var(--lcd-3);
+      background: transparent;
+      color: var(--lcd-3);
       vertical-align: middle;
-      border-radius: 1px;
+      border-radius: 0.5px;
       margin: 0 calc(0.5 * var(--px));
-      line-height: 0.8;
+      line-height: 1;
       text-align: center;
-      font-size: 0.78em;
+      font-size: 0.8em;
+    }
+    .mp-box.is-cur {
+      border-style: solid;
+      background: color-mix(in srgb, var(--lcd-1) 45%, transparent);
+    }
+    .mp-box.is-cur .lcd-cursor {
+      height: 0.86em;
+      margin: 0;
     }
 
     /* LCD Overlay — Pixel Scrollbar (No Native Scrollbar) & Authentic Menus */
@@ -1443,6 +1465,7 @@
                 <span class="lcd-ind" id="ind-STO">STO</span>
                 <span class="lcd-ind" id="ind-RCL">RCL</span>
                 <span class="lcd-ind on" id="ind-ANG">D</span>
+                <span class="lcd-ind" id="ind-FMT"></span>
                 <span class="lcd-ind soft" id="ind-MATH">MathI/MathO</span>
                 <span class="lcd-ind" id="ind-CMPLX">i</span>
               </div>
@@ -2018,14 +2041,57 @@
       return s;
     }
 
-    // Format single term (exact text & HTML)
+    // Format single or combined-denominator exact expression (text & HTML)
     toDisplay() {
       if (this.isZero()) return { text: '0', html: '0', isExact: true };
+      const keys = [...this.terms.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+      const termCount = keys.length + (this.piCoeff ? 1 : 0);
+
+      // Combine multiple terms over a common denominator (authentic Casio e.g. (1+2√3)/2)
+      if (termCount > 1) {
+        let commonD = 1n;
+        for (const k of keys) commonD = lcmBig(commonD, this.terms.get(k).d);
+        if (this.piCoeff) commonD = lcmBig(commonD, this.piCoeff.d);
+        if (commonD > 1n && commonD <= 100000n) {
+          const numT = [];
+          const numH = [];
+          const pushIntTerm = (scaledN, symT, symH) => {
+            if (scaledN === 0n) return;
+            const neg = scaledN < 0n;
+            const absN = absBig(scaledN);
+            const sign = neg ? '−' : (numT.length === 0 ? '' : '+');
+            if (!symT) {
+              numT.push(`${sign}${absN}`);
+              numH.push(`${sign}${absN}`);
+            } else {
+              const mag = absN === 1n ? '' : absN.toString();
+              numT.push(`${sign}${mag}${symT}`);
+              numH.push(`${sign}${mag}${symH}`);
+            }
+          };
+          const radSvg = (k) => `<span class="mp-sqrt"><svg class="mp-rad-svg" viewBox="0 0 8 14" preserveAspectRatio="none"><path d="M0.6 8.2 L2.1 8.2 L3.7 13.2 L6.6 0.8 L8 0.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg><span class="mp-rad-body">${k}</span></span>`;
+          for (const k of keys) {
+            const c = this.terms.get(k);
+            const scaledN = c.n * (commonD / c.d);
+            if (k === 1n) pushIntTerm(scaledN, '', '');
+            else pushIntTerm(scaledN, `√${k}`, radSvg(k));
+          }
+          if (this.piCoeff) {
+            const scaledN = this.piCoeff.n * (commonD / this.piCoeff.d);
+            pushIntTerm(scaledN, 'π', 'π');
+          }
+          const topText = numT.join('');
+          const topHtml = numH.join('');
+          return {
+            text: `(${topText})/${commonD}`,
+            html: `<span class="mp-frac"><span class="mp-num">${topHtml}</span><span class="mp-den">${commonD}</span></span>`,
+            isExact: true
+          };
+        }
+      }
+
       const partsT = [];
       const partsH = [];
-
-      // Order: rational part first (if present), then radicals sorted ascending, then pi
-      const keys = [...this.terms.keys()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
       const pushTerm = (coeff, symT, symH) => {
         const neg = coeff.isNeg();
@@ -2203,7 +2269,6 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = CasioExactEngine;
   if (root) root.CasioExactEngine = CasioExactEngine;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
-
   </script>
   <script data-module="parser.js">
 /* =============================================================================
@@ -2824,6 +2889,43 @@
         const a = evalASTExact(node.args[0], ctx);
         return a ? a.sqrt() : null;
       }
+      if ((nm === 'cbrt' && node.args.length === 1) || (nm === 'nroot' && node.args.length === 2)) {
+        let deg = 3n;
+        let valNode = node.args[0];
+        if (nm === 'nroot') {
+          const degEv = evalASTExact(node.args[0], ctx);
+          if (!degEv || !degEv.isPureRational()) return null;
+          const df = degEv.getRational();
+          if (!df.isInt() || df.n < 2n || df.n > 20n) return null;
+          deg = df.n;
+          valNode = node.args[1];
+        }
+        const a = evalASTExact(valNode, ctx);
+        if (!a || !a.isPureRational()) return null;
+        const rf = a.getRational();
+        const isNeg = rf.n < 0n;
+        if (isNeg && deg % 2n === 0n) throw new Error('Math ERROR');
+        const nthRootInt = (target, k) => {
+          if (target === 0n) return 0n;
+          if (target === 1n) return 1n;
+          let lo = 1n, hi = target;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1n;
+            const p = mid ** k;
+            if (p === target) return mid;
+            if (p < target) lo = mid + 1n;
+            else hi = mid - 1n;
+          }
+          return null;
+        };
+        const absN = rf.n < 0n ? -rf.n : rf.n;
+        const rn = nthRootInt(absN, deg);
+        const rd = nthRootInt(rf.d, deg);
+        if (rn !== null && rd !== null) {
+          return ExactVal.fromFrac(new ExactFrac(isNeg ? -rn : rn, rd), a.exactOrigin);
+        }
+        return null;
+      }
       if (nm === 'abs' && node.args.length === 1) {
         const a = evalASTExact(node.args[0], ctx);
         if (a && a.isPureRational()) return ExactVal.fromFrac(a.getRational().abs(), a.exactOrigin);
@@ -2923,7 +3025,6 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = CasioMathParser;
   if (root) root.CasioMathParser = CasioMathParser;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
-
   </script>
   <script data-module="solvers.js">
 /* =============================================================================
@@ -4021,6 +4122,700 @@
   if (root) root.CasioInputManager = CasioInputManager;
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
 
+  </script>
+  <script data-module="mathprint-editor.js">
+/* =============================================================================
+   MODULE: CasioMathPrintEditor (2D MathPrint Templates, Cursor Navigation,
+   Smart Delete, Auto-Sizing Parens Detection & Error Diagnosis / Goto)
+   Works in both Browser (globalThis.CasioMathPrintEditor) and Node.js
+   ============================================================================= */
+(function (root) {
+  'use strict';
+
+  const TEMPLATE_FUNCS = ['sqrt', 'cbrt', 'nroot', 'logb', 'int', 'ddx', 'sum', 'prod'];
+  const ATOMIC_TOKENS = [
+    'PreAns', 'Ans', '÷R',
+    'asinh(', 'acosh(', 'atanh(', 'sinh(', 'cosh(', 'tanh(',
+    'asin(', 'acos(', 'atan(', 'sin(', 'cos(', 'tan(',
+    'nroot(', 'cbrt(', 'sqrt(', 'logb(', 'log(', 'ln(', 'abs(',
+    'gcd(', 'lcm(', 'pol(', 'rec(', 'int(', 'ddx(', 'sum(', 'prod(',
+    'arg(', 'conj(', 'round(', 'ranint(', 'ran(', 'intp(', 'intg(', 'AtWt('
+  ];
+
+  function findMatchParen(str, openIdx) {
+    if (str[openIdx] !== '(') return -1;
+    let d = 0;
+    for (let i = openIdx; i < str.length; i++) {
+      if (str[i] === '(') d++;
+      else if (str[i] === ')') {
+        d--;
+        if (d === 0) return i;
+      }
+    }
+    return -1;
+  }
+
+  function findMatchingOpen(str, closeIdx) {
+    if (str[closeIdx] !== ')') return -1;
+    let d = 0;
+    for (let i = closeIdx; i >= 0; i--) {
+      if (str[i] === ')') d++;
+      else if (str[i] === '(') {
+        d--;
+        if (d === 0) return i;
+      }
+    }
+    return -1;
+  }
+
+  function splitSlotRanges(str, startIdx, endIdx) {
+    const slots = [];
+    let d = 0;
+    let segStart = startIdx;
+    for (let i = startIdx; i < endIdx; i++) {
+      const ch = str[i];
+      if (ch === '(' || ch === '[') d++;
+      else if (ch === ')' || ch === ']') d = Math.max(0, d - 1);
+      else if (ch === ',' && d === 0) {
+        slots.push({ start: segStart, end: i });
+        segStart = i + 1;
+      }
+    }
+    slots.push({ start: segStart, end: endIdx });
+    return slots;
+  }
+
+  function findTemplates(rawExpr) {
+    const s = String(rawExpr || '');
+    const out = [];
+    const fnRe = new RegExp(`^(${TEMPLATE_FUNCS.join('|')})\\(`);
+    const SLOT_NAMES = {
+      sqrt: ['body'],
+      cbrt: ['body'],
+      nroot: ['idx', 'body'],
+      logb: ['base', 'arg'],
+      int: ['body', 'lo', 'hi'],
+      ddx: ['body', 'pt'],
+      sum: ['body', 'lo', 'hi'],
+      prod: ['body', 'lo', 'hi']
+    };
+
+    for (let i = 0; i < s.length; i++) {
+      // 1) Function templates: sqrt(, cbrt(, nroot(, logb(, int(, ddx(, sum(, prod(
+      const m = s.slice(i).match(fnRe);
+      if (m) {
+        const prev = i > 0 ? s[i - 1] : '';
+        if (!/[a-zA-Z_]/.test(prev)) {
+          const kind = m[1];
+          const openIdx = i + kind.length;
+          const closeIdx = findMatchParen(s, openIdx);
+          if (closeIdx !== -1) {
+            const rawSlots = splitSlotRanges(s, openIdx + 1, closeIdx);
+            const names = SLOT_NAMES[kind] || ['body'];
+            const slots = rawSlots.map((sl, idx) => ({
+              name: names[idx] || `arg${idx}`,
+              start: sl.start,
+              end: sl.end
+            }));
+            out.push({ kind, start: i, openIdx, closeIdx, end: closeIdx + 1, slots });
+          }
+        }
+      }
+
+      // 2) Power template: ^(exp)
+      if (s[i] === '^' && s[i + 1] === '(') {
+        const openIdx = i + 1;
+        const closeIdx = findMatchParen(s, openIdx);
+        if (closeIdx !== -1) {
+          out.push({
+            kind: 'pow',
+            start: i,
+            openIdx,
+            closeIdx,
+            end: closeIdx + 1,
+            slots: [{ name: 'exp', start: openIdx + 1, end: closeIdx }]
+          });
+        }
+      }
+
+      // 3) Stacked fraction template: (num)/(den)
+      if (s[i] === '(') {
+        const prev = i > 0 ? s[i - 1] : '';
+        // Skip function call parens like sin(x)/(2)
+        if (!/[a-zA-Z_\^]/.test(prev)) {
+          const closeN = findMatchParen(s, i);
+          if (closeN !== -1 && s[closeN + 1] === '/' && s[closeN + 2] === '(') {
+            const openD = closeN + 2;
+            const closeD = findMatchParen(s, openD);
+            if (closeD !== -1) {
+              out.push({
+                kind: 'frac',
+                start: i,
+                openIdx: i,
+                slashIdx: closeN + 1,
+                closeN,
+                openD,
+                closeIdx: closeD,
+                end: closeD + 1,
+                slots: [
+                  { name: 'num', start: i + 1, end: closeN },
+                  { name: 'den', start: openD + 1, end: closeD }
+                ]
+              });
+            }
+          }
+        }
+      }
+    }
+
+    // Sort outer-to-inner; shorter span wins when searching innermost
+    out.sort((a, b) => (a.start - b.start) || ((b.end - b.start) - (a.end - a.start)));
+    return out;
+  }
+
+  function findEnclosingTemplates(expr, cursor) {
+    const all = findTemplates(expr);
+    const enc = [];
+    for (const tpl of all) {
+      if (tpl.kind === 'frac') {
+        const inNum = cursor >= tpl.slots[0].start && cursor <= tpl.slots[0].end;
+        const inDen = cursor >= tpl.slots[1].start && cursor <= tpl.slots[1].end;
+        if (inNum || inDen) enc.push({ tpl, slotIdx: inNum ? 0 : 1 });
+      } else {
+        for (let si = 0; si < tpl.slots.length; si++) {
+          const sl = tpl.slots[si];
+          if (cursor >= sl.start && cursor <= sl.end) {
+            enc.push({ tpl, slotIdx: si });
+            break;
+          }
+        }
+      }
+    }
+    // Innermost first (smallest span)
+    enc.sort((a, b) => (a.tpl.end - a.tpl.start) - (b.tpl.end - b.tpl.start));
+    return enc;
+  }
+
+  function insertTemplate(rawExpr, rawCursor, kind) {
+    const expr = String(rawExpr || '');
+    const cursor = Math.max(0, Math.min(expr.length, typeof rawCursor === 'number' ? rawCursor : expr.length));
+    const before = expr.slice(0, cursor);
+    const after = expr.slice(cursor);
+
+    if (kind === 'FRAC') {
+      // Check balanced (...) group immediately before cursor (excluding fn(...))
+      if (before.endsWith(')')) {
+        const openIdx = findMatchingOpen(before, before.length - 1);
+        if (openIdx !== -1) {
+          let startGrp = openIdx;
+          const fnPrefix = before.slice(0, openIdx).match(/([a-zA-Z_]+)$/);
+          if (fnPrefix) startGrp = openIdx - fnPrefix[1].length;
+          const num = before.slice(startGrp);
+          const head = before.slice(0, startGrp);
+          const next = `${head}(${num})/()${after}`;
+          return { expr: next, cursor: head.length + num.length + 4 };
+        }
+      }
+      const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
+      const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
+      if (mBefore) {
+        const num = mBefore[1];
+        const head = before.slice(0, -num.length);
+        const next = `${head}(${num})/()${after}`;
+        return { expr: next, cursor: head.length + num.length + 4 };
+      }
+      if (mAfter) {
+        const den = mAfter[1];
+        const tail = after.slice(den.length);
+        const next = `${before}()/(${den})${tail}`;
+        return { expr: next, cursor: before.length + 1 };
+      }
+      return { expr: `${before}()/()${after}`, cursor: before.length + 1 };
+    }
+
+    if (kind === 'MIXED_FRAC') {
+      const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
+      const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
+      if (mBefore) {
+        return { expr: `${before}+()/()${after}`, cursor: before.length + 2 };
+      }
+      if (mAfter) {
+        const den = mAfter[1];
+        const tail = after.slice(den.length);
+        return { expr: `${before}()/(${den})${tail}`, cursor: before.length + 1 };
+      }
+      return { expr: `${before}()+()/()${after}`, cursor: before.length + 1 };
+    }
+
+    const MAP = {
+      SQRT: ['sqrt()', 5],
+      CBRT: ['cbrt()', 5],
+      NROOT: ['nroot(,)', 6],
+      POW: ['^()', 2],
+      LOGB: ['logb(,)', 5],
+      INT: ['int(,,)', 4],
+      DDX: ['ddx(,)', 4],
+      SUM: ['sum(,,)', 4],
+      PROD: ['prod(,,)', 5]
+    };
+
+    if (MAP[kind]) {
+      const [tpl, offset] = MAP[kind];
+      return { expr: `${before}${tpl}${after}`, cursor: before.length + offset };
+    }
+    return { expr, cursor };
+  }
+
+  function matchAtomicLeft(expr, cursor) {
+    const before = expr.slice(0, cursor);
+    for (const tok of ATOMIC_TOKENS) {
+      if (before.endsWith(tok)) return tok.length;
+    }
+    return 0;
+  }
+
+  function matchAtomicRight(expr, cursor) {
+    const after = expr.slice(cursor);
+    for (const tok of ATOMIC_TOKENS) {
+      if (after.startsWith(tok)) return tok.length;
+    }
+    return 0;
+  }
+
+  function moveCursor(rawExpr, rawCursor, dir) {
+    const expr = String(rawExpr || '');
+    const len = expr.length;
+    const cursor = Math.max(0, Math.min(len, typeof rawCursor === 'number' ? rawCursor : len));
+
+    if (dir === 'LEFT') {
+      if (len === 0) return { handled: true, cursor: 0 };
+      if (cursor === 0) return { handled: true, cursor: len };
+      // Jump across ')/(' from start of denominator to end of numerator
+      if (cursor >= 3 && expr.slice(cursor - 3, cursor) === ')/(') {
+        return { handled: true, cursor: cursor - 3 };
+      }
+      // Step over atomic multi-char token
+      const tokLen = matchAtomicLeft(expr, cursor);
+      if (tokLen > 0) return { handled: true, cursor: cursor - tokLen };
+      return { handled: true, cursor: cursor - 1 };
+    }
+
+    if (dir === 'RIGHT') {
+      if (len === 0) return { handled: true, cursor: 0 };
+      if (cursor >= len) return { handled: true, cursor: 0 };
+      // Jump across ')/(' from end of numerator to start of denominator
+      if (expr.slice(cursor, cursor + 3) === ')/(') {
+        return { handled: true, cursor: cursor + 3 };
+      }
+      // Step over atomic multi-char token
+      const tokLen = matchAtomicRight(expr, cursor);
+      if (tokLen > 0) return { handled: true, cursor: cursor + tokLen };
+      return { handled: true, cursor: cursor + 1 };
+    }
+
+    if (dir === 'UP' || dir === 'DOWN') {
+      const enc = findEnclosingTemplates(expr, cursor);
+      for (const { tpl, slotIdx } of enc) {
+        const curSlot = tpl.slots[slotIdx];
+        const rel = cursor - curSlot.start;
+        const jumpTo = (targetSlotIdx) => {
+          const ts = tpl.slots[targetSlotIdx];
+          if (!ts) return null;
+          return { handled: true, cursor: ts.start + Math.min(rel, ts.end - ts.start) };
+        };
+
+        if (tpl.kind === 'frac') {
+          if (dir === 'DOWN' && slotIdx === 0) return jumpTo(1);
+          if (dir === 'UP' && slotIdx === 1) return jumpTo(0);
+        } else if (tpl.kind === 'int' || tpl.kind === 'sum' || tpl.kind === 'prod') {
+          if (dir === 'UP' && (slotIdx === 0 || slotIdx === 1)) return jumpTo(2);
+          if (dir === 'DOWN' && (slotIdx === 0 || slotIdx === 2)) return jumpTo(1);
+        } else if (tpl.kind === 'pow') {
+          if (dir === 'DOWN' && slotIdx === 0) return { handled: true, cursor: tpl.end };
+        } else if (tpl.kind === 'logb') {
+          if (dir === 'UP' && slotIdx === 0) return jumpTo(1);
+          if (dir === 'DOWN' && slotIdx === 1) return jumpTo(0);
+        } else if (tpl.kind === 'nroot') {
+          if (dir === 'DOWN' && slotIdx === 0) return jumpTo(1);
+          if (dir === 'UP' && slotIdx === 1) return jumpTo(0);
+        } else if (tpl.kind === 'ddx') {
+          if (dir === 'DOWN' && slotIdx === 0) return jumpTo(1);
+          if (dir === 'UP' && slotIdx === 1) return jumpTo(0);
+        }
+      }
+      return { handled: false, cursor };
+    }
+
+    return { handled: false, cursor };
+  }
+
+  function deleteAtCursor(rawExpr, rawCursor) {
+    const expr = String(rawExpr || '');
+    const cursor = Math.max(0, Math.min(expr.length, typeof rawCursor === 'number' ? rawCursor : expr.length));
+    if (cursor === 0) return { expr, cursor: 0 };
+
+    const before = expr.slice(0, cursor);
+    const after = expr.slice(cursor);
+
+    // 1) Cursor right at start of denominator in (num)/(den)
+    if (before.endsWith(')/(')) {
+      const closeN = cursor - 3;
+      const openN = findMatchingOpen(expr, closeN);
+      const closeD = findMatchParen(expr, cursor - 1);
+      if (openN !== -1 && closeD !== -1) {
+        const numText = expr.slice(openN + 1, closeN);
+        const denText = expr.slice(cursor, closeD);
+        if (!numText && !denText) {
+          return { expr: expr.slice(0, openN) + expr.slice(closeD + 1), cursor: openN };
+        }
+        if (!denText) {
+          return { expr: expr.slice(0, openN) + numText + expr.slice(closeD + 1), cursor: openN + numText.length };
+        }
+        // Jump into end of numerator instead of breaking ')/('
+        return { expr, cursor: closeN };
+      }
+    }
+
+    // 2) Cursor right after ',' inside a multi-slot template -> jump left into previous slot
+    if (before.endsWith(',')) {
+      const enc = findEnclosingTemplates(expr, cursor);
+      if (enc.length) {
+        const { tpl, slotIdx } = enc[0];
+        if (slotIdx > 0 && tpl.slots[slotIdx].start === cursor) {
+          return { expr, cursor: cursor - 1 };
+        }
+      }
+    }
+
+    // 3) Cursor right after opening template/function prefix: 'fn(' or '^('
+    const mOpen = before.match(/(?:\^|[a-zA-Z_]+)\($/);
+    if (mOpen) {
+      const rmLen = mOpen[0].length;
+      const openIdx = cursor - 1;
+      const closeIdx = findMatchParen(expr, openIdx);
+      if (closeIdx !== -1) {
+        const inner = expr.slice(openIdx + 1, closeIdx);
+        const isAllEmptySlots = /^,*$/.test(inner);
+        const head = before.slice(0, before.length - rmLen);
+        const tailAfterClose = expr.slice(closeIdx + 1);
+        if (isAllEmptySlots) {
+          return { expr: head + tailAfterClose, cursor: head.length };
+        }
+        // Non-empty single-slot wrapper (e.g. sqrt(x) or ^(2)) -> unwrap cleanly
+        if (!inner.includes(',')) {
+          return { expr: head + inner + tailAfterClose, cursor: head.length };
+        }
+        // Non-empty multi-slot wrapper -> remove entire template to avoid dangling commas
+        return { expr: head + tailAfterClose, cursor: head.length };
+      }
+    }
+
+    // 4) Empty '()' pair
+    if (before.endsWith('(') && after.startsWith(')')) {
+      return { expr: before.slice(0, -1) + after.slice(1), cursor: cursor - 1 };
+    }
+
+    // 5) Cursor right after ')'
+    if (before.endsWith(')')) {
+      const openIdx = findMatchingOpen(before, before.length - 1);
+      if (openIdx !== -1) {
+        // Check if this ')' is end of (num)/(den)
+        const fracTpl = findTemplates(expr).find(t => t.kind === 'frac' && t.end === cursor);
+        if (fracTpl) {
+          const nEmpty = fracTpl.slots[0].start === fracTpl.slots[0].end;
+          const dEmpty = fracTpl.slots[1].start === fracTpl.slots[1].end;
+          if (nEmpty && dEmpty) {
+            return { expr: expr.slice(0, fracTpl.start) + after, cursor: fracTpl.start };
+          }
+          // Step inside denominator before ')'
+          return { expr, cursor: cursor - 1 };
+        }
+        const prefix = openIdx > 0 ? before.slice(0, openIdx).match(/(?:\^|[a-zA-Z_]+)$/) : null;
+        if (prefix) {
+          const inner = before.slice(openIdx + 1, -1);
+          const startRm = openIdx - prefix[0].length;
+          if (/^,*$/.test(inner)) {
+            return { expr: before.slice(0, startRm) + after, cursor: startRm };
+          }
+          // Non-empty template: step inside right before ')' so user edits slots safely
+          if (inner.includes(',')) {
+            return { expr, cursor: cursor - 1 };
+          }
+          return { expr: before.slice(0, -2) + ')' + after, cursor: cursor - 2 };
+        }
+      }
+      return { expr: before.slice(0, -1) + after, cursor: cursor - 1 };
+    }
+
+    // 6) Atomic token delete (PreAns, Ans, ÷R)
+    for (const tok of ['PreAns', 'Ans', '÷R']) {
+      if (before.endsWith(tok)) {
+        return { expr: before.slice(0, -tok.length) + after, cursor: cursor - tok.length };
+      }
+    }
+
+    return { expr: before.slice(0, -1) + after, cursor: cursor - 1 };
+  }
+
+  function hasTallMathHtml(html) {
+    const s = String(html || '');
+    return s.includes('mp-frac') || s.includes('mp-bigop') || s.includes('mp-mat');
+  }
+
+  function tryEvalSimpleNum(str) {
+    const s = String(str || '').trim().replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+    if (!s || !/^[0-9+\-*/().\s]+$/.test(s)) return NaN;
+    try {
+      // eslint-disable-next-line no-new-func
+      const v = Function('"use strict";return (' + s + ')')();
+      return typeof v === 'number' && Number.isFinite(v) ? v : NaN;
+    } catch (_) {
+      return NaN;
+    }
+  }
+
+  function diagnoseError(rawExpr, rawErrMsg, opts = {}) {
+    const expr = String(rawExpr || '');
+    const msg = String(rawErrMsg || '');
+    const clamp = (p) => Math.max(0, Math.min(expr.length, p));
+
+    if (/Length ERROR/i.test(msg)) {
+      return {
+        type: 'length',
+        titleVi: 'Lỗi độ dài',
+        titleEn: 'Length ERROR',
+        errorPos: expr.length,
+        reasonVi: 'Biểu thức vượt quá 500 ký tự',
+        reasonEn: 'Expression exceeds 500 characters'
+      };
+    }
+    if (/Stack ERROR/i.test(msg)) {
+      return {
+        type: 'stack',
+        titleVi: 'Lỗi tràn bộ nhớ',
+        titleEn: 'Stack ERROR',
+        errorPos: expr.length,
+        reasonVi: 'Biểu thức lồng nhau quá sâu',
+        reasonEn: 'Expression nested too deeply'
+      };
+    }
+
+    // 1) Empty slots inside 2D templates
+    const templates = findTemplates(expr);
+    for (const tpl of templates) {
+      for (const sl of tpl.slots) {
+        if (expr.slice(sl.start, sl.end).trim() === '') {
+          return {
+            type: 'syntax',
+            titleVi: 'Lỗi cú pháp',
+            titleEn: 'Syntax ERROR',
+            errorPos: clamp(sl.start),
+            reasonVi: 'Còn ô trống chưa nhập giá trị',
+            reasonEn: 'Empty input slot'
+          };
+        }
+      }
+    }
+
+    // 2) Double decimal point in a number (e.g. 1.2.3)
+    const numRe = /\d*\.[\d.]*/g;
+    let nm;
+    while ((nm = numRe.exec(expr)) !== null) {
+      const firstDot = nm[0].indexOf('.');
+      const secondDot = nm[0].indexOf('.', firstDot + 1);
+      if (secondDot !== -1) {
+        return {
+          type: 'syntax',
+          titleVi: 'Lỗi cú pháp',
+          titleEn: 'Syntax ERROR',
+          errorPos: clamp(nm.index + secondDot),
+          reasonVi: 'Số thập phân có nhiều dấu chấm',
+          reasonEn: 'Multiple decimal points'
+        };
+      }
+    }
+
+    // 3) Invalid consecutive operators (note: ++, +-, --, -+, *+, *-, /+, /- are valid unary)
+    const isBinaryOnly = (ch) => ch === '*' || ch === '/' || ch === '×' || ch === '÷' || ch === '^';
+    for (let i = 0; i < expr.length - 1; i++) {
+      const a = expr[i], b = expr[i + 1];
+      if (a === '÷' && b === 'R') { i++; continue; }
+      const aOp = '+-−*×/÷^'.includes(a);
+      const bBin = isBinaryOnly(b);
+      if (aOp && bBin) {
+        const prettyA = a === '*' ? '×' : a === '/' ? '÷' : a;
+        const prettyB = b === '*' ? '×' : b === '/' ? '÷' : b;
+        return {
+          type: 'syntax',
+          titleVi: 'Lỗi cú pháp',
+          titleEn: 'Syntax ERROR',
+          errorPos: clamp(i + 1),
+          reasonVi: `Dấu ${prettyA} và ${prettyB} đứng liền nhau`,
+          reasonEn: `Consecutive operators ${prettyA}${prettyB}`
+        };
+      }
+      if (expr.slice(i, i + 2) === '÷R' && i + 2 < expr.length && isBinaryOnly(expr[i + 2])) {
+        return {
+          type: 'syntax',
+          titleVi: 'Lỗi cú pháp',
+          titleEn: 'Syntax ERROR',
+          errorPos: clamp(i + 2),
+          reasonVi: 'Thiếu số chia sau ÷R',
+          reasonEn: 'Missing divisor after ÷R'
+        };
+      }
+    }
+
+    // 4) Leading invalid binary operator or trailing operator
+    const trimmedStart = expr.search(/\S/);
+    if (trimmedStart !== -1 && '*×/÷^!%'.includes(expr[trimmedStart])) {
+      return {
+        type: 'syntax',
+        titleVi: 'Lỗi cú pháp',
+        titleEn: 'Syntax ERROR',
+        errorPos: clamp(trimmedStart),
+        reasonVi: 'Thiếu toán hạng đầu biểu thức',
+        reasonEn: 'Leading operator'
+      };
+    }
+    const trimmedEnd = expr.trimEnd();
+    if (trimmedEnd && ('+-−*×/÷^('.includes(trimmedEnd[trimmedEnd.length - 1]) || trimmedEnd.endsWith('÷R'))) {
+      return {
+        type: 'syntax',
+        titleVi: 'Lỗi cú pháp',
+        titleEn: 'Syntax ERROR',
+        errorPos: clamp(trimmedEnd.length),
+        reasonVi: 'Biểu thức chưa hoàn chỉnh',
+        reasonEn: 'Incomplete expression'
+      };
+    }
+
+    // 5) Unmatched closing parenthesis ')'
+    let bal = 0;
+    for (let i = 0; i < expr.length; i++) {
+      if (expr[i] === '(') bal++;
+      else if (expr[i] === ')') {
+        bal--;
+        if (bal < 0) {
+          return {
+            type: 'syntax',
+            titleVi: 'Lỗi cú pháp',
+            titleEn: 'Syntax ERROR',
+            errorPos: clamp(i),
+            reasonVi: 'Dư dấu ngoặc đóng )',
+            reasonEn: 'Unmatched closing parenthesis'
+          };
+        }
+      }
+    }
+
+    // 6) Math ERROR positioning
+    const isMath = /Math ERROR|Chia cho 0/i.test(msg);
+    if (isMath) {
+      // Division by zero inside (num)/(den)
+      for (const tpl of templates) {
+        if (tpl.kind === 'frac') {
+          const den = expr.slice(tpl.slots[1].start, tpl.slots[1].end);
+          const v = tryEvalSimpleNum(den);
+          if (Number.isFinite(v) && Math.abs(v) < 1e-13) {
+            return {
+              type: 'math',
+              titleVi: 'Lỗi phép tính',
+              titleEn: 'Math ERROR',
+              errorPos: clamp(tpl.slots[1].end),
+              reasonVi: 'Đang chia cho 0',
+              reasonEn: 'Division by zero'
+            };
+          }
+        }
+      }
+      // Division by zero via inline '/' or '÷' or '÷R'
+      const divRe = /(÷R|[\/÷])\s*(\([^()]*\)|[0-9.]+)/g;
+      let dm;
+      while ((dm = divRe.exec(expr)) !== null) {
+        const v = tryEvalSimpleNum(dm[2]);
+        if (Number.isFinite(v) && Math.abs(v) < 1e-13) {
+          return {
+            type: 'math',
+            titleVi: 'Lỗi phép tính',
+            titleEn: 'Math ERROR',
+            errorPos: clamp(dm.index + dm[0].length),
+            reasonVi: 'Đang chia cho 0',
+            reasonEn: 'Division by zero'
+          };
+        }
+      }
+      // Negative square root when not in Complex mode
+      if (!opts.isComplex) {
+        for (const tpl of templates) {
+          if (tpl.kind === 'sqrt') {
+            const body = expr.slice(tpl.slots[0].start, tpl.slots[0].end);
+            const v = tryEvalSimpleNum(body);
+            if (Number.isFinite(v) && v < 0) {
+              return {
+                type: 'math',
+                titleVi: 'Lỗi phép tính',
+                titleEn: 'Math ERROR',
+                errorPos: clamp(tpl.slots[0].end),
+                reasonVi: 'Căn bậc hai của số âm',
+                reasonEn: 'Square root of negative number'
+              };
+            }
+          }
+        }
+      }
+      // Invalid log / ln / logb domain
+      const lnRe = /(ln|log)\(([^()]*)\)/g;
+      let lm;
+      while ((lm = lnRe.exec(expr)) !== null) {
+        const v = tryEvalSimpleNum(lm[2]);
+        if (Number.isFinite(v) && v <= 0) {
+          return {
+            type: 'math',
+            titleVi: 'Lỗi phép tính',
+            titleEn: 'Math ERROR',
+            errorPos: clamp(lm.index + lm[1].length + 1 + lm[2].length),
+            reasonVi: 'Biểu thức trong logarit phải > 0',
+            reasonEn: 'Logarithm argument must be > 0'
+          };
+        }
+      }
+      return {
+        type: 'math',
+        titleVi: 'Lỗi phép tính',
+        titleEn: 'Math ERROR',
+        errorPos: expr.length,
+        reasonVi: msg.replace(/^Math ERROR:\s*/i, '') || 'Phép tính không xác định',
+        reasonEn: msg.replace(/^Math ERROR:\s*/i, '') || 'Math error'
+      };
+    }
+
+    return {
+      type: 'syntax',
+      titleVi: 'Lỗi cú pháp',
+      titleEn: 'Syntax ERROR',
+      errorPos: expr.length,
+      reasonVi: msg.replace(/^Syntax ERROR:\s*/i, '') || 'Biểu thức không hợp lệ',
+      reasonEn: msg.replace(/^Syntax ERROR:\s*/i, '') || 'Invalid syntax'
+    };
+  }
+
+  const CasioMathPrintEditor = {
+    TEMPLATE_FUNCS,
+    findMatchParen,
+    findMatchingOpen,
+    findTemplates,
+    findEnclosingTemplates,
+    insertTemplate,
+    moveCursor,
+    deleteAtCursor,
+    hasTallMathHtml,
+    diagnoseError
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = CasioMathPrintEditor;
+  if (root) root.CasioMathPrintEditor = CasioMathPrintEditor;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
   </script>
   <script>
 (function () {
@@ -5677,9 +6472,12 @@
   // AUTHENTIC CASIO CLASSWIZ DOT-MATRIX GLYPH ENGINE (6x9 / 7x10 PIXEL ROM)
   // =========================================================================
   const RAD_SVG = '<svg class="mp-rad-svg" viewBox="0 0 8 14" preserveAspectRatio="none"><path d="M0.6 8.2 L2.1 8.2 L3.7 13.2 L6.6 0.8 L8 0.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg>';
-  const INT_SVG = '<svg class="dm-g-tall" viewBox="0 0 6 14" shape-rendering="crispEdges"><rect x="4" y="0" width="2" height="1"/><rect x="3" y="1" width="1" height="2"/><rect x="2" y="3" width="1" height="8"/><rect x="1" y="11" width="1" height="2"/><rect x="0" y="13" width="2" height="1"/></svg>';
-  const SUM_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="0" y="10" width="7" height="1"/></svg>';
-  const PROD_SVG = '<svg class="dm-g-tall" viewBox="0 0 7 11" shape-rendering="crispEdges"><rect x="0" y="0" width="7" height="1"/><rect x="1" y="1" width="1" height="10"/><rect x="5" y="1" width="1" height="10"/></svg>';
+  const INT_SVG = '<svg class="dm-g-tall" viewBox="0 0 6 14" shape-rendering="geometricPrecision"><path d="M5.2 1.2 C3.8 0.8 3.2 1.8 3.2 3.2 L2.8 10.8 C2.8 12.2 2.2 13.2 0.8 12.8" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>';
+  const SUM_SVG = '<svg class="dm-g-tall" viewBox="0 0 8 11" shape-rendering="geometricPrecision"><path d="M7.2 1.2 L1 1.2 L5 5.5 L1 9.8 L7.2 9.8" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="square" stroke-linejoin="miter"/></svg>';
+  const PROD_SVG = '<svg class="dm-g-tall" viewBox="0 0 8 11" shape-rendering="geometricPrecision"><path d="M0.8 1.2 L7.2 1.2 M2 1.2 L2 10 M6 1.2 L6 10" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="square"/></svg>';
+  const MATH_ICO_SVG = '<svg class="lcd-math-ico" viewBox="0 0 18 11" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M1 6.4 L3 6.4 L4.7 9.8 L7.2 1.4 L16.8 1.4" stroke-linecap="square" stroke-linejoin="miter"/><rect x="9" y="3.4" width="5.6" height="5.6" stroke-width="1.1"/></svg>';
+  const PAREN_L_SVG = '<svg class="mp-paren-svg" viewBox="0 0 6 24" preserveAspectRatio="none"><path d="M5.2 1 Q0.6 12 5.2 23" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg>';
+  const PAREN_R_SVG = '<svg class="mp-paren-svg" viewBox="0 0 6 24" preserveAspectRatio="none"><path d="M0.8 1 Q5.4 12 0.8 23" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg>';
 
   const CASIO_DOT_GLYPHS = {
     '0': ['.####.','##..##','##..##','##..##','##..##','##..##','##..##','##..##','.####.'],
@@ -5836,6 +6634,8 @@
   function dmText(str) {
     const s = String(str ?? '');
     if (!isDotMatrixMode()) return escapeHtml(s);
+    // Keep Vietnamese accented text crisp in LCD font instead of mixing SVG + font diacritics
+    if (/[\u00C0-\u024F\u1E00-\u1EFF]/.test(s)) return escapeHtml(s);
     let out = '';
     for (let i = 0; i < s.length; i++) {
       if (s[i] === 'x' && s[i + 1] === '\u0304') { out += dmChar('x̄'); i++; continue; }
@@ -5854,7 +6654,8 @@
     });
   }
   const CURSOR_MARK = '\uE000';
-  const BOX_HTML = '<span class="mp-box" aria-hidden="true">▭</span>';
+  const BOX_HTML = '<span class="mp-box" aria-hidden="true"></span>';
+  const BOX_CUR_HTML = '<span class="mp-box is-cur"><span class="lcd-cursor"></span></span>';
 
   function splitTopArgs(str) {
     const parts = []; let cur = '', d = 0;
@@ -5880,7 +6681,7 @@
 
   function renderSlot(seg) {
     if (!seg) return BOX_HTML;
-    if (seg === CURSOR_MARK) return '<span class="lcd-cursor"></span>' + BOX_HTML;
+    if (seg === CURSOR_MARK) return BOX_CUR_HTML;
     return renderMathNode(seg);
   }
 
@@ -5941,7 +6742,7 @@
         continue;
       }
 
-      // Stacked fraction: (num)/(den) or atom/atom
+      // Stacked fraction: (num)/(den) or atom/atom — plus auto-sizing parens for tall (...)
       if (src[i] === '(') {
         const closeN = findMatchParen(src, i);
         if (closeN !== -1 && src[closeN + 1] === '/') {
@@ -5960,6 +6761,22 @@
             i = denStart + denRaw.length;
             continue;
           }
+        }
+        // Auto-sizing parentheses around tall 2D expressions (fractions, integrals, matrices)
+        if (closeN !== -1) {
+          const innerRaw = src.slice(i + 1, closeN);
+          const innerHtml = renderMathNode(innerRaw);
+          const isTall = window.CasioMathPrintEditor
+            ? window.CasioMathPrintEditor.hasTallMathHtml(innerHtml)
+            : (innerHtml.includes('mp-frac') || innerHtml.includes('mp-bigop') || innerHtml.includes('mp-mat'));
+          if (isTall) {
+            out += `<span class="mp-paren-wrap">${PAREN_L_SVG}<span class="mp-paren-inner">${innerHtml}</span>${PAREN_R_SVG}</span>`;
+            i = closeN + 1;
+            continue;
+          }
+          out += `${dmChar('(')}${innerHtml}${dmChar(')')}`;
+          i = closeN + 1;
+          continue;
         }
       }
 
@@ -5991,6 +6808,7 @@
         }
       }
 
+      if (src.slice(i, i + 2) === '÷R') { out += `${dmChar('÷')}${dmChar('R')}`; i += 2; continue; }
       // Regular character rendered via Casio Dot-Matrix Glyph Engine
       const ch = src[i];
       if (ch === '*') out += dmChar('×');
@@ -6037,6 +6855,7 @@
     model: 'fx880',
     app: 'calc',
     overlay: 'none',
+    errorState: null,
     resetPending: null,
     angle: 'DEG',
     fmt: 'NORM',
@@ -6677,16 +7496,36 @@
     const indRcl = document.getElementById('ind-RCL');
     const indMath = document.getElementById('ind-MATH');
     if (indA) { indA.classList.toggle('on', Boolean(state.alpha)); }
-    if (indSto) { indSto.style.display = is880Now ? 'none' : ''; indSto.classList.toggle('on', !is880Now && state.stoPending); }
+    if (indSto) {
+      indSto.textContent = is880Now ? 'STO' : '→□';
+      indSto.style.display = is880Now ? 'none' : '';
+      indSto.classList.toggle('on', !is880Now && state.stoPending);
+    }
     if (indRcl) { indRcl.style.display = is880Now ? 'none' : ''; indRcl.classList.toggle('on', !is880Now && state.rclPending); }
+    const indFmt = document.getElementById('ind-FMT');
+    if (indFmt) {
+      const showFmt = state.fmt && state.fmt !== 'NORM';
+      indFmt.textContent = state.fmt === 'FIX2' ? 'FIX' : (showFmt ? state.fmt : '');
+      indFmt.classList.toggle('on', Boolean(showFmt));
+    }
     if (indMath) {
-      const ioLabels = {
-        math_math: 'MathI/MathO',
-        math_dec: 'MathI/DecO',
-        line_line: 'LineI/LineO',
-        line_dec: 'LineI/DecO'
-      };
-      indMath.textContent = ioLabels[state.ioMode] || 'MathI/MathO';
+      if (!is880Now) {
+        const io580 = {
+          math_math: MATH_ICO_SVG,
+          math_dec: MATH_ICO_SVG + '▶D',
+          line_line: 'Line',
+          line_dec: 'Line▶D'
+        };
+        indMath.innerHTML = io580[state.ioMode] || MATH_ICO_SVG;
+      } else {
+        const ioLabels = {
+          math_math: 'MathI/MathO',
+          math_dec: 'MathI/DecO',
+          line_line: 'LineI/LineO',
+          line_dec: 'LineI/DecO'
+        };
+        indMath.textContent = ioLabels[state.ioMode] || 'MathI/MathO';
+      }
       indMath.classList.add('soft');
       indMath.classList.remove('on');
       indMath.style.display = 'inline-flex';
@@ -6726,53 +7565,16 @@
       const curEl = exprEl.querySelector('.lcd-cursor');
       if (curEl && typeof curEl.scrollIntoView === 'function') curEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       const resEl = document.getElementById('lcd-result');
-      let liveHint = '';
-      if (!state.justEval && state.expr.trim() && !state.expr.includes('=') && !state.expr.includes('()')) {
-        let pv = null;
-        try {
-          pv = evalExpression(state.expr, {}, state.app === 'cmplx', state.angle, state.vars);
-        } catch (_) {
-          // Try auto-closing open parentheses for smooth live preview (e.g. sin(30)
-          const opens = (state.expr.match(/\(/g) || []).length;
-          const closes = (state.expr.match(/\)/g) || []).length;
-          if (opens > closes) {
-            try { pv = evalExpression(state.expr + ')'.repeat(opens - closes), {}, state.app === 'cmplx', state.angle, state.vars); } catch (__) {}
-          }
-        }
-        const okPv = pv !== null && (pv instanceof Complex || (typeof pv === 'number' && Number.isFinite(pv)) || (pv && typeof pv === 'object' && pv._pair));
-        if (okPv) {
-          const pvCycles = buildFormatCycles(pv, state.angle, state.fmt);
-          const decIdx = pvCycles.findIndex(c => c.label === 'Dec');
-          const wantDec = state.ioMode === 'math_dec' || state.ioMode === 'line_dec';
-          const defIdx = wantDec ? (decIdx !== -1 ? decIdx : pvCycles.length - 1) : 0;
-          if (state.previewExpr !== state.expr) {
-            state.cycles = pvCycles;
-            state.cycleIdx = defIdx;
-            state.previewExpr = state.expr;
-          } else {
-            state.cycles = pvCycles;
-            if (state.cycleIdx >= pvCycles.length) state.cycleIdx = defIdx;
-          }
-          const cur = pvCycles[state.cycleIdx] || pvCycles[0];
-          state.lastRaw = pv;
-          state.lastDisp = cur.text;
-          state.lastHtml = cur.html;
-          resEl.classList.add('is-preview');
-          const isLineOut = state.ioMode && state.ioMode.startsWith('line');
-          if (cur.html && !isLineOut) resEl.innerHTML = dmHtml(cur.html); else resEl.innerHTML = dmText(isLineOut ? String(cur.text || '').replace(/\//g, '⌟') : cur.text);
-          liveHint = prefs.lang === 'vi' ? `${is880Now ? 'EXE' : '='}: Lưu` : `${is880Now ? 'EXE' : '='}: Save`;
-        } else {
-          state.previewExpr = null;
-          resEl.classList.add('is-preview');
-          resEl.textContent = '';
-        }
+      state.previewExpr = null;
+      resEl.classList.remove('is-preview');
+      if (!state.justEval && state.expr.trim()) {
+        resEl.textContent = '';
       } else {
-        state.previewExpr = null;
-        resEl.classList.remove('is-preview');
         const isLineOut = state.ioMode && state.ioMode.startsWith('line');
-        if (state.lastHtml && !isLineOut) resEl.innerHTML = dmHtml(state.lastHtml); else resEl.innerHTML = dmText(isLineOut ? String(state.lastDisp || '').replace(/\//g, '⌟') : state.lastDisp);
+        if (state.lastHtml && !isLineOut) resEl.innerHTML = dmHtml(state.lastHtml);
+        else resEl.innerHTML = dmText(isLineOut ? String(state.lastDisp || '').replace(/\//g, '⌟') : state.lastDisp);
       }
-      document.getElementById('lcd-hint').textContent = state.stoPending ? 'STO → A–F, x, y, z, M' : state.rclPending ? 'RCL → A–F, x, y, z, M' : state.hypMode ? 'hyp → sin/cos/tan' : (liveHint || state.hint);
+      document.getElementById('lcd-hint').textContent = state.stoPending ? 'STO → A–F, x, y, z, M' : state.rclPending ? 'RCL → A–F, x, y, z, M' : state.hypMode ? 'hyp → sin/cos/tan' : state.hint;
     } else {
       const sameOv = lcdOv.dataset.lastOverlay === state.overlay;
       const prevScroll = sameOv ? lcdOv.scrollTop : 0;
@@ -6815,7 +7617,21 @@
     if (!lcdOv || !bar || !thumb) return;
     if (lcdOv.classList.contains('hidden')) {
       bar.classList.add('hidden');
-      if (arrows) arrows.classList.remove('on');
+      if (arrows) {
+        const hLen = state.history ? state.history.length : 0;
+        if (hLen === 0) {
+          arrows.classList.remove('on');
+        } else if (state.histIdx <= 0) {
+          arrows.textContent = '▲';
+          arrows.classList.add('on');
+        } else if (state.histIdx >= hLen - 1) {
+          arrows.textContent = '▼';
+          arrows.classList.add('on');
+        } else {
+          arrows.textContent = '▲▼';
+          arrows.classList.add('on');
+        }
+      }
       return;
     }
     const sh = lcdOv.scrollHeight, ch = lcdOv.clientHeight;
@@ -6841,6 +7657,20 @@
 
   function buildOverlayHtml() {
     const is880 = is880Family();
+    if (state.overlay === 'error') {
+      const err = state.errorState || { type: 'syntax', titleVi: 'Lỗi cú pháp', titleEn: 'Syntax ERROR', reasonVi: '', reasonEn: '' };
+      const vi = prefs.lang === 'vi';
+      const title = vi ? err.titleVi : err.titleEn;
+      const cancelLine = vi ? '[AC]  :Hủy' : '[AC]  :Cancel';
+      const gotoLine = vi ? '[◀][▶]:Đi đến' : '[◀][▶]:Goto';
+      const reason = vi ? (err.reasonVi || '') : (err.reasonEn || '');
+      return `<div class="lcd-err-box">
+        <div class="lcd-err-title">${escapeHtml(title)}</div>
+        <div class="lcd-err-line">${escapeHtml(cancelLine)}</div>
+        <div class="lcd-err-line">${escapeHtml(gotoLine)}</div>
+        ${reason ? `<div class="lcd-err-hint">${escapeHtml(reason)}</div>` : ''}
+      </div>`;
+    }
     if (state.overlay === 'home') {
       const list = getActiveApps();
       const sel = list[Math.min(state.ovIdx, list.length - 1)] || list[0];
@@ -8442,6 +9272,35 @@
       clearMods(); render(); return;
     }
 
+    if (state.overlay === 'error') {
+      if (key === 'LEFT' || key === 'RIGHT' || key === 'BACK') {
+        const pos = state.errorState ? state.errorState.errorPos : state.expr.length;
+        state.overlay = 'none';
+        state.cursor = Math.max(0, Math.min(state.expr.length, pos));
+        state.justEval = false;
+        state.hint = '';
+        state.errorState = null;
+        clearMods();
+        render();
+        return;
+      }
+      if (key === 'AC') {
+        state.overlay = 'none';
+        state.errorState = null;
+        state.expr = '';
+        state.cursor = 0;
+        state.lastDisp = '0';
+        state.lastHtml = null;
+        state.cycles = [];
+        state.justEval = false;
+        state.hint = '';
+        clearMods();
+        render();
+        return;
+      }
+      return;
+    }
+
     if (state.overlay !== 'none') {
       if (key === 'PGUP' || key === 'PGDN') {
         handlePageScroll(key === 'PGDN' ? 1 : -1);
@@ -8896,108 +9755,90 @@
       clearMods(); render(); return;
     }
 
-    if (key === 'LEFT') {
+    if (key === 'LEFT' || key === 'RIGHT') {
       state.justEval = false;
-      if (state.expr.length > 0) state.cursor = state.cursor > 0 ? state.cursor - 1 : state.expr.length;
+      if (window.CasioMathPrintEditor) {
+        const mv = window.CasioMathPrintEditor.moveCursor(state.expr, state.cursor, key);
+        state.cursor = mv.cursor;
+      } else if (state.expr.length > 0) {
+        state.cursor = key === 'LEFT'
+          ? (state.cursor > 0 ? state.cursor - 1 : state.expr.length)
+          : (state.cursor < state.expr.length ? state.cursor + 1 : 0);
+      }
       render(); return;
     }
-    if (key === 'RIGHT') {
-      state.justEval = false;
-      if (state.expr.length > 0) state.cursor = state.cursor < state.expr.length ? state.cursor + 1 : 0;
-      render(); return;
-    }
-    if (key === 'DOWN') {
-      // If inside numerator of (...)/(...), jump cursor into denominator
-      const slashIdx = state.expr.indexOf(')/(', state.cursor);
-      if (slashIdx !== -1 && !state.expr.slice(state.cursor, slashIdx).includes(')')) {
-        state.cursor = slashIdx + 3; state.justEval = false; render(); return;
+    if (key === 'DOWN' || key === 'UP') {
+      if (window.CasioMathPrintEditor) {
+        const mv = window.CasioMathPrintEditor.moveCursor(state.expr, state.cursor, key);
+        if (mv.handled) {
+          state.cursor = mv.cursor;
+          state.justEval = false;
+          render();
+          return;
+        }
       }
-      if (state.histIdx > 0) {
-        state.histIdx--; const h = state.history[state.histIdx]; state.expr = h.expr; state.cursor = h.expr.length; state.lastDisp = h.disp; state.lastHtml = null; state.justEval = false;
-        render(); return;
+      const restoreHist = (idx) => {
+        const h = state.history[idx];
+        if (!h) return;
+        state.histIdx = idx;
+        state.expr = h.expr;
+        state.cursor = h.expr.length;
+        state.lastDisp = h.disp;
+        state.lastHtml = h.html !== undefined ? h.html : null;
+        if (h.raw !== undefined) state.lastRaw = h.raw;
+        if (Array.isArray(h.cycles)) { state.cycles = h.cycles.slice(); state.cycleIdx = h.cycleIdx || 0; }
+        state.justEval = true;
+        state.hint = '';
+        render();
+      };
+      if (key === 'UP' && state.history.length) {
+        const nextIdx = state.histIdx === -1
+          ? ((state.justEval && state.history.length > 1 && state.history[0].expr === state.expr) ? 1 : 0)
+          : Math.min(state.history.length - 1, state.histIdx + 1);
+        restoreHist(nextIdx);
+        return;
       }
-      return;
-    }
-    if (key === 'UP') {
-      // If inside denominator of (...)/(...), jump cursor up into numerator
-      const beforeCur = state.expr.slice(0, state.cursor);
-      const slashIdx = beforeCur.lastIndexOf(')/(');
-      if (slashIdx !== -1 && !beforeCur.slice(slashIdx + 3).includes(')')) {
-        state.cursor = slashIdx; state.justEval = false; render(); return;
-      }
-      if (state.history.length) {
-        state.histIdx = Math.min(state.history.length - 1, state.histIdx + 1);
-        const h = state.history[state.histIdx]; state.expr = h.expr; state.cursor = h.expr.length; state.lastDisp = h.disp; state.lastHtml = null; state.justEval = false;
-        render(); return;
+      if (key === 'DOWN' && state.histIdx > 0) {
+        restoreHist(state.histIdx - 1);
+        return;
       }
       return;
     }
     if (key === 'AC') { state.expr = ''; state.cursor = 0; state.lastDisp = '0'; state.lastHtml = null; state.cycles = []; state.previewExpr = null; state.engExp = null; state.justEval = false; state.hint = ''; clearMods(); render(); return; }
     if (key === 'DEL') {
-      if (state.cursor > 0) {
-        const findCloseIdx = (s, startIdx) => {
-          let depth = 0;
-          for (let i = startIdx; i < s.length; i++) {
-            if (s[i] === '(') depth++;
-            else if (s[i] === ')') {
-              if (depth === 0) return i;
-              depth--;
-            }
-          }
-          return -1;
-        };
-        let before = state.expr.slice(0, state.cursor);
-        let after = state.expr.slice(state.cursor);
-        // Case 1: Deleting right after '^(' or 'fn(' -> remove opening token AND its paired ')'
-        const mOpen = before.match(/(?:\^|[a-zA-Z_]+)\($/);
-        if (mOpen) {
-          const rmLen = mOpen[0].length;
-          const closePos = findCloseIdx(after, 0);
-          if (closePos !== -1) after = after.slice(0, closePos) + after.slice(closePos + 1);
-          before = before.slice(0, before.length - rmLen);
-          state.expr = before + after;
-          state.cursor = before.length;
-        } else if (before.endsWith('(') && after.startsWith(')')) {
-          // Case 2: Empty '()' pair
-          state.expr = before.slice(0, -1) + after.slice(1);
-          state.cursor--;
-        } else if (before.endsWith(')')) {
-          // Case 3: Deleting right after ')' -> step inside template or remove empty template
-          let depth = 0, openIdx = -1;
-          for (let i = before.length - 1; i >= 0; i--) {
-            if (before[i] === ')') depth++;
-            else if (before[i] === '(') { depth--; if (depth === 0) { openIdx = i; break; } }
-          }
-          const prefix = openIdx > 0 ? before.slice(0, openIdx).match(/(?:\^|[a-zA-Z_]+)$/) : null;
-          if (openIdx !== -1 && prefix) {
-            const inner = before.slice(openIdx + 1, -1);
-            if (!inner.length) {
-              // Empty template like '^()' or 'sqrt()' -> delete whole template
-              const startRm = openIdx - prefix[0].length;
-              state.expr = before.slice(0, startRm) + after;
-              state.cursor = startRm;
-            } else {
-              // Non-empty template like '8^(2)|' -> delete last char inside parens so ')' is never orphaned
-              state.expr = before.slice(0, -2) + ')' + after;
-              state.cursor = before.length - 2;
-            }
-          } else {
-            state.expr = before.slice(0, -1) + after;
-            state.cursor--;
-          }
-        } else {
-          state.expr = before.slice(0, -1) + after;
-          state.cursor--;
-        }
+      if (state.cursor > 0 && window.CasioMathPrintEditor) {
+        const res = window.CasioMathPrintEditor.deleteAtCursor(state.expr, state.cursor);
+        state.expr = res.expr;
+        state.cursor = res.cursor;
+        state.justEval = false;
+      } else if (state.cursor > 0) {
+        state.expr = state.expr.slice(0, state.cursor - 1) + state.expr.slice(state.cursor);
+        state.cursor--;
         state.justEval = false;
       }
       clearMods(); render(); return;
     }
     if (key === 'FORMAT' && !state.alpha) {
       if (state.shift && is880Family()) { state.shift = false; handleKey('ENG'); return; }
+      if (state.shift && !is880Family()) {
+        const mixIdx = state.cycles.findIndex(c => c.label === 'a b/c');
+        if (mixIdx !== -1) {
+          state.cycleIdx = state.cycleIdx === mixIdx ? 0 : mixIdx;
+          const c = state.cycles[state.cycleIdx]; state.lastDisp = c.text; state.lastHtml = c.html; state.hint = c.exact ? 'EXACT' : '';
+        } else showToast(T('toastNoOtherFmt'));
+        clearMods(); render(); return;
+      }
       if (state.cycles.length > 1) {
-        state.cycleIdx = (state.cycleIdx + 1) % state.cycles.length;
-        const c = state.cycles[state.cycleIdx]; state.lastDisp = c.text; state.lastHtml = c.html; state.hint = '';
+        const decIdx = state.cycles.findIndex(c => c.label === 'Dec');
+        const recIdx = state.cycles.findIndex(c => c.label === '0.(a)');
+        if (!is880Family() && decIdx !== -1) {
+          if (state.cycleIdx === 0) state.cycleIdx = decIdx;
+          else if (state.cycleIdx === decIdx && recIdx !== -1) state.cycleIdx = recIdx;
+          else state.cycleIdx = 0;
+        } else {
+          state.cycleIdx = (state.cycleIdx + 1) % state.cycles.length;
+        }
+        const c = state.cycles[state.cycleIdx]; state.lastDisp = c.text; state.lastHtml = c.html; state.hint = c.exact ? 'EXACT' : '';
       } else showToast(T('toastNoOtherFmt'));
       clearMods(); render(); return;
     }
@@ -9015,6 +9856,12 @@
         return;
       }
       try {
+        if (window.CasioMathPrintEditor) {
+          const preDiag = window.CasioMathPrintEditor.diagnoseError(state.expr, '', { isComplex: state.app === 'cmplx' });
+          if (/Còn ô trống|Dấu .* đứng liền|Số thập phân có nhiều|Thiếu toán hạng|Biểu thức chưa hoàn chỉnh|Dư dấu ngoặc|Thiếu số chia/.test(preDiag.reasonVi)) {
+            throw new Error('Syntax ERROR: ' + preDiag.reasonVi);
+          }
+        }
         let exactVal = null;
         let exactCycles = null;
         if (state.app !== 'cmplx' && window.CasioMathParser && window.CasioFormatter) {
@@ -9046,11 +9893,26 @@
         state.lastDisp = cur.text; state.lastHtml = cur.html;
         state.hint = exactVal && exactVal.exactOrigin ? 'EXACT' : '';
         state.justEval = true; state.histIdx = -1;
-        state.history.unshift({ expr: state.expr, disp: cur.text });
+        state.errorState = null;
+        state.history.unshift({
+          expr: state.expr,
+          disp: cur.text,
+          html: cur.html,
+          raw: res,
+          cycles: state.cycles.slice(),
+          cycleIdx: state.cycleIdx
+        });
         if (state.history.length > 100) state.history.pop();
         saveSession();
       } catch (e) {
-        state.lastDisp = e.message || 'Syntax ERROR'; state.lastHtml = null; state.cycles = [];
+        if (window.CasioMathPrintEditor) {
+          state.errorState = window.CasioMathPrintEditor.diagnoseError(state.expr, e && e.message, { isComplex: state.app === 'cmplx' });
+          state.overlay = 'error';
+          state.cycles = [];
+          state.lastHtml = null;
+        } else {
+          state.lastDisp = e.message || 'Syntax ERROR'; state.lastHtml = null; state.cycles = [];
+        }
       }
       clearMods(); render(); return;
     }
@@ -9060,6 +9922,11 @@
       clearMods(); render(); return;
     }
     if (state.alpha) {
+      if (key === 'VAR' && window.CasioMathPrintEditor) {
+        if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+        const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, 'PROD');
+        state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
+      }
       const aMap = {
         TOOLS:'=', SQ:'A', LOGB:'B', LN:'C', NEG:'A', DMS:'B', INV:'C', HYP:'C',
         SIN:'D', COS:'E', TAN:'F', RPAREN:'x', FORMAT:'y', MPLUS:'M',
@@ -9069,28 +9936,17 @@
       clearMods(); render(); return;
     }
     if (state.shift) {
-      if (key === 'FRAC') {
+      if (window.CasioMathPrintEditor && key === 'FRAC') {
         if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
-        const before = state.expr.slice(0, state.cursor);
-        const after = state.expr.slice(state.cursor);
-        const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
-        const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
-        if (mBefore) {
-          // Mixed fraction: whole number before cursor -> W + ()/()
-          state.expr = `${before}+()/()${after}`;
-          state.cursor = before.length + 2; // inside numerator ()
-        } else if (mAfter) {
-          // Cursor wrapped to start before number (e.g. |8961) -> ()/(8961) with cursor in numerator
-          const den = mAfter[1], tail = after.slice(den.length);
-          state.expr = `${before}()/(${den})${tail}`;
-          state.cursor = before.length + 1; // inside numerator ()
-        } else {
-          state.expr = `${before}()+()/()${after}`;
-          state.cursor = before.length + 1;
-        }
-        clearMods(); render(); return;
+        const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, 'MIXED_FRAC');
+        state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
       }
       if (is880Family()) {
+        if (window.CasioMathPrintEditor && key === 'SQRT') {
+          if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+          const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, 'CBRT');
+          state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
+        }
         const s880 = {
           '7':'π', '8':'e', '9':'i', '4':'A', '5':'B', '6':'C', '1':'D', '2':'E', '3':'F',
           '0':'x', DOT:'y', EXP:'z', ADD:'°', SUB:'-', MUL:'P', DIV:'C',
@@ -9099,6 +9955,14 @@
         };
         if (s880[key]) insertStr(s880[key]);
         clearMods(); render(); return;
+      }
+      if (window.CasioMathPrintEditor) {
+        const sTpl = { SQRT: 'CBRT', POW: 'NROOT', INT: 'DDX', VAR: 'SUM', SUM: 'PROD' };
+        if (sTpl[key]) {
+          if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
+          const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, sTpl[key]);
+          state.expr = r.expr; state.cursor = r.cursor; clearMods(); render(); return;
+        }
       }
       if (key === '7') { state.overlay = 'consts'; state.ovIdx = 0; clearMods(); render(); return; }
       if (key === '8') { state.overlay = 'conv'; state.ovIdx = 0; clearMods(); render(); return; }
@@ -9118,44 +9982,17 @@
       clearMods(); render(); return;
     }
 
-    // 2D MathPrint smart template insertion with cursor placement inside ▭ slots
-    if (key === 'FRAC') {
+    // 2D MathPrint smart template insertion with cursor placement inside □ slots
+    if (window.CasioMathPrintEditor && ['FRAC', 'SQRT', 'POW', 'LOGB', 'INT', 'SUM'].includes(key)) {
       if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
-      const before = state.expr.slice(0, state.cursor);
-      const after = state.expr.slice(state.cursor);
-      const mBefore = before.match(/([0-9a-zA-Zπe.]+)$/);
-      const mAfter = after.match(/^([0-9a-zA-Zπe.]+)/);
-      if (mBefore) {
-        const num = mBefore[1], head = before.slice(0, -num.length);
-        state.expr = `${head}(${num})/()${after}`;
-        state.cursor = head.length + num.length + 4; // inside denominator ()
-      } else if (mAfter) {
-        // Cursor at start before number (e.g. |8961) -> ()/(8961) with cursor in numerator
-        const den = mAfter[1], tail = after.slice(den.length);
-        state.expr = `${before}()/(${den})${tail}`;
-        state.cursor = before.length + 1; // inside numerator ()
-      } else {
-        state.expr = `${before}()/()${after}`;
-        state.cursor = before.length + 1; // inside numerator ()
-      }
-      clearMods(); render(); return;
-    }
-    const tplMap = {
-      SQRT: ['sqrt()', 5], POW: ['^()', 2], LOGB: ['logb(,)', 5],
-      INT: ['int(,,)', 4], SUM: ['sum(,,)', 4]
-    };
-    if (tplMap[key]) {
-      const [tpl, offset] = tplMap[key];
-      if (state.justEval) { state.expr = ''; state.cursor = 0; state.justEval = false; }
-      const pos0 = state.cursor;
-      state.expr = state.expr.slice(0, pos0) + tpl + state.expr.slice(pos0);
-      state.cursor = pos0 + offset;
+      const r = window.CasioMathPrintEditor.insertTemplate(state.expr, state.cursor, key);
+      state.expr = r.expr; state.cursor = r.cursor;
       clearMods(); render(); return;
     }
 
     const pMap = {
       '0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9',
-      DOT:'.', ADD:'+', SUB:'-', MUL:'*', DIV:'/', LPAREN:'(', RPAREN:')',
+      DOT:'.', ADD:'+', SUB:'-', MUL:'*', DIV:'÷', LPAREN:'(', RPAREN:')',
       VAR:'x', SQ:'^2', LN:'ln(',
       SIN:'sin(', COS:'cos(', TAN:'tan(', NEG:'-',
       DMS:'°', PI:'π', INV:'^(-1)', LOG10:'log(', RECDEC:'.(', EXP:'*10^(', ANS:'Ans'
